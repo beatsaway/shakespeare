@@ -74,7 +74,7 @@
             background-color: #F9FAFB;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .mc-option:hover:not(.disabled) {
+        .mc-option:hover:not(.disabled):not(.correct):not(.incorrect) {
             background-color: #F3F4F6;
         }
         .mc-option.selected {
@@ -139,7 +139,7 @@
                 <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
             </div>
 
-            <!-- Score Banner (Hidden until checked) -->
+            <!-- Score Banner (Shown after the first answer) -->
             <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
                 <p id="score-text" class="text-sm font-medium text-ink"></p>
                 <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
@@ -150,11 +150,8 @@
                 <!-- Questions rendered by JavaScript -->
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Actions -->
             <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
-                    Check Answers
-                </button>
                 <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
                     Reset
                 </button>
@@ -428,7 +425,6 @@
 
         let currentActId = ACTS[0].id;
         const userAnswers = {};
-        const checkedState = {};
 
         const tabsContainer = document.getElementById('act-tabs');
         const actTitle = document.getElementById('act-title');
@@ -438,7 +434,6 @@
         const scoreBanner = document.getElementById('score-banner');
         const scoreText = document.getElementById('score-text');
         const scoreBadge = document.getElementById('score-badge');
-        const checkBtn = document.getElementById('check-btn');
         const resetBtn = document.getElementById('reset-btn');
 
         const tooltip = document.getElementById('vocab-tooltip');
@@ -531,8 +526,6 @@
         function renderQuestions() {
             const act = getCurrentAct();
             const answers = userAnswers[act.id] || {};
-            const isChecked = !!checkedState[act.id];
-
             questionsContainer.innerHTML = '';
 
             act.questions.forEach((q, qIndex) => {
@@ -556,32 +549,28 @@
                         const isSelected = answers[qIndex] === oIndex;
                         let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
 
-                        if (isChecked) {
-                            classes += ' disabled cursor-default';
+                        if (isSelected && oIndex !== q.correctIndex) {
+                            classes += ' incorrect';
+                        } else if (isSelected || answers[qIndex] !== undefined) {
                             if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (isSelected) classes += ' incorrect';
-                        } else if (isSelected) {
-                            classes += ' selected';
                         }
 
                         btn.className = classes;
                         const letter = String.fromCharCode(65 + oIndex);
                         btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
 
-                        if (!isChecked) {
-                            btn.addEventListener('click', () => {
-                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                                userAnswers[act.id][qIndex] = oIndex;
-                                renderQuestions();
-                            });
-                        }
+                        btn.addEventListener('click', () => {
+                            if (!userAnswers[act.id]) userAnswers[act.id] = {};
+                            userAnswers[act.id][qIndex] = oIndex;
+                            renderQuestions();
+                        });
 
                         optionsList.appendChild(btn);
                     });
 
                     wrapper.appendChild(optionsList);
 
-                    if (isChecked && q.explanation) {
+                    if (answers[qIndex] !== undefined && q.explanation) {
                         const exp = document.createElement('p');
                         exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
                         exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
@@ -620,21 +609,21 @@
 
         function updateScoreBanner() {
             const act = getCurrentAct();
-            const isChecked = !!checkedState[act.id];
-            if (!isChecked) {
+            const answers = userAnswers[act.id] || {};
+            const mcQuestions = act.questions.filter(q => q.type === 'mc');
+            const answeredCount = act.questions.filter((q, idx) => q.type === 'mc' && answers[idx] !== undefined).length;
+            if (answeredCount === 0) {
                 scoreBanner.classList.add('hidden');
                 return;
             }
 
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
             let correctCount = 0;
 
             act.questions.forEach((q, idx) => {
                 if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
             });
 
-            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
+            scoreText.textContent = `You answered ${correctCount} of ${answeredCount} answered multiple-choice questions correctly.`;
             scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
             scoreBanner.classList.remove('hidden');
         }
@@ -657,15 +646,8 @@
             }
         }
 
-        checkBtn.addEventListener('click', () => {
-            checkedState[currentActId] = true;
-            renderQuestions();
-            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-
         resetBtn.addEventListener('click', () => {
             delete userAnswers[currentActId];
-            delete checkedState[currentActId];
             renderQuestions();
         });
 
@@ -834,22 +816,20 @@
                         btn.type = 'button';
                         let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
 
-                        if (chosen !== undefined) {
-                            classes += ' disabled cursor-default';
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (oIndex === chosen) classes += ' incorrect';
+                        if (chosen !== undefined && oIndex === chosen && oIndex !== q.correctIndex) {
+                            classes += ' incorrect';
+                        } else if (chosen !== undefined && oIndex === q.correctIndex) {
+                            classes += ' correct';
                         }
 
                         btn.className = classes;
                         const letter = String.fromCharCode(65 + oIndex);
                         btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
 
-                        if (chosen === undefined) {
-                            btn.addEventListener('click', () => {
-                                extAnswers[key] = oIndex;
-                                renderExtension();
-                            });
-                        }
+                        btn.addEventListener('click', () => {
+                            extAnswers[key] = oIndex;
+                            renderExtension();
+                        });
                         list.appendChild(btn);
                     });
 
