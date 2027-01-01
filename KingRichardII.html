@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richard II: The Five Acts — Reading Comprehension</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#1E3A5F'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Clean, borderless editorial base */
+        body {
+            background-color: #FFFFFF;
+            color: #1F2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle underline for interactive vocabulary words */
+        .vocab-word {
+            border-bottom: 1.5px dotted #1E3A5F;
+            color: #1E3A5F;
+            cursor: help;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            border-radius: 2px;
+            padding: 0 2px;
+        }
+        .vocab-word:hover,
+        .vocab-word:focus {
+            background-color: #F0F4F8;
+            outline: none;
+        }
+
+        /* Minimalist floating tooltip */
+        #vocab-tooltip {
+            position: fixed;
+            z-index: 50;
+            max-width: 280px;
+            background-color: #111827;
+            color: #FFFFFF;
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        #vocab-tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Flat multiple-choice options without nested borders */
+        .mc-option {
+            background-color: #F9FAFB;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .mc-option:hover:not(.disabled) {
+            background-color: #F3F4F6;
+        }
+        .mc-option.selected {
+            background-color: #EBF1F6;
+            color: #1E3A5F;
+            font-weight: 500;
+        }
+        .mc-option.correct {
+            background-color: #ECFDF5;
+            color: #065F46;
+            font-weight: 500;
+        }
+        .mc-option.incorrect {
+            background-color: #FEF2F2;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+
+        <!-- Header -->
+        <header class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                English Literature · In-Depth Reading Comprehension
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
+                Richard II: The Five Acts
+            </h1>
+            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                Trace a sacred crown’s fall from theatrical majesty to solitary grief. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
+            </p>
+        </header>
+
+        <!-- Minimal Tab Navigation -->
+        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of Richard II">
+            <!-- Tabs rendered by JavaScript -->
+        </nav>
+
+        <!-- Passage Section -->
+        <article id="passage-section" class="mb-12">
+            <div class="mb-6">
+                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
+                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+            </div>
+            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
+                <!-- Paragraphs rendered by JavaScript -->
+            </div>
+        </article>
+
+        <!-- Divider -->
+        <hr id="questions-divider" class="border-gray-100 my-10">
+
+        <!-- Comprehension Questions Section -->
+        <section id="questions-section" aria-labelledby="questions-heading">
+            <div class="flex items-center justify-between mb-8">
+                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
+                    Comprehension Check
+                </h3>
+                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            </div>
+
+            <!-- Score Banner -->
+            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
+                <p id="score-text" class="text-sm font-medium text-ink"></p>
+                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-9">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
+                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
+                    Check Answers
+                </button>
+                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Extension Section: Learning from Shakespeare's Craft -->
+        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                    Extension Practice · Writer’s Craft
+                </p>
+                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
+                    Learning from Shakespeare’s Craft
+                </h3>
+                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                    Examine how <em>Richard II</em> builds tragedy out of ceremonial language, shifting loyalties, and the gap between title and power.
+                </p>
+            </div>
+
+            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
+                <!-- Tabs rendered by JavaScript -->
+            </nav>
+
+            <div id="extension-content" class="space-y-6 pt-2">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
+            Adapted from William Shakespeare’s <em>Richard II</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        </footer>
+    </main>
+
+    <!-- Floating Vocabulary Tooltip -->
+    <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
+        <div class="flex items-baseline gap-2 mb-1">
+            <span id="tt-word" class="font-semibold text-sm text-white"></span>
+            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        </div>
+        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
+        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+    </div>
+
+    <script>
+        const ACTS = [
+            {
+                id: 'act1',
+                tabLabel: 'Act I',
+                title: 'A Quarrel in the Lists',
+                meta: 'Act I · Royal Accusation, Exile & Seized Estates',
+                paragraphs: [
+                    `Before King Richard II stood Henry Bolingbroke and Thomas Mowbray, trading accusations of treason tied to the murder of the Duke of Gloucester. Believing kingship was <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="不可侵犯嘅、神聖嘅" data-en="Too sacred or important to be challenged.">inviolable</span>, Richard first tried to hush the feud, then halted their combat at Coventry—banishing Mowbray for life and cutting Bolingbroke’s exile from ten years to six.`,
+                    `When Richard’s uncle John of Gaunt lay dying, he warned the king that England had become a tenant to its own ruler. The moment Gaunt died, Richard <span class="vocab-word" tabindex="0" data-pos="v." data-zh="沒收、充公" data-en="To seize property by official authority.">confiscated</span> the Lancaster estates to fund his Irish war, alienating the very nobles who held the realm together.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'How did Richard alter Bolingbroke’s exile at Coventry?',
+                        options: [
+                            'He doubled it to twelve years.',
+                            'He reduced it to six years.',
+                            'He cancelled it outright.',
+                            'He sent him to Ireland.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Richard shortened Bolingbroke’s sentence from ten years to six in a bid to soften public anger.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Inference & Foreshadowing',
+                        prompt: 'Why did seizing Gaunt’s estates backfire on Richard?',
+                        options: [
+                            'Ireland refused royal loans.',
+                            'It broke inheritance law.',
+                            'Mowbray returned with fleets.',
+                            'Parliament froze taxes.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Taking Bolingbroke’s birthright undermined the legal order that kept every lord secure.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Does Richard stop the duel at Coventry out of wisdom or fear of exposure?',
+                        modelAnswer: 'Likely both: a public trial by combat risked airing secrets about Gloucester’s death while letting Richard flex authority.'
+                    }
+                ]
+            },
+            {
+                id: 'act2',
+                tabLabel: 'Act II',
+                title: 'This Sceptred Isle',
+                meta: 'Act II · Rumours, Defection & Bolingbroke’s Return',
+                paragraphs: [
+                    `While Richard sailed for Ireland, Bolingbroke landed at Ravenspur with an army, claiming only to recover his lawful lands. News of Richard’s supposed death spread faster than facts, and Welsh soldiers melted away from the king’s standard.`,
+                    `Old Lord York, left as regent, stood torn between <span class="vocab-word" tabindex="0" data-pos="n." data-zh="忠誠、效忠" data-en="Faithfulness to a ruler, cause, or duty.">fealty</span> to his nephew and outrage at the crown’s lawlessness—eventually bowing to Bolingbroke’s superior force as Richard’s favourites faced execution.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'What official claim did Bolingbroke make upon returning?',
+                        options: [
+                            'He sought the English crown.',
+                            'He claimed Lancaster lands.',
+                            'He demanded Irish tribute.',
+                            'He freed Scottish hostages.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Bolingbroke initially framed his invasion as a legal recovery of his seized inheritance.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Plot & Psychology',
+                        prompt: 'What crippled Richard’s response before he even fought?',
+                        options: [
+                            'Storms sank his supply ships.',
+                            'Rumours dispirited his troops.',
+                            'London gates burned down.',
+                            'Northumberland died in bed.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Reports that Richard was dead caused his Welsh forces to disperse before his arrival.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'How does York’s dilemma show the cost of a ruler who breaks custom?',
+                        modelAnswer: 'It forces loyalists into an impossible choice between an unjust oath and practical survival.'
+                    }
+                ]
+            },
+            {
+                id: 'act3',
+                tabLabel: 'Act III',
+                title: 'The Hollow Crown',
+                meta: 'Act III · Flint Castle & the Poetry of Defeat',
+                paragraphs: [
+                    `Stepping onto Welsh shores, Richard swung wildly from divine certainty to despair as each messenger brought worse news. At Flint Castle, facing Bolingbroke’s banners, he spoke of sitting upon the ground to tell sad stories of deposed kings—turning defeat into <span class="vocab-word" tabindex="0" data-pos="n." data-zh="雄辯、辭藻" data-en="Fluent, persuasive, or ornate speech.">eloquence</span>.`,
+                    `Yet when Bolingbroke asked for his lands, Richard conceded the throne itself with bitter irony, granting what he could no longer keep.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Where did Richard negotiate with Bolingbroke in Act III?',
+                        options: [
+                            'Tower of London.',
+                            'Flint Castle.',
+                            'Coventry lists.',
+                            'Berkshire Abbey.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Richard retreated to Flint Castle, where Bolingbroke surrounded him.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Characterization',
+                        prompt: 'How does Richard cope with losing leverage?',
+                        options: [
+                            'He leads a night sortie.',
+                            'He aestheticizes his fall.',
+                            'He hires Flemish pikemen.',
+                            'He bribes Northumberland.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Richard excels at poetic self-dramatization even as decisive action slips away.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Why is a garden metaphor used earlier in Act III to critique Richard’s rule?',
+                        modelAnswer: 'A well-kept garden prunes weeds and supports growth; Richard neglected his realm until overgrowth choked it.'
+                    }
+                ]
+            },
+            {
+                id: 'act4',
+                tabLabel: 'Act IV',
+                title: 'Unkinged',
+                meta: 'Act IV · Westminster Hall & the Mirror Scene',
+                paragraphs: [
+                    `In Westminster Hall, Bishop Carlisle warned that deposing an anointed king would sow civil blood for generations. Still, Bolingbroke pressed for a formal transfer, and Richard entered carrying a looking glass to study the face that once commanded obedience.`,
+                    `After smashing the mirror, Richard was led to the Tower while conspirators quietly planned the next stage of control.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Who warned that deposing Richard would trigger future wars?',
+                        options: [
+                            'Duke of Aumerle.',
+                            'Bishop of Carlisle.',
+                            'Lord Willoughby.',
+                            'Earl of Salisbury.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Carlisle prophesied enduring English bloodshed if the crown changed hands by force.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Symbolism',
+                        prompt: 'What does shattering the mirror dramatize?',
+                        options: [
+                            'Aumerle’s pardon.',
+                            'Identity split from office.',
+                            'France’s declaration.',
+                            'Treasury recovery.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'The broken glass mirrors Richard’s fractured self once his royal title is stripped.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Can a ruler ever truly abdicate voluntarily under armed guard?',
+                        modelAnswer: 'No; consent under coercion is ceremony rather than choice, which is why the transfer remains haunted.'
+                    }
+                ]
+            },
+            {
+                id: 'act5',
+                tabLabel: 'Act V',
+                title: 'Pomfret & Penitence',
+                meta: 'Act V · A Household Plot & a Lonely End',
+                paragraphs: [
+                    `Back home, the York household split in farce and terror as Aumerle’s plot was exposed—his mother begging for mercy while his father demanded justice, until Bolingbroke pardoned the boy. In Pomfret dungeon, Richard wrestled with time and <span class="vocab-word" tabindex="0" data-pos="n." data-zh="孤獨、荒涼" data-en="A state of being alone or abandoned.">solitude</span> before fighting off assassins with a stolen weapon and falling to Exton’s blow.`,
+                    `Bolingbroke, now Henry IV, disowned the murder and vowed a pilgrimage to wash away the stain—leaving the crown heavier than before.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'How did Bolingbroke respond to Aumerle’s treason?',
+                        options: [
+                            'He ordered execution.',
+                            'He granted a pardon.',
+                            'He exiled the Duchess.',
+                            'He seized York’s lands.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Bolingbroke spared Aumerle after the Duchess pleaded before him.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Irony & Ending',
+                        prompt: 'How does Bolingbroke’s final vow link to Henry IV, Part 1?',
+                        options: [
+                            'He crowns Hal at once.',
+                            'Guilt blocks his crusade.',
+                            'He surrenders to France.',
+                            'He recalls Mowbray.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'The blood on the crown at Pomfret sets up the haunted reign in Henry IV, Part 1.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Why does the York family argument right before Richard’s death matter to the play’s pacing?',
+                        modelAnswer: 'Domestic comedy-turned-melodrama contrasts sharply with Richard’s isolated tragedy in prison.'
+                    }
+                ]
+            }
+        ];
+
+        const EXTENSION_TABS = [
+            {
+                id: 'structure',
+                label: 'Story Structure',
+                intro: 'Notice how the dramatic centre of gravity shifts from Bolingbroke’s rise to Richard’s inwardness.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Arc Reversal',
+                        prompt: 'What happens to audience sympathy across the five acts?',
+                        options: [
+                            'It stays fixed on Bolingbroke.',
+                            'It shifts toward fallen Richard.',
+                            'It centres on Mowbray.',
+                            'It ends with the Duchess.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'As Richard loses power, his poetry and vulnerability draw sympathy away from Bolingbroke.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Try It Yourself',
+                        prompt: 'Sketch a two-act reversal where the underdog’s victory feels less triumphant than expected.',
+                        modelAnswer: 'An activist wins the office only to inherit sealed debts and watch allies fracture over compromises.'
+                    }
+                ]
+            },
+            {
+                id: 'vocab',
+                label: 'Richer Vocabulary',
+                intro: 'Ceremonial tragedies rely on words that weigh legitimacy, speech, and isolation.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Word Choice',
+                        prompt: 'Which term describes seizing private property by state power?',
+                        options: [
+                            'fealty',
+                            'confiscated',
+                            'solitude',
+                            'eloquence'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'To confiscate is to take property officially into public or royal custody.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Precision',
+                        prompt: '“Inviolable” most nearly means:',
+                        options: [
+                            'fragile and cheap',
+                            'sacred and untouchable',
+                            'temporary and optional',
+                            'secret and hidden'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Inviolable denotes something meant to remain unbroken and respected.'
+                    }
+                ]
+            },
+            {
+                id: 'dialogue',
+                label: 'Memorable Dialogue',
+                intro: 'Verse shifts from public ritual to private reflection as a character’s leverage fades.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Speech as Shield',
+                        prompt: 'Why does Richard turn so often to metaphor in Acts III and IV?',
+                        options: [
+                            'To draft tax treaties.',
+                            'To master what he can’t keep.',
+                            'To rally Irish archers.',
+                            'To flatter Carlisle.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Language gives Richard an area of control after armies and titles fail.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Write a Line',
+                        prompt: 'Write one line from a servant warning a ruler that flattery hides real danger.',
+                        modelAnswer: '“They praise the gold on your sleeve while counting the locks on your gate.”'
+                    }
+                ]
+            },
+            {
+                id: 'character',
+                label: 'Character Design',
+                intro: 'Contrast a performer of authority against a practitioner of authority.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Power Styles',
+                        prompt: 'What separates Bolingbroke’s politics from Richard’s?',
+                        options: [
+                            'Silent timing vs. ritual.',
+                            'Poetry vs. exile.',
+                            'Mercy vs. law.',
+                            'Youth vs. age.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'Bolingbroke reads coalitions and timing; Richard relies on ceremonial status.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Design a Contrast',
+                        prompt: 'Create two leaders in a school council: one loves speeches, one counts votes.',
+                        modelAnswer: 'One drafts stirring manifestos at midnight; the other checks quorum rules and builds coalitions.'
+                    }
+                ]
+            }
+        ];
+
+        // App State
+        let currentActId = ACTS[0].id;
+        const userAnswers = {};
+        const shortAnswers = {};
+        const checkedState = {};
+
+        // DOM Elements
+        const tabsContainer = document.getElementById('act-tabs');
+        const actTitle = document.getElementById('act-title');
+        const actMeta = document.getElementById('act-meta');
+        const actBody = document.getElementById('act-body');
+        const questionsContainer = document.getElementById('questions-container');
+        const scoreBanner = document.getElementById('score-banner');
+        const scoreText = document.getElementById('score-text');
+        const scoreBadge = document.getElementById('score-badge');
+        const checkBtn = document.getElementById('check-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const passageSection = document.getElementById('passage-section');
+        const questionsDivider = document.getElementById('questions-divider');
+        const questionsSection = document.getElementById('questions-section');
+        const extensionSection = document.getElementById('extension-section');
+
+        // Tooltip Elements
+        const tooltip = document.getElementById('vocab-tooltip');
+        const ttWord = document.getElementById('tt-word');
+        const ttPos = document.getElementById('tt-pos');
+        const ttZh = document.getElementById('tt-zh');
+        const ttEn = document.getElementById('tt-en');
+
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            const allTabs = [
+                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
+                { id: 'extension', label: 'Extension' }
+            ];
+            allTabs.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentActId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentActId = tab.id;
+                    hideTooltip();
+                    renderAll();
+                });
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function getCurrentAct() {
+            return ACTS.find(a => a.id === currentActId) || ACTS[0];
+        }
+
+        function renderPassage() {
+            const act = getCurrentAct();
+            actTitle.textContent = act.title;
+            actMeta.textContent = act.meta;
+            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
+
+            actBody.querySelectorAll('.vocab-word').forEach(node => {
+                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
+                node.addEventListener('mouseleave', hideTooltip);
+                node.addEventListener('focus', e => showTooltip(e.currentTarget));
+                node.addEventListener('blur', hideTooltip);
+                node.addEventListener('click', e => {
+                    e.stopPropagation();
+                    showTooltip(e.currentTarget);
+                });
+            });
+        }
+
+        function showTooltip(el) {
+            ttWord.textContent = el.textContent.trim();
+            ttPos.textContent = el.getAttribute('data-pos') || '';
+            ttZh.textContent = el.getAttribute('data-zh') || '';
+            ttEn.textContent = el.getAttribute('data-en') || '';
+
+            tooltip.classList.add('visible');
+            tooltip.setAttribute('aria-hidden', 'false');
+
+            const rect = el.getBoundingClientRect();
+            const ttRect = tooltip.getBoundingClientRect();
+
+            let top = rect.top - ttRect.height - 10;
+            if (top < 12) top = rect.bottom + 10;
+
+            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+            const padding = 12;
+            if (left < padding) left = padding;
+            if (left + ttRect.width > window.innerWidth - padding) {
+                left = window.innerWidth - ttRect.width - padding;
+            }
+
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+            tooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderQuestions() {
+            const act = getCurrentAct();
+            const answers = userAnswers[act.id] || {};
+            const notes = shortAnswers[act.id] || {};
+            const isChecked = !!checkedState[act.id];
+
+            questionsContainer.innerHTML = '';
+
+            act.questions.forEach((q, qIndex) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-3';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                wrapper.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'space-y-1.5 pt-1';
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const isSelected = answers[qIndex] === oIndex;
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (isChecked) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (isSelected) classes += ' incorrect';
+                        } else if (isSelected) {
+                            classes += ' selected';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (!isChecked) {
+                            btn.addEventListener('click', () => {
+                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
+                                userAnswers[act.id][qIndex] = oIndex;
+                                renderQuestions();
+                            });
+                        }
+
+                        optionsList.appendChild(btn);
+                    });
+
+                    wrapper.appendChild(optionsList);
+
+                    if (isChecked && q.explanation) {
+                        const exp = document.createElement('p');
+                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        wrapper.appendChild(exp);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = notes[qIndex] || '';
+                    textarea.placeholder = 'Write your thoughts here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        if (!shortAnswers[act.id]) shortAnswers[act.id] = {};
+                        shortAnswers[act.id][qIndex] = e.target.value;
+                    });
+                    wrapper.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Model Answer';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
+                    });
+
+                    wrapper.appendChild(toggleBtn);
+                    wrapper.appendChild(modelBox);
+                }
+
+                questionsContainer.appendChild(wrapper);
+            });
+
+            updateScoreBanner();
+        }
+
+        function updateScoreBanner() {
+            const act = getCurrentAct();
+            if (!checkedState[act.id]) {
+                scoreBanner.classList.add('hidden');
+                return;
+            }
+
+            const answers = userAnswers[act.id] || {};
+            const mcQuestions = act.questions.filter(q => q.type === 'mc');
+            let correctCount = 0;
+
+            act.questions.forEach((q, idx) => {
+                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
+            });
+
+            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
+            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
+            scoreBanner.classList.remove('hidden');
+        }
+
+        function renderAll() {
+            renderTabs();
+            if (currentActId === 'extension') {
+                passageSection.classList.add('hidden');
+                questionsDivider.classList.add('hidden');
+                questionsSection.classList.add('hidden');
+                extensionSection.classList.remove('hidden');
+                renderExtension();
+            } else {
+                passageSection.classList.remove('hidden');
+                questionsDivider.classList.remove('hidden');
+                questionsSection.classList.remove('hidden');
+                extensionSection.classList.add('hidden');
+                renderPassage();
+                renderQuestions();
+            }
+        }
+
+        checkBtn.addEventListener('click', () => {
+            checkedState[currentActId] = true;
+            renderQuestions();
+            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            delete userAnswers[currentActId];
+            delete shortAnswers[currentActId];
+            delete checkedState[currentActId];
+            renderQuestions();
+        });
+
+        document.addEventListener('click', hideTooltip);
+        window.addEventListener('scroll', hideTooltip, { passive: true });
+        window.addEventListener('resize', hideTooltip);
+
+        let currentExtId = EXTENSION_TABS[0].id;
+        const extAnswers = {};
+        const extNotes = {};
+        const extTabsEl = document.getElementById('extension-tabs');
+        const extContentEl = document.getElementById('extension-content');
+
+        function renderExtension() {
+            extTabsEl.innerHTML = '';
+            EXTENSION_TABS.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentExtId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentExtId = tab.id;
+                    renderExtension();
+                });
+                extTabsEl.appendChild(btn);
+            });
+
+            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
+            extContentEl.innerHTML = '';
+
+            const intro = document.createElement('p');
+            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
+            intro.textContent = activeTab.intro;
+            extContentEl.appendChild(intro);
+
+            activeTab.questions.forEach((q, qIndex) => {
+                const key = `${activeTab.id}-${qIndex}`;
+                const card = document.createElement('div');
+                card.className = 'space-y-3 pt-2';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                card.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const list = document.createElement('div');
+                    list.className = 'space-y-1.5 pt-1';
+                    const chosen = extAnswers[key];
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (chosen !== undefined) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (oIndex === chosen) classes += ' incorrect';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (chosen === undefined) {
+                            btn.addEventListener('click', () => {
+                                extAnswers[key] = oIndex;
+                                renderExtension();
+                            });
+                        }
+                        list.appendChild(btn);
+                    });
+
+                    card.appendChild(list);
+
+                    if (chosen !== undefined && q.explanation) {
+                        const note = document.createElement('p');
+                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        card.appendChild(note);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = extNotes[key] || '';
+                    textarea.placeholder = 'Write your own idea here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        extNotes[key] = e.target.value;
+                    });
+                    card.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Sample Idea';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
+                    });
+
+                    card.appendChild(toggleBtn);
+                    card.appendChild(modelBox);
+                }
+
+                extContentEl.appendChild(card);
+            });
+        }
+
+        renderAll();
+        renderExtension();
+    </script>
+</body>
+</html>
