@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Merchant of Venice: The Five Acts — Reading Comprehension</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#1E3A5F'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Clean, borderless editorial base */
+        body {
+            background-color: #FFFFFF;
+            color: #1F2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle underline for interactive vocabulary words */
+        .vocab-word {
+            border-bottom: 1.5px dotted #1E3A5F;
+            color: #1E3A5F;
+            cursor: help;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            border-radius: 2px;
+            padding: 0 2px;
+        }
+        .vocab-word:hover,
+        .vocab-word:focus {
+            background-color: #F0F4F8;
+            outline: none;
+        }
+
+        /* Minimalist floating tooltip */
+        #vocab-tooltip {
+            position: fixed;
+            z-index: 50;
+            max-width: 280px;
+            background-color: #111827;
+            color: #FFFFFF;
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        #vocab-tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Flat multiple-choice options without nested borders */
+        .mc-option {
+            background-color: #F9FAFB;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .mc-option:hover:not(.disabled) {
+            background-color: #F3F4F6;
+        }
+        .mc-option.selected {
+            background-color: #EBF1F6;
+            color: #1E3A5F;
+            font-weight: 500;
+        }
+        .mc-option.correct {
+            background-color: #ECFDF5;
+            color: #065F46;
+            font-weight: 500;
+        }
+        .mc-option.incorrect {
+            background-color: #FEF2F2;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+
+        <!-- Header -->
+        <header class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                English Literature · In-Depth Reading Comprehension
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
+                The Merchant of Venice: The Five Acts
+            </h1>
+            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                Follow a risky bond, three caskets, and a courtroom duel over law and mercy. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
+            </p>
+        </header>
+
+        <!-- Minimal Tab Navigation -->
+        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of The Merchant of Venice">
+            <!-- Tabs rendered by JavaScript -->
+        </nav>
+
+        <!-- Passage Section -->
+        <article id="passage-section" class="mb-12">
+            <div class="mb-6">
+                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
+                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+            </div>
+            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
+                <!-- Paragraphs rendered by JavaScript -->
+            </div>
+        </article>
+
+        <!-- Divider -->
+        <hr id="questions-divider" class="border-gray-100 my-10">
+
+        <!-- Comprehension Questions Section -->
+        <section id="questions-section" aria-labelledby="questions-heading">
+            <div class="flex items-center justify-between mb-8">
+                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
+                    Comprehension Check
+                </h3>
+                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            </div>
+
+            <!-- Score Banner -->
+            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
+                <p id="score-text" class="text-sm font-medium text-ink"></p>
+                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-9">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
+                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
+                    Check Answers
+                </button>
+                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Extension Section: Learning from Shakespeare's Craft -->
+        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                    Extension Practice · Writer’s Craft
+                </p>
+                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
+                    Learning from Shakespeare’s Craft
+                </h3>
+                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                    Examine how <em>The Merchant of Venice</em> balances romance, commerce, legal argument, and moral tension.
+                </p>
+            </div>
+
+            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
+                <!-- Tabs rendered by JavaScript -->
+            </nav>
+
+            <div id="extension-content" class="space-y-6 pt-2">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
+            Adapted from William Shakespeare’s <em>The Merchant of Venice</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        </footer>
+    </main>
+
+    <!-- Floating Vocabulary Tooltip -->
+    <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
+        <div class="flex items-baseline gap-2 mb-1">
+            <span id="tt-word" class="font-semibold text-sm text-white"></span>
+            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        </div>
+        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
+        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+    </div>
+
+    <script>
+        const ACTS = [
+            {
+                id: 'act1',
+                tabLabel: 'Act I',
+                title: 'A Pound of Flesh',
+                meta: 'Act I · Venice Credit, Belmont Hopes & the Bond',
+                paragraphs: [
+                    `Antonio, a respected merchant of Venice, felt a quiet unease while his ships sailed abroad. To help his friend Bassanio court the wealthy Portia of Belmont, Antonio turned to Shylock, a moneylender whom Antonio had publicly <span class="vocab-word" tabindex="0" data-pos="v." data-zh="侮辱、輕蔑" data-en="To treat with scorn or public disrespect.">scorned</span> and spat upon for charging interest.`,
+                    `Shylock offered three thousand ducats without interest—on one eerie condition: if the loan went unpaid in three months, he could claim a pound of Antonio’s flesh. Desperate for Bassanio’s chance, Antonio signed.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Why did Antonio agree to Shylock’s bond?',
+                        options: [
+                            'To pay off a dock tax.',
+                            'To fund Bassanio’s suit.',
+                            'To buy a fleet in Genoa.',
+                            'To settle a court fine.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Antonio borrowed the money so Bassanio could travel to Belmont to woo Portia.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Inference & Tension',
+                        prompt: 'What made Shylock’s zero-interest offer suspicious?',
+                        options: [
+                            'Venice banned gold coins.',
+                            'Past abuse soured trust.',
+                            'Portia forbade loans.',
+                            'The ducats were counterfeit.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Antonio had repeatedly humiliated Shylock, making an unguarded favour unlikely.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Should Antonio have accepted the bond once he recognized Shylock’s bitterness?',
+                        modelAnswer: 'No; he ignored obvious hostility and wagered his own life on ships he could not control.'
+                    }
+                ]
+            },
+            {
+                id: 'act2',
+                tabLabel: 'Act II',
+                title: 'Gold, Silver & Lead',
+                meta: 'Act II · The Casket Test & a Household Flight',
+                paragraphs: [
+                    `In Belmont, suitors faced Portia’s father’s riddle: choose among gold, silver, and lead caskets to win her hand. Morocco picked gold and failed; Arragon picked silver and failed—both seduced by outward <span class="vocab-word" tabindex="0" data-pos="n." data-zh="浮誇、表面光鮮" data-en="Showy display that hides lack of substance.">ostentation</span>.`,
+                    `Meanwhile in Venice, Shylock’s daughter Jessica eloped with Lorenzo, taking jewels and money—a betrayal that turned Shylock’s grievance from business into fury.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Which casket did Morocco select in Act II?',
+                        options: [
+                            'Lead.',
+                            'Gold.',
+                            'Silver.',
+                            'Ivory.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Morocco chose the gold casket, assuming it held what many men desire.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Plot & Motivation',
+                        prompt: 'How did Jessica’s flight harden Shylock’s mood?',
+                        options: [
+                            'It cleared Antonio’s debt.',
+                            'It deepened his vendetta.',
+                            'It closed the Rialto.',
+                            'It pleased the Doge.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Losing his daughter and household wealth intensified his desire for revenge.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Why might a father’s riddle about caskets feel unfair to someone who truly loves Portia?',
+                        modelAnswer: 'It judges suitors by puzzle-solving and caution rather than character or mutual trust.'
+                    }
+                ]
+            },
+            {
+                id: 'act3',
+                tabLabel: 'Act III',
+                title: 'Hath Not a Jew Eyes?',
+                meta: 'Act III · Shipwrecks, Choice & Broken Credit',
+                paragraphs: [
+                    `Bassanio chose the lead casket—accepting risk over glitter—and won Portia. Yet joy broke immediately when news arrived that Antonio’s ships had wrecked and the bond had fallen due.`,
+                    `In Venice, Shylock demanded the penalty before the law, asking in a fierce speech what <span class="vocab-word" tabindex="0" data-pos="n." data-zh="先例、慣例" data-en="An earlier event or ruling used as a guide.">precedent</span> Christians had set for cruelty when they mocked his humanity.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Which casket earned Bassanio the right to marry Portia?',
+                        options: [
+                            'Silver.',
+                            'Lead.',
+                            'Gold.',
+                            'Cedar.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Bassanio rejected showy metals and opened the lead casket.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Rhetoric & Theme',
+                        prompt: 'What is the core argument of Shylock’s “Hath not a Jew eyes?” speech?',
+                        options: [
+                            'Venice lacks courts.',
+                            'Shared pain fuels revenge.',
+                            'Interest should be taxed.',
+                            'Ships deserve insurance.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Shylock argues that Christians taught him revenge by treating him as less than human.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Can a reader recognize Shylock’s pain without endorsing his demand for flesh?',
+                        modelAnswer: 'Yes; explaining how persecution breeds cruelty is different from justifying violence.'
+                    }
+                ]
+            },
+            {
+                id: 'act4',
+                tabLabel: 'Act IV',
+                title: 'The Quality of Mercy',
+                meta: 'Act IV · The Trial & a Technical Turn',
+                paragraphs: [
+                    `At the Venetian court, Portia arrived disguised as a young lawyer named Balthazar. After pleading that mercy blesses both giver and receiver, she found Shylock’s bond technically valid—until she added a razor-sharp <span class="vocab-word" tabindex="0" data-pos="n." data-zh="附帶條件、限制" data-en="A stipulation or warning attached to an agreement.">proviso</span>: he could take flesh, but not a single drop of blood.`,
+                    `Cornered and stripped of his estate—plus forced to convert—Shylock left broken, while Bassanio unknowingly gave away Portia’s ring to the “lawyer.”`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'What legal condition stopped Shylock from collecting the flesh?',
+                        options: [
+                            'No witness was present.',
+                            'No blood could be shed.',
+                            'The debt had expired.',
+                            'Antonio paid in silver.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Portia ruled that the contract granted flesh alone, forbidding any bloodshed.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Critique & Justice',
+                        prompt: 'Why do modern readers often find the verdict unsettling?',
+                        options: [
+                            'The Doge fled the hall.',
+                            'Law bends to punish one man.',
+                            'Portia kept the ducats.',
+                            'Lorenzo lost his title.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'After invoking mercy, the court uses harsh confiscation and forced conversion.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Does Portia’s courtroom twist feel like clever justice or a double standard?',
+                        modelAnswer: 'It reads as a double standard: the court rejects Shylock’s literalism only to deploy its own.'
+                    }
+                ]
+            },
+            {
+                id: 'act5',
+                tabLabel: 'Act V',
+                title: 'Moonlight at Belmont',
+                meta: 'Act V · Ring Banter & Uncertain Harmony',
+                paragraphs: [
+                    `Beneath Belmont’s quiet stars, Portia and Nerissa teased their husbands over the missing rings until the disguise was revealed, turning a brief quarrel back into comic affection.`,
+                    `Word also came that three of Antonio’s ships had survived after all—yet the play’s bright close still carries the shadow of the courtroom behind it.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'What good news reached Belmont in Act V?',
+                        options: [
+                            'Shylock rejoined the court.',
+                            'Three ships had returned.',
+                            'Venice lowered tariffs.',
+                            'Arragon claimed the estate.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Antonio learned that three of his merchant vessels had come home safely.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Tone & Resolution',
+                        prompt: 'How does the ring subplot function in Act V?',
+                        options: [
+                            'It reopens the bond trial.',
+                            'It restores comic balance.',
+                            'It cancels the marriage.',
+                            'It exiles Bassanio.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Playful domestic banter cools the courtroom’s tension without erasing it.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Why does calling this play a “comedy” feel complicated today?',
+                        modelAnswer: 'Its romantic endings coexist with systemic prejudice and Shylock’s ruin, which resist easy laughter.'
+                    }
+                ]
+            }
+        ];
+
+        const EXTENSION_TABS = [
+            {
+                id: 'structure',
+                label: 'Story Structure',
+                intro: 'Interlocking plots—the bond and the caskets—test whether wealth buys wisdom or ruin.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Plot Symmetry',
+                        prompt: 'How do the caskets mirror the bond plot?',
+                        options: [
+                            'Both rely on sea battles.',
+                            'Both test reading beneath surface.',
+                            'Both end in exile.',
+                            'Both ban contracts.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Surface appearances—gold metal or a friendly loan—mislead characters who ignore risk.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Try It Yourself',
+                        prompt: 'Design a two-option choice where the “safe” or “generous” label hides a catch.',
+                        modelAnswer: 'A free trial that bills automatically unless you mail a physical letter to another city.'
+                    }
+                ]
+            },
+            {
+                id: 'vocab',
+                label: 'Richer Vocabulary',
+                intro: 'Legal and moral disputes sharpen when you separate insult, display, and contract terms.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Word Choice',
+                        prompt: 'Which word fits a formal exception added to a ruling?',
+                        options: [
+                            'proviso',
+                            'ostentation',
+                            'precedent',
+                            'scorn'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'A proviso is a qualifying condition attached to an agreement or judgment.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Tone',
+                        prompt: '“Ostentation” most closely describes:',
+                        options: [
+                            'quiet generosity',
+                            'flashy display',
+                            'strict secrecy',
+                            'reluctant debt'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Ostentation highlights showy extravagance meant to impress onlookers.'
+                    }
+                ]
+            },
+            {
+                id: 'dialogue',
+                label: 'Memorable Dialogue',
+                intro: 'Courtroom scenes turn on shifting definitions—turning an opponent’s words back on them.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Legal Pivot',
+                        prompt: 'What makes Portia’s courtroom tactic effective in the play’s world?',
+                        options: [
+                            'She cites foreign kings.',
+                            'She weaponizes strict wording.',
+                            'She pays the penalty.',
+                            'She dismisses the jury.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'She accepts the contract’s letter while narrowing it past the point of execution.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Write a Line',
+                        prompt: 'Write one line of dialogue showing someone using polite phrasing to mask a trap.',
+                        modelAnswer: '“Of course you may keep the key—provided you never touch the lock.”'
+                    }
+                ]
+            },
+            {
+                id: 'character',
+                label: 'Character Design',
+                intro: 'Complex antagonists often expose the hypocrisies of the society that judges them.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Moral Ambiguity',
+                        prompt: 'Why does Shylock remain central even after Act IV?',
+                        options: [
+                            'He leads the Belmont feast.',
+                            'His injury lingers past the verdict.',
+                            'He marries Nerissa.',
+                            'He commands the fleet.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'The play’s social exclusions stay visible even when the main plot turns to romance.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Design a Foil',
+                        prompt: 'Contrast a character who preaches mercy in speeches with one who practices it in small costs.',
+                        modelAnswer: 'One gives grand toasts at galas; the other absorbs a teammate’s mistake without announcing it.'
+                    }
+                ]
+            }
+        ];
+
+        // App State
+        let currentActId = ACTS[0].id;
+        const userAnswers = {};
+        const shortAnswers = {};
+        const checkedState = {};
+
+        // DOM Elements
+        const tabsContainer = document.getElementById('act-tabs');
+        const actTitle = document.getElementById('act-title');
+        const actMeta = document.getElementById('act-meta');
+        const actBody = document.getElementById('act-body');
+        const questionsContainer = document.getElementById('questions-container');
+        const scoreBanner = document.getElementById('score-banner');
+        const scoreText = document.getElementById('score-text');
+        const scoreBadge = document.getElementById('score-badge');
+        const checkBtn = document.getElementById('check-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const passageSection = document.getElementById('passage-section');
+        const questionsDivider = document.getElementById('questions-divider');
+        const questionsSection = document.getElementById('questions-section');
+        const extensionSection = document.getElementById('extension-section');
+
+        // Tooltip Elements
+        const tooltip = document.getElementById('vocab-tooltip');
+        const ttWord = document.getElementById('tt-word');
+        const ttPos = document.getElementById('tt-pos');
+        const ttZh = document.getElementById('tt-zh');
+        const ttEn = document.getElementById('tt-en');
+
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            const allTabs = [
+                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
+                { id: 'extension', label: 'Extension' }
+            ];
+            allTabs.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentActId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentActId = tab.id;
+                    hideTooltip();
+                    renderAll();
+                });
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function getCurrentAct() {
+            return ACTS.find(a => a.id === currentActId) || ACTS[0];
+        }
+
+        function renderPassage() {
+            const act = getCurrentAct();
+            actTitle.textContent = act.title;
+            actMeta.textContent = act.meta;
+            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
+
+            actBody.querySelectorAll('.vocab-word').forEach(node => {
+                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
+                node.addEventListener('mouseleave', hideTooltip);
+                node.addEventListener('focus', e => showTooltip(e.currentTarget));
+                node.addEventListener('blur', hideTooltip);
+                node.addEventListener('click', e => {
+                    e.stopPropagation();
+                    showTooltip(e.currentTarget);
+                });
+            });
+        }
+
+        function showTooltip(el) {
+            ttWord.textContent = el.textContent.trim();
+            ttPos.textContent = el.getAttribute('data-pos') || '';
+            ttZh.textContent = el.getAttribute('data-zh') || '';
+            ttEn.textContent = el.getAttribute('data-en') || '';
+
+            tooltip.classList.add('visible');
+            tooltip.setAttribute('aria-hidden', 'false');
+
+            const rect = el.getBoundingClientRect();
+            const ttRect = tooltip.getBoundingClientRect();
+
+            let top = rect.top - ttRect.height - 10;
+            if (top < 12) top = rect.bottom + 10;
+
+            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+            const padding = 12;
+            if (left < padding) left = padding;
+            if (left + ttRect.width > window.innerWidth - padding) {
+                left = window.innerWidth - ttRect.width - padding;
+            }
+
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+            tooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderQuestions() {
+            const act = getCurrentAct();
+            const answers = userAnswers[act.id] || {};
+            const notes = shortAnswers[act.id] || {};
+            const isChecked = !!checkedState[act.id];
+
+            questionsContainer.innerHTML = '';
+
+            act.questions.forEach((q, qIndex) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-3';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                wrapper.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'space-y-1.5 pt-1';
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const isSelected = answers[qIndex] === oIndex;
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (isChecked) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (isSelected) classes += ' incorrect';
+                        } else if (isSelected) {
+                            classes += ' selected';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (!isChecked) {
+                            btn.addEventListener('click', () => {
+                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
+                                userAnswers[act.id][qIndex] = oIndex;
+                                renderQuestions();
+                            });
+                        }
+
+                        optionsList.appendChild(btn);
+                    });
+
+                    wrapper.appendChild(optionsList);
+
+                    if (isChecked && q.explanation) {
+                        const exp = document.createElement('p');
+                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        wrapper.appendChild(exp);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = notes[qIndex] || '';
+                    textarea.placeholder = 'Write your thoughts here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        if (!shortAnswers[act.id]) shortAnswers[act.id] = {};
+                        shortAnswers[act.id][qIndex] = e.target.value;
+                    });
+                    wrapper.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Model Answer';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
+                    });
+
+                    wrapper.appendChild(toggleBtn);
+                    wrapper.appendChild(modelBox);
+                }
+
+                questionsContainer.appendChild(wrapper);
+            });
+
+            updateScoreBanner();
+        }
+
+        function updateScoreBanner() {
+            const act = getCurrentAct();
+            if (!checkedState[act.id]) {
+                scoreBanner.classList.add('hidden');
+                return;
+            }
+
+            const answers = userAnswers[act.id] || {};
+            const mcQuestions = act.questions.filter(q => q.type === 'mc');
+            let correctCount = 0;
+
+            act.questions.forEach((q, idx) => {
+                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
+            });
+
+            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
+            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
+            scoreBanner.classList.remove('hidden');
+        }
+
+        function renderAll() {
+            renderTabs();
+            if (currentActId === 'extension') {
+                passageSection.classList.add('hidden');
+                questionsDivider.classList.add('hidden');
+                questionsSection.classList.add('hidden');
+                extensionSection.classList.remove('hidden');
+                renderExtension();
+            } else {
+                passageSection.classList.remove('hidden');
+                questionsDivider.classList.remove('hidden');
+                questionsSection.classList.remove('hidden');
+                extensionSection.classList.add('hidden');
+                renderPassage();
+                renderQuestions();
+            }
+        }
+
+        checkBtn.addEventListener('click', () => {
+            checkedState[currentActId] = true;
+            renderQuestions();
+            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            delete userAnswers[currentActId];
+            delete shortAnswers[currentActId];
+            delete checkedState[currentActId];
+            renderQuestions();
+        });
+
+        document.addEventListener('click', hideTooltip);
+        window.addEventListener('scroll', hideTooltip, { passive: true });
+        window.addEventListener('resize', hideTooltip);
+
+        let currentExtId = EXTENSION_TABS[0].id;
+        const extAnswers = {};
+        const extNotes = {};
+        const extTabsEl = document.getElementById('extension-tabs');
+        const extContentEl = document.getElementById('extension-content');
+
+        function renderExtension() {
+            extTabsEl.innerHTML = '';
+            EXTENSION_TABS.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentExtId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentExtId = tab.id;
+                    renderExtension();
+                });
+                extTabsEl.appendChild(btn);
+            });
+
+            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
+            extContentEl.innerHTML = '';
+
+            const intro = document.createElement('p');
+            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
+            intro.textContent = activeTab.intro;
+            extContentEl.appendChild(intro);
+
+            activeTab.questions.forEach((q, qIndex) => {
+                const key = `${activeTab.id}-${qIndex}`;
+                const card = document.createElement('div');
+                card.className = 'space-y-3 pt-2';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                card.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const list = document.createElement('div');
+                    list.className = 'space-y-1.5 pt-1';
+                    const chosen = extAnswers[key];
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (chosen !== undefined) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (oIndex === chosen) classes += ' incorrect';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (chosen === undefined) {
+                            btn.addEventListener('click', () => {
+                                extAnswers[key] = oIndex;
+                                renderExtension();
+                            });
+                        }
+                        list.appendChild(btn);
+                    });
+
+                    card.appendChild(list);
+
+                    if (chosen !== undefined && q.explanation) {
+                        const note = document.createElement('p');
+                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        card.appendChild(note);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = extNotes[key] || '';
+                    textarea.placeholder = 'Write your own idea here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        extNotes[key] = e.target.value;
+                    });
+                    card.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Sample Idea';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
+                    });
+
+                    card.appendChild(toggleBtn);
+                    card.appendChild(modelBox);
+                }
+
+                extContentEl.appendChild(card);
+            });
+        }
+
+        renderAll();
+        renderExtension();
+    </script>
+</body>
+</html>
