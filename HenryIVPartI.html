@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henry IV, Part 1: The Five Acts — Reading Comprehension</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#1E3A5F'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Clean, borderless editorial base */
+        body {
+            background-color: #FFFFFF;
+            color: #1F2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle underline for interactive vocabulary words */
+        .vocab-word {
+            border-bottom: 1.5px dotted #1E3A5F;
+            color: #1E3A5F;
+            cursor: help;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            border-radius: 2px;
+            padding: 0 2px;
+        }
+        .vocab-word:hover,
+        .vocab-word:focus {
+            background-color: #F0F4F8;
+            outline: none;
+        }
+
+        /* Minimalist floating tooltip */
+        #vocab-tooltip {
+            position: fixed;
+            z-index: 50;
+            max-width: 280px;
+            background-color: #111827;
+            color: #FFFFFF;
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        #vocab-tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Flat multiple-choice options without nested borders */
+        .mc-option {
+            background-color: #F9FAFB;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .mc-option:hover:not(.disabled) {
+            background-color: #F3F4F6;
+        }
+        .mc-option.selected {
+            background-color: #EBF1F6;
+            color: #1E3A5F;
+            font-weight: 500;
+        }
+        .mc-option.correct {
+            background-color: #ECFDF5;
+            color: #065F46;
+            font-weight: 500;
+        }
+        .mc-option.incorrect {
+            background-color: #FEF2F2;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+
+        <!-- Header -->
+        <header class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                English Literature · In-Depth Reading Comprehension
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
+                Henry IV, Part 1: The Five Acts
+            </h1>
+            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                Follow a troubled crown, a tavern prince, and a brewing rebellion across England. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
+            </p>
+        </header>
+
+        <!-- Minimal Tab Navigation -->
+        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of Henry IV, Part 1">
+            <!-- Tabs rendered by JavaScript -->
+        </nav>
+
+        <!-- Passage Section -->
+        <article id="passage-section" class="mb-12">
+            <div class="mb-6">
+                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
+                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+            </div>
+            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
+                <!-- Paragraphs rendered by JavaScript -->
+            </div>
+        </article>
+
+        <!-- Divider -->
+        <hr id="questions-divider" class="border-gray-100 my-10">
+
+        <!-- Comprehension Questions Section -->
+        <section id="questions-section" aria-labelledby="questions-heading">
+            <div class="flex items-center justify-between mb-8">
+                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
+                    Comprehension Check
+                </h3>
+                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            </div>
+
+            <!-- Score Banner -->
+            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
+                <p id="score-text" class="text-sm font-medium text-ink"></p>
+                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-9">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
+                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
+                    Check Answers
+                </button>
+                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Extension Section: Learning from Shakespeare's Craft -->
+        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
+                    Extension Practice · Writer’s Craft
+                </p>
+                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
+                    Learning from Shakespeare’s Craft
+                </h3>
+                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
+                    Study how <em>Henry IV, Part 1</em> balances royal duty, tavern wit, and civil war in structure, vocabulary, dialogue, and character foils.
+                </p>
+            </div>
+
+            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
+                <!-- Tabs rendered by JavaScript -->
+            </nav>
+
+            <div id="extension-content" class="space-y-6 pt-2">
+                <!-- Questions rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
+            Adapted from William Shakespeare’s <em>Henry IV, Part 1</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        </footer>
+    </main>
+
+    <!-- Floating Vocabulary Tooltip -->
+    <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
+        <div class="flex items-baseline gap-2 mb-1">
+            <span id="tt-word" class="font-semibold text-sm text-white"></span>
+            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        </div>
+        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
+        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+    </div>
+
+    <script>
+        const ACTS = [
+            {
+                id: 'act1',
+                tabLabel: 'Act I',
+                title: 'Uneasy Lies the Head',
+                meta: 'Act I · A Troubled Throne, a Tavern & a Quarrel',
+                paragraphs: [
+                    `King Henry IV wore a heavy conscience along with his crown. Having seized the throne years before, he longed to lead a crusade to Jerusalem, yet fresh border <span class="vocab-word" tabindex="0" data-pos="n." data-zh="起義、叛亂" data-en="Armed resistance against an established government.">rebellions</span> kept him chained to England. Worse still was his eldest son, Prince Hal, who spent his nights drinking in Eastcheap taverns with Sir John Falstaff—an elderly, witty knight of enormous appetite and zero shame. Left alone in the Boar’s Head, Hal admitted his secret plan: he would let his wildness lower expectations so that, when the moment came, his sudden reform would dazzle the realm.`,
+                    `At court, the king’s patience snapped when the Percys refused to hand over their Scottish prisoners. Henry Percy—nicknamed “Hotspur”—defended his honour with <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="魯莽衝動嘅" data-en="Acting quickly and without careful thought.">impetuous</span> pride, while the king praised Hotspur’s courage and wished his own careless son had been swapped at birth. Smouldering with resentment, the Percy clan began plotting against the crown.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Why did King Henry IV delay his crusade to Jerusalem?',
+                        options: [
+                            'Royal treasuries were empty.',
+                            'Border unrest blocked him.',
+                            'Parliament banned overseas war.',
+                            'Hal refused to guard London.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Fresh rebellions on England’s borders prevented the king from leaving.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Inference & Character',
+                        prompt: 'What does Prince Hal’s private speech in Act I reveal?',
+                        options: [
+                            'He fears he can never rule.',
+                            'He plans a dramatic reversal.',
+                            'He hates Falstaff’s company.',
+                            'He wants to flee to France.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Hal treats his tavern years as deliberate contrast before a calculated return to duty.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Is Prince Hal’s strategy of “saving up” his reputation smart or manipulative? Why?',
+                        modelAnswer: 'It is politically shrewd because people notice contrast, yet manipulative toward friends like Falstaff who assume loyalty goes both ways.'
+                    }
+                ]
+            },
+            {
+                id: 'act2',
+                tabLabel: 'Act II',
+                title: 'Stand and Deliver',
+                meta: 'Act II · Highway Robbery & Tavern Comedy',
+                paragraphs: [
+                    `Before dawn on Gad’s Hill, Falstaff and his crew robbed unsuspecting pilgrims—only for Hal and Poins, disguised in masks, to ambush the robbers and steal the loot back. Inside the tavern afterwards, Falstaff spun an ever-growing lie, claiming he had fought off dozens of attackers in the dark until Hal exposed the truth. For a brief, sharp moment, the two played out a mock interview in which Falstaff pleaded to be kept near the prince, and Hal’s answer sounded chillingly <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="預兆性嘅、不祥嘅" data-en="Serving as a warning or sign of future trouble.">ominous</span>.`,
+                    `Meanwhile, Hotspur read a letter from a cautious lord who mocked the rebellion’s chances. Furious, Hotspur urged his wife Kate onward, proving that his obsession with glory could blind him to timing and risk.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'How did the Gad’s Hill robbery end for Falstaff?',
+                        options: [
+                            'Sheriffs jailed his whole gang.',
+                            'Hal and Poins seized the loot.',
+                            'Pilgrims fought them off.',
+                            'Hotspur bought their silence.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Hal and Poins ambushed the thieves and took the stolen money back.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Plot & Tone',
+                        prompt: 'What makes the tavern’s mock king scene unsettling?',
+                        options: [
+                            'Mistress Quickly draws a knife.',
+                            'Hal’s banishment vow rings true.',
+                            'Falstaff loses his memory.',
+                            'Messengers arrest the barmaids.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Beneath the jokes, Hal’s promise to banish Falstaff foreshadows the play’s later divide.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Why do audiences often forgive Falstaff even when they know he is lying?',
+                        modelAnswer: 'His exaggeration is imaginative and self-aware rather than cruel; he turns defeat into theatre.'
+                    }
+                ]
+            },
+            {
+                id: 'act3',
+                tabLabel: 'Act III',
+                title: 'A Reckoning of Blood',
+                meta: 'Act III · Divided Maps & a Father’s Rebuke',
+                paragraphs: [
+                    `At Bangor, the rebels squabbled over a map of Britain before marching to war, their alliance already cracking under ego and superstition. In London, King Henry summoned Hal for a blistering <span class="vocab-word" tabindex="0" data-pos="n." data-zh="嚴厲斥責" data-en="Sharp, formal disapproval or scolding.">rebuke</span>, comparing the prince’s <span class="vocab-word" tabindex="0" data-pos="n." data-zh="輕浮、放縱" data-en="Lack of seriousness or moral restraint.">levity</span> to the ruined reign of Richard II.`,
+                    `Hal answered with quiet steel, swearing he would redeem every lost hour by slaying Hotspur and wearing the rebel’s favours as a badge of debt. Moved, the king granted him command of a royal division.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'What did the rebels argue over at their meeting?',
+                        options: [
+                            'Ransom terms for Mortimer.',
+                            'Dividing England’s territory.',
+                            'Hiring Flemish mercenaries.',
+                            'Crowns for Douglas’s sons.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Even before fighting, the rebels quarrelled over how to carve up the kingdom.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Character Shift',
+                        prompt: 'How did Hal win back his father’s trust?',
+                        options: [
+                            'By renouncing tavern debts.',
+                            'By pledging Hotspur’s defeat.',
+                            'By arresting Falstaff publicly.',
+                            'By surrendering his title.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Hal promised to outdo Hotspur in battle and settle his reputation in blood.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Which parent-child clash feels more damaging: Henry’s lectures to Hal, or the rebels’ mistrust of one another?',
+                        modelAnswer: 'Both hurt, though rebel mistrust is immediately fatal on a battlefield where timing decides survival.'
+                    }
+                ]
+            },
+            {
+                id: 'act4',
+                tabLabel: 'Act IV',
+                title: 'Short-Handed at Shrewsbury',
+                meta: 'Act IV · Missing Forces & False Honour',
+                paragraphs: [
+                    `Near Shrewsbury, the rebels discovered that Northumberland was “sick” and could not bring his troops, while Glendower’s forces stayed behind. Hotspur still refused to wait, choosing pride over arithmetic. On the royal side, Falstaff marched a ragged company of <span class="vocab-word" tabindex="0" data-pos="n." data-zh="烏合之眾、徵召兵" data-en="Poorly trained or reluctant recruits.">conscripts</span> whose survival he had already traded for bribes.`,
+                    `Sir Walter Blunt arrived with a royal truce offer, yet stubbornness on both sides pushed the armies toward morning collision.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Which rebel leader stayed away from Shrewsbury?',
+                        options: [
+                            'Archbishop Scroop.',
+                            'Earl of Northumberland.',
+                            'Lord Chief Justice.',
+                            'Duke of York.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Northumberland’s absence left the rebels outnumbered before the battle began.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Theme & Irony',
+                        prompt: 'What does Falstaff’s troop management expose?',
+                        options: [
+                            'Chivalry still rules camps.',
+                            'War profits the cynical.',
+                            'Royal pay arrives early.',
+                            'Archers outrank knights.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Falstaff treats military command as a cash racket rather than a sacred duty.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'When is refusing to retreat bravery, and when is it just vanity?',
+                        modelAnswer: 'It is bravery when it protects others or a vital line; it is vanity when ego ignores impossible odds.'
+                    }
+                ]
+            },
+            {
+                id: 'act5',
+                tabLabel: 'Act V',
+                title: 'What Is That Word, Honour?',
+                meta: 'Act V · Shrewsbury Field & Unfinished Peace',
+                paragraphs: [
+                    `On the field of Shrewsbury, Falstaff dismissed “honour” as an empty word that cannot mend a wound or satisfy the living—and faked his own death when Douglas charged. Meanwhile, Hal fought fiercely, saved his father’s life, and killed Hotspur in single combat, mourning the rival’s fallen youth before turning back to the campaign.`,
+                    `Victory did not end the war. King Henry dispatched forces north to crush the remaining rebels and sent Prince John against Archbishop Scroop, leaving the crown’s peace fragile.`
+                ],
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Literal Meaning',
+                        prompt: 'Who killed Hotspur at Shrewsbury?',
+                        options: [
+                            'King Henry IV.',
+                            'Prince Hal.',
+                            'Earl of Douglas.',
+                            'Sir Walter Blunt.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Hal defeated Hotspur in single combat and ended his rival’s bid for glory.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Inference & Ending',
+                        prompt: 'Why does Act V feel less like a finale than a pause?',
+                        options: [
+                            'London gates remain locked.',
+                            'Northern rebels fight on.',
+                            'Falstaff claims the throne.',
+                            'Douglas crowns Hal.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'The king immediately sends armies north and against Scroop, signalling Part 2.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Personal Reflection',
+                        prompt: 'Between Hotspur’s obsession with fame and Falstaff’s survivalism, which view of honour does the play endorse?',
+                        modelAnswer: 'Neither completely: Hotspur dies for an ego trap, Falstaff survives without dignity, and Hal tries to pair courage with restraint.'
+                    }
+                ]
+            }
+        ];
+
+        const EXTENSION_TABS = [
+            {
+                id: 'structure',
+                label: 'Story Structure',
+                intro: 'Shakespeare pairs high-stakes politics with low-stakes comedy so each scene sharpens the other.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Parallel Plots',
+                        prompt: 'How do the tavern scenes serve the history plot?',
+                        options: [
+                            'They replace battle scenes.',
+                            'They mirror and mock power.',
+                            'They resolve border treaties.',
+                            'They introduce Scotland.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Tavern parody echoes royal anxiety and tests Hal’s readiness for kingship.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Try It Yourself',
+                        prompt: 'Outline a two-track scene where a serious negotiation is echoed by a comic argument next door.',
+                        modelAnswer: 'Executives argue over quarterly splits while interns debate who gets the last pastry—both over stakes that look small outside.'
+                    }
+                ]
+            },
+            {
+                id: 'vocab',
+                label: 'Richer Vocabulary',
+                intro: 'Political drama relies on precise nouns for authority, blame, and risk.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Word Choice',
+                        prompt: 'Which word best fits a ruler’s sharp public scolding?',
+                        options: [
+                            'levity',
+                            'rebuke',
+                            'conscripts',
+                            'rebellion'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'A rebuke is a direct, formal reprimand.'
+                    },
+                    {
+                        type: 'mc',
+                        label: 'Nuance',
+                        prompt: 'In Act III, “levity” contrasts most directly with:',
+                        options: [
+                            'gravity',
+                            'clarity',
+                            'brevity',
+                            'harmony'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'Levity (lightness/frivolity) sits opposite gravity (weight/seriousness).'
+                    }
+                ]
+            },
+            {
+                id: 'dialogue',
+                label: 'Memorable Dialogue',
+                intro: 'Cadence and contrast tell you who holds moral ground before plot events catch up.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Rhetoric',
+                        prompt: 'Why is Falstaff’s honour catechism memorable?',
+                        options: [
+                            'It cites royal charters.',
+                            'It reduces glory to physics.',
+                            'It praises archers’ pay.',
+                            'It predicts London’s fire.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Falstaff punctures high rhetoric by asking what honour actually does to a body.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Write a Line',
+                        prompt: 'Write one line from a cautious advisor trying to cool down an impetuous commander.',
+                        modelAnswer: '“Courage spends easily when it isn’t counting the graves.”'
+                    }
+                ]
+            },
+            {
+                id: 'character',
+                label: 'Character Design',
+                intro: 'Foils clarify a protagonist by showing two paths they could have taken.',
+                questions: [
+                    {
+                        type: 'mc',
+                        label: 'Foil Mechanics',
+                        prompt: 'How do Hotspur and Falstaff function as foils to Hal?',
+                        options: [
+                            'Both demand the crown.',
+                            'One exaggerates duty; one dodges it.',
+                            'Both command royal fleets.',
+                            'Both outlive the king.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'Hotspur represents reckless honour; Falstaff represents shameless self-preservation.'
+                    },
+                    {
+                        type: 'short',
+                        label: 'Design a Foil',
+                        prompt: 'Create two opposing mentors for an ambitious student leader.',
+                        modelAnswer: 'One measures success only by trophies; the other skips every meeting to stay popular.'
+                    }
+                ]
+            }
+        ];
+
+        // App State
+        let currentActId = ACTS[0].id;
+        const userAnswers = {};
+        const shortAnswers = {};
+        const checkedState = {};
+
+        // DOM Elements
+        const tabsContainer = document.getElementById('act-tabs');
+        const actTitle = document.getElementById('act-title');
+        const actMeta = document.getElementById('act-meta');
+        const actBody = document.getElementById('act-body');
+        const questionsContainer = document.getElementById('questions-container');
+        const scoreBanner = document.getElementById('score-banner');
+        const scoreText = document.getElementById('score-text');
+        const scoreBadge = document.getElementById('score-badge');
+        const checkBtn = document.getElementById('check-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const passageSection = document.getElementById('passage-section');
+        const questionsDivider = document.getElementById('questions-divider');
+        const questionsSection = document.getElementById('questions-section');
+        const extensionSection = document.getElementById('extension-section');
+
+        // Tooltip Elements
+        const tooltip = document.getElementById('vocab-tooltip');
+        const ttWord = document.getElementById('tt-word');
+        const ttPos = document.getElementById('tt-pos');
+        const ttZh = document.getElementById('tt-zh');
+        const ttEn = document.getElementById('tt-en');
+
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            const allTabs = [
+                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
+                { id: 'extension', label: 'Extension' }
+            ];
+            allTabs.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentActId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentActId = tab.id;
+                    hideTooltip();
+                    renderAll();
+                });
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function getCurrentAct() {
+            return ACTS.find(a => a.id === currentActId) || ACTS[0];
+        }
+
+        function renderPassage() {
+            const act = getCurrentAct();
+            actTitle.textContent = act.title;
+            actMeta.textContent = act.meta;
+            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
+
+            actBody.querySelectorAll('.vocab-word').forEach(node => {
+                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
+                node.addEventListener('mouseleave', hideTooltip);
+                node.addEventListener('focus', e => showTooltip(e.currentTarget));
+                node.addEventListener('blur', hideTooltip);
+                node.addEventListener('click', e => {
+                    e.stopPropagation();
+                    showTooltip(e.currentTarget);
+                });
+            });
+        }
+
+        function showTooltip(el) {
+            ttWord.textContent = el.textContent.trim();
+            ttPos.textContent = el.getAttribute('data-pos') || '';
+            ttZh.textContent = el.getAttribute('data-zh') || '';
+            ttEn.textContent = el.getAttribute('data-en') || '';
+
+            tooltip.classList.add('visible');
+            tooltip.setAttribute('aria-hidden', 'false');
+
+            const rect = el.getBoundingClientRect();
+            const ttRect = tooltip.getBoundingClientRect();
+
+            let top = rect.top - ttRect.height - 10;
+            if (top < 12) top = rect.bottom + 10;
+
+            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+            const padding = 12;
+            if (left < padding) left = padding;
+            if (left + ttRect.width > window.innerWidth - padding) {
+                left = window.innerWidth - ttRect.width - padding;
+            }
+
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+            tooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderQuestions() {
+            const act = getCurrentAct();
+            const answers = userAnswers[act.id] || {};
+            const notes = shortAnswers[act.id] || {};
+            const isChecked = !!checkedState[act.id];
+
+            questionsContainer.innerHTML = '';
+
+            act.questions.forEach((q, qIndex) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-3';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                wrapper.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'space-y-1.5 pt-1';
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const isSelected = answers[qIndex] === oIndex;
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (isChecked) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (isSelected) classes += ' incorrect';
+                        } else if (isSelected) {
+                            classes += ' selected';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (!isChecked) {
+                            btn.addEventListener('click', () => {
+                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
+                                userAnswers[act.id][qIndex] = oIndex;
+                                renderQuestions();
+                            });
+                        }
+
+                        optionsList.appendChild(btn);
+                    });
+
+                    wrapper.appendChild(optionsList);
+
+                    if (isChecked && q.explanation) {
+                        const exp = document.createElement('p');
+                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        wrapper.appendChild(exp);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = notes[qIndex] || '';
+                    textarea.placeholder = 'Write your thoughts here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        if (!shortAnswers[act.id]) shortAnswers[act.id] = {};
+                        shortAnswers[act.id][qIndex] = e.target.value;
+                    });
+                    wrapper.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Model Answer';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
+                    });
+
+                    wrapper.appendChild(toggleBtn);
+                    wrapper.appendChild(modelBox);
+                }
+
+                questionsContainer.appendChild(wrapper);
+            });
+
+            updateScoreBanner();
+        }
+
+        function updateScoreBanner() {
+            const act = getCurrentAct();
+            if (!checkedState[act.id]) {
+                scoreBanner.classList.add('hidden');
+                return;
+            }
+
+            const answers = userAnswers[act.id] || {};
+            const mcQuestions = act.questions.filter(q => q.type === 'mc');
+            let correctCount = 0;
+
+            act.questions.forEach((q, idx) => {
+                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
+            });
+
+            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
+            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
+            scoreBanner.classList.remove('hidden');
+        }
+
+        function renderAll() {
+            renderTabs();
+            if (currentActId === 'extension') {
+                passageSection.classList.add('hidden');
+                questionsDivider.classList.add('hidden');
+                questionsSection.classList.add('hidden');
+                extensionSection.classList.remove('hidden');
+                renderExtension();
+            } else {
+                passageSection.classList.remove('hidden');
+                questionsDivider.classList.remove('hidden');
+                questionsSection.classList.remove('hidden');
+                extensionSection.classList.add('hidden');
+                renderPassage();
+                renderQuestions();
+            }
+        }
+
+        checkBtn.addEventListener('click', () => {
+            checkedState[currentActId] = true;
+            renderQuestions();
+            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            delete userAnswers[currentActId];
+            delete shortAnswers[currentActId];
+            delete checkedState[currentActId];
+            renderQuestions();
+        });
+
+        document.addEventListener('click', hideTooltip);
+        window.addEventListener('scroll', hideTooltip, { passive: true });
+        window.addEventListener('resize', hideTooltip);
+
+        let currentExtId = EXTENSION_TABS[0].id;
+        const extAnswers = {};
+        const extNotes = {};
+        const extTabsEl = document.getElementById('extension-tabs');
+        const extContentEl = document.getElementById('extension-content');
+
+        function renderExtension() {
+            extTabsEl.innerHTML = '';
+            EXTENSION_TABS.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = tab.id === currentExtId;
+                btn.textContent = tab.label;
+                btn.className = isActive
+                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
+                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
+                btn.addEventListener('click', () => {
+                    currentExtId = tab.id;
+                    renderExtension();
+                });
+                extTabsEl.appendChild(btn);
+            });
+
+            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
+            extContentEl.innerHTML = '';
+
+            const intro = document.createElement('p');
+            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
+            intro.textContent = activeTab.intro;
+            extContentEl.appendChild(intro);
+
+            activeTab.questions.forEach((q, qIndex) => {
+                const key = `${activeTab.id}-${qIndex}`;
+                const card = document.createElement('div');
+                card.className = 'space-y-3 pt-2';
+
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
+                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
+                `;
+                card.appendChild(header);
+
+                if (q.type === 'mc') {
+                    const list = document.createElement('div');
+                    list.className = 'space-y-1.5 pt-1';
+                    const chosen = extAnswers[key];
+
+                    q.options.forEach((optText, oIndex) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
+
+                        if (chosen !== undefined) {
+                            classes += ' disabled cursor-default';
+                            if (oIndex === q.correctIndex) classes += ' correct';
+                            else if (oIndex === chosen) classes += ' incorrect';
+                        }
+
+                        btn.className = classes;
+                        const letter = String.fromCharCode(65 + oIndex);
+                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
+
+                        if (chosen === undefined) {
+                            btn.addEventListener('click', () => {
+                                extAnswers[key] = oIndex;
+                                renderExtension();
+                            });
+                        }
+                        list.appendChild(btn);
+                    });
+
+                    card.appendChild(list);
+
+                    if (chosen !== undefined && q.explanation) {
+                        const note = document.createElement('p');
+                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
+                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
+                        card.appendChild(note);
+                    }
+                } else if (q.type === 'short') {
+                    const textarea = document.createElement('textarea');
+                    textarea.rows = 3;
+                    textarea.value = extNotes[key] || '';
+                    textarea.placeholder = 'Write your own idea here...';
+                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
+                    textarea.addEventListener('input', e => {
+                        extNotes[key] = e.target.value;
+                    });
+                    card.appendChild(textarea);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.textContent = 'Show Sample Idea';
+                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
+
+                    const modelBox = document.createElement('div');
+                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
+                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
+
+                    toggleBtn.addEventListener('click', () => {
+                        const hidden = modelBox.classList.toggle('hidden');
+                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
+                    });
+
+                    card.appendChild(toggleBtn);
+                    card.appendChild(modelBox);
+                }
+
+                extContentEl.appendChild(card);
+            });
+        }
+
+        renderAll();
+        renderExtension();
+    </script>
+</body>
+</html>
