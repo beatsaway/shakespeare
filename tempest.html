@@ -1,819 +1,448 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Tempest: The Five Acts — Reading Comprehension</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#1E3A5F'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #1F2937;
-            -webkit-font-smoothing: antialiased;
-        }
-        .vocab-word {
-            border-bottom: 1.5px dotted #1E3A5F;
-            color: #1E3A5F;
-            cursor: help;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            border-radius: 2px;
-            padding: 0 2px;
-        }
-        .vocab-word:hover,
-        .vocab-word:focus {
-            background-color: #F0F4F8;
-            outline: none;
-        }
-        #vocab-tooltip {
-            position: fixed;
-            z-index: 50;
-            max-width: 280px;
-            background-color: #111827;
-            color: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        #vocab-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .mc-option {
-            background-color: #F9FAFB;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .mc-option:hover:not(.disabled) {
-            background-color: #F3F4F6;
-        }
-        .mc-option.selected {
-            background-color: #EBF1F6;
-            color: #1E3A5F;
-            font-weight: 500;
-        }
-        .mc-option.correct {
-            background-color: #ECFDF5;
-            color: #065F46;
-            font-weight: 500;
-        }
-        .mc-option.incorrect {
-            background-color: #FEF2F2;
-            color: #991B1B;
-        }
-    </style>
+    <meta name="description" content="Follow magic, betrayal, storms and forgiveness on Prospero’s island across all five acts. Reading comprehension and literary analysis for Key Stage 3 English.">
+    <title>The Tempest: The Five Acts — KS3 Reading Comprehension</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/play.css">
 </head>
-<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
-
-    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-
-        <header class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                English Literature · In-Depth Reading Comprehension
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
-                The Tempest: The Five Acts
-            </h1>
-            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                Follow magic, betrayal, storms, and forgiveness on Prospero’s island across all five acts. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
-            </p>
+<body>
+    <main class="page">
+        <header class="site-header">
+            <a class="back-link" href="index.html">← All plays</a>
+            <p class="eyebrow">Key Stage 3 English · Reading comprehension and literary analysis</p>
+            <h1>The Tempest: The Five Acts</h1>
+            <p class="intro">Follow magic, betrayal, storms and forgiveness on Prospero’s island across all five acts. Hover or tap any <span class="inline-key">underlined word</span> for its meaning.</p>
         </header>
 
-        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of The Tempest"></nav>
+        <nav id="act-tabs" class="tabs" aria-label="Acts of The Tempest"></nav>
 
-        <article id="passage-section" class="mb-12">
-            <div class="mb-6">
-                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
-                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+        <article id="passage-section" class="passage-section">
+            <div class="passage-heading">
+                <h2 id="act-title"></h2>
+                <p id="act-meta" class="meta"></p>
             </div>
-            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5"></div>
+            <div id="act-body" class="act-body"></div>
         </article>
 
-        <hr id="questions-divider" class="border-gray-100 my-10">
+        <hr id="questions-divider" class="divider">
 
         <section id="questions-section" aria-labelledby="questions-heading">
-            <div class="flex items-center justify-between mb-8">
-                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
-                    Comprehension Check
-                </h3>
-                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            <div class="section-head">
+                <h3 id="questions-heading">Comprehension check</h3>
+                <span class="helper">Read the act, then choose your answers</span>
             </div>
 
-            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
-                <p id="score-text" class="text-sm font-medium text-ink"></p>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            <div id="score-banner" class="score-banner" hidden>
+                <p id="score-text"></p>
+                <span id="score-badge" class="score-badge"></span>
             </div>
 
-            <div id="questions-container" class="space-y-9"></div>
+            <div id="questions-container" class="questions"></div>
 
-            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
-                    Check Answers
-                </button>
-                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
-                    Reset
-                </button>
+            <div class="actions">
+                <button id="reset-btn" type="button" class="btn btn-secondary">Reset this act</button>
             </div>
         </section>
 
-        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                    Extension Practice · Writer’s Craft
-                </p>
-                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
-                    Learning from Shakespeare’s Craft
-                </h3>
-                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                    Use <em>The Tempest</em> to explore symbolism, power dynamics, richer vocabulary, and forgiveness arcs.
-                </p>
+        <section id="extension-section" class="extension-section" aria-labelledby="extension-heading" hidden>
+            <div class="extension-head">
+                <p class="eyebrow">Extension practice · Writer’s craft</p>
+                <h3 id="extension-heading">Learning from Shakespeare’s craft</h3>
+                <p class="ext-intro">Explore how objects, power, language and character change work together on Prospero’s island.</p>
             </div>
 
-            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories"></nav>
-            <div id="extension-content" class="space-y-6 pt-2"></div>
+            <nav id="extension-tabs" class="tabs" aria-label="Writer’s craft categories"></nav>
+            <div id="extension-content" class="extension-content"></div>
         </section>
 
-        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
-            Adapted from William Shakespeare’s <em>The Tempest</em> in a narrative reading format.
+        <footer class="site-footer">
+            A plain-English Key Stage 3 retelling of William Shakespeare’s <em>The Tempest</em>, with comprehension and writer’s craft activities.
         </footer>
     </main>
 
     <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
-        <div class="flex items-baseline gap-2 mb-1">
-            <span id="tt-word" class="font-semibold text-sm text-white"></span>
-            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        <div class="tt-head">
+            <span id="tt-word" class="tt-word"></span>
+            <span id="tt-pos" class="tt-pos"></span>
         </div>
-        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
-        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+        <p id="tt-definition" class="tt-definition"></p>
     </div>
 
     <script>
         const ACTS = [
+    {
+        "id": "act1",
+        "tabLabel": "Act I",
+        "title": "A Conjured Storm",
+        "meta": "Act I · Shipwreck and Exiled Histories",
+        "paragraphs": [
+            "A roaring <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A violent storm with very strong winds, especially at sea.\">tempest</span> tore at a royal ship sailing from Tunis to Naples, throwing King Alonso, his brother Sebastian, his son Ferdinand and Antonio, the Duke of Milan, into panicked chaos. Watching safely from a nearby island, fifteen-year-old Miranda begged her father, Prospero, to calm the waves. Prospero reassured her that not a single hair on the ship had been harmed: the storm was his own magic, raised to bring his old enemies ashore.",
+            "Twelve years earlier, Antonio had <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"v.\" data-definition=\"Took a throne or position of power illegally or by force.\">usurped</span> Prospero’s dukedom and cast him and baby Miranda adrift at sea. Now, with the help of Ariel—an airy spirit whom Prospero had freed from a pine tree and promised eventual liberty—Prospero used magic to keep the nobles separated across the island. When Ariel led young Ferdinand to Miranda, the two fell instantly in love, though Prospero pretended to be harsh and set Ferdinand to hauling logs to test his sincerity. Meanwhile, Caliban, the island’s bitter native, cursed Prospero for taking his land and forcing him into <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The state of being forced to work for someone as a servant or slave.\">servitude</span>. Caliban had once tried to hurt Miranda, and Prospero now punished him; yet Caliban insisted that the island had belonged to his mother and to him."
+        ],
+        "questions": [
             {
-                id: 'act1',
-                tabLabel: 'Act I',
-                title: 'A Conjured Storm',
-                meta: 'Act I · Shipwreck & Exiled Histories',
-                paragraphs: [
-                    'A roaring <span class="vocab-word" tabindex="0" data-pos="n." data-zh="暴風雨、猛烈嘅風暴" data-en="A violent windy storm, especially at sea.">tempest</span> tore at a royal ship sailing from Tunis to Naples, throwing King Alonso, his brother Sebastian, his son Ferdinand, and Antonio, the Duke of Milan, into panicked chaos. Watching safely from a nearby island, fifteen-year-old Miranda begged her father, Prospero, to calm the waves. Prospero reassured her that not a single hair was harmed—the storm was his own magic, raised to bring his old enemies ashore.',
-                    'Twelve years earlier, Antonio had <span class="vocab-word" tabindex="0" data-pos="v." data-zh="篡奪、強行奪取（權力或地位）" data-en="To take a position of power or throne illegally or by force.">usurped</span> Prospero’s dukedom and cast him and baby Miranda adrift at sea. Now, with the help of Ariel—an airy spirit freed from a tree—Prospero kept the nobles separated across the island. When Ariel led young Ferdinand to Miranda, the two fell instantly in love, though Prospero pretended to be harsh and set Ferdinand to hauling logs to test his sincerity. Meanwhile, Caliban, the island’s bitter native forced into <span class="vocab-word" tabindex="0" data-pos="n." data-zh="奴役、被奴役嘅狀態" data-en="The state of being held as a slave or forced servant.">servitude</span>, cursed Prospero for taking his land.'
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "Why did Prospero conjure the storm that wrecked the royal ship?",
+                "options": [
+                    "To drown King Alonso and claim the throne of Naples for himself.",
+                    "To bring his old enemies ashore so that he could confront them on his island.",
+                    "To punish Ariel for refusing to obey his magical commands.",
+                    "To stop Ferdinand from ever meeting Miranda."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'Why did Prospero conjure the storm that wrecked the royal ship?',
-                        options: [
-                            'To drown King Alonso and claim the throne of Naples for himself.',
-                            'To bring his old enemies ashore so he could confront them on his island.',
-                            'To punish Ariel for refusing to obey his magical commands.',
-                            'To stop Ferdinand from ever meeting Miranda.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Prospero assures Miranda that nobody is hurt; he raised the storm to bring the men who betrayed him to the island.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Power & Conflict',
-                        prompt: 'How are Ariel and Caliban’s relationships with Prospero similar?',
-                        options: [
-                            'Both are bound to serve Prospero using his magic and authority.',
-                            'Both are noble princes shipwrecked on the island with Alonso.',
-                            'Both freely choose to help Prospero take revenge on Milan.',
-                            'Both conspire together to steal Prospero’s books in Act I.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Both Ariel (seeking promised freedom) and Caliban (forced into labour) are under Prospero’s control.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Do you think Prospero is justified in treating Caliban harshly? Why or why not?',
-                        modelAnswer: 'Answers will vary. Some point out Caliban tried to harm Miranda and resents Prospero’s authority; others note that Prospero arrived as an outsider, claimed Caliban’s island, and forced him into servitude.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Prospero reassured her that not a single hair on the ship had been harmed: the storm was his own magic, raised to bring his old enemies ashore."
+                ],
+                "explanation": "Prospero does not want the sailors to drown. He uses the storm to bring his enemies to the island, where he can face them and test them."
             },
             {
-                id: 'act2',
-                tabLabel: 'Act II',
-                title: 'Plots on Opposite Sides',
-                meta: 'Act II · Treachery & Comic Mischief',
-                paragraphs: [
-                    'Believing Ferdinand had drowned, King Alonso wandered the shore in grief, while kindly councillor Gonzalo tried to cheer him by imagining an ideal island without kings or poverty. Yet when Ariel lulled Alonso and Gonzalo to sleep, Antonio whispered to Sebastian to murder his sleeping brother and seize the crown of Naples. Only Ariel’s timely song woke the king and ruined their <span class="vocab-word" tabindex="0" data-pos="n." data-zh="叛國、背叛（謀害君主或國家）" data-en="The crime of betraying one’s country or ruler.">treason</span>.',
-                    'Farther down the beach, comedy mirrored court intrigue. Caliban stumbled upon two shipwrecked fools: Stephano, a drunken butler, and Trinculo, a jester. Amazed by Stephano’s bottle of wine, Caliban knelt before him as a new master and vowed to serve him faithfully if Stephano helped overthrow Prospero. Shakespeare placed two matching <span class="vocab-word" tabindex="0" data-pos="n." data-zh="陰謀、密謀" data-en="A secret plan by a group to do something unlawful or harmful.">conspiracies</span> side by side—one led by nobles, one led by clowns.'
+                "type": "mc",
+                "label": "Power and conflict",
+                "prompt": "How are Ariel and Caliban’s relationships with Prospero similar?",
+                "options": [
+                    "Both are bound to serve Prospero, although Ariel has been promised freedom and Caliban is forced to obey.",
+                    "Both are noble princes shipwrecked on the island with Alonso.",
+                    "Both freely choose to help Prospero take revenge on Milan.",
+                    "Both conspire together to steal Prospero’s books in Act I."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Plot & Suspense',
-                        prompt: 'Who stops Antonio and Sebastian from murdering King Alonso in his sleep?',
-                        options: [
-                            'Ferdinand arrives with Miranda to defend his father.',
-                            'Ariel wakes Gonzalo and the king just in time.',
-                            'Caliban warns Alonso about the plot.',
-                            'Prospero appears in person and arrests both men.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Ariel sings into Gonzalo’s ear to wake him, interrupting Antonio and Sebastian before they can strike.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Structure & Contrast',
-                        prompt: 'What parallel does Act II build between the nobles and Caliban’s group?',
-                        options: [
-                            'Both groups decide to build a raft and leave the island.',
-                            'Both groups plot to overthrow a sleeping or distracted ruler.',
-                            'Both groups refuse to trust Prospero’s magic.',
-                            'Both groups try to rescue Ferdinand from log-carrying.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Antonio and Sebastian plot to kill Alonso for his crown, while Caliban encourages Stephano and Trinculo to overthrow Prospero.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why is Caliban eager to trade one master (Prospero) for another (Stephano)?',
-                        modelAnswer: 'He hates Prospero’s punishments so deeply that he naively mistakes Stephano’s wine and foolish confidence for real power and freedom.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "Now, with the help of Ariel—an airy spirit whom Prospero had freed from a pine tree and promised eventual liberty—Prospero used magic to keep the nobles separated across the island.",
+                    "Meanwhile, Caliban, the island’s bitter native, cursed Prospero for taking his land and forcing him into servitude."
+                ],
+                "explanation": "Both Ariel and Caliban must obey Prospero, but their situations are different. Ariel is serving in return for a promise of freedom, while Caliban is forced into servitude and believes that Prospero stole his land."
             },
             {
-                id: 'act3',
-                tabLabel: 'Act III',
-                title: 'Logs, Vows, and a Vanishing Feast',
-                meta: 'Act III · Love Tested & Guilt Awakened',
-                paragraphs: [
-                    'Outside Prospero’s cell, Ferdinand patiently carried heavy logs, declaring the hard labour sweet because it let him glimpse Miranda. Moved by his devotion, Miranda defied her father’s warning and openly proposed marriage—leaving Prospero quietly delighted as he watched from afar. Elsewhere, Caliban urged Stephano to steal Prospero’s magic books first, warning that without them the sorcerer had no power.',
-                    'Meanwhile, the exhausted nobles were stunned when strange island spirits laid out a magnificent banquet before them. Just as they reached for the food, thunder cracked and Ariel swept in disguised as a fierce harpy, making the feast vanish. Reminding Alonso, Antonio, and Sebastian of how they had cast Prospero and Miranda to the sea, Ariel accused them of cruelty and left them paralyzed by <span class="vocab-word" tabindex="0" data-pos="n." data-zh="內疚、深深嘅悔恨" data-en="Deep guilt and regret for a wrong done in the past.">remorse</span>.'
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Do you think Prospero is justified in treating Caliban harshly? Explain both sides using evidence from Act I.",
+                "modelAnswer": "Answers will vary. Prospero punishes Caliban because Caliban once tried to hurt Miranda, and Caliban now curses him. On the other hand, Caliban says that the island belonged to his mother and to him, and that Prospero took his land and forced him into servitude. A strong answer weighs both the danger Caliban posed and the injustice of taking his home."
+            }
+        ]
+    },
+    {
+        "id": "act2",
+        "tabLabel": "Act II",
+        "title": "Plots on Opposite Sides",
+        "meta": "Act II · Treachery and Comic Mischief",
+        "paragraphs": [
+            "Believing that Ferdinand had drowned, King Alonso wandered the shore in grief, while kindly councillor Gonzalo tried to cheer him by imagining an ideal island without kings or poverty. Gonzalo imagined a world without rich or poor, weapons or work, but Alonso was too grief-stricken to enjoy the idea. The other lords were exhausted and frightened, and soon sleep overcame them. Yet when Ariel lulled Alonso and Gonzalo to sleep, Antonio whispered to Sebastian to murder his sleeping brother and seize the crown of Naples. This was <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The crime of betraying one’s country or ruler.\">treason</span>. Only Ariel’s timely song woke Gonzalo and the king, ruining their plot.",
+            "Farther down the beach, comedy mirrored court intrigue. Caliban stumbled upon two shipwrecked fools: Stephano, a drunken butler, and Trinculo, a jester. Amazed by Stephano’s bottle of wine, Caliban knelt before him as a new master and vowed to serve him faithfully if Stephano helped overthrow Prospero. The foolish butler enjoyed being treated like a king and promised to help. Shakespeare placed two matching <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Secret plans made by a group to do something harmful or unlawful.\">conspiracies</span> side by side—one led by nobles, one led by clowns."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Plot and suspense",
+                "prompt": "Who stops Antonio and Sebastian from murdering King Alonso in his sleep?",
+                "options": [
+                    "Ferdinand arrives with Miranda to defend his father.",
+                    "Ariel wakes Gonzalo and the king just in time.",
+                    "Caliban warns Alonso about the plot.",
+                    "Prospero appears in person and arrests both men."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Character & Theme',
-                        prompt: 'What does Ferdinand’s willingness to carry logs show Miranda and Prospero?',
-                        options: [
-                            'He is willing to endure humble labour out of genuine love for Miranda.',
-                            'He is secretly trying to weaken Prospero’s defenses.',
-                            'He plans to use the logs to build an escape raft.',
-                            'He wants to prove he is stronger than Caliban.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'His humble obedience and devotion prove to Prospero that his love for Miranda is sincere.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Symbolism',
-                        prompt: 'According to Caliban, where does Prospero’s true power reside?',
-                        options: [
-                            'In his royal sword from Milan.',
-                            'In his magic books.',
-                            'In King Alonso’s pardon.',
-                            'In Miranda’s bracelet.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Caliban warns Stephano to seize Prospero’s books first, because without them he cannot command the spirits.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why is the vanishing banquet such an effective punishment for the nobles?',
-                        modelAnswer: 'It offers temptation and comfort only to snatch it away—forcing them to feel helpless, just as Prospero felt when they stripped him of his dukedom.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Only Ariel’s timely song woke Gonzalo and the king, ruining their plot."
+                ],
+                "explanation": "Ariel’s song breaks the sleep of Gonzalo and Alonso before Antonio and Sebastian can carry out the murder. Prospero stays hidden and works through Ariel."
             },
             {
-                id: 'act4',
-                tabLabel: 'Act IV',
-                title: 'Stuff That Dreams Are Made On',
-                meta: 'Act IV · The Masque & the Interrupted Plot',
-                paragraphs: [
-                    'Satisfied that Ferdinand had passed every test, Prospero gave his blessing to the young couple’s engagement and conjured a dazzling masque of goddesses and spirits to celebrate their future. Yet right in the middle of the joyful dance, Prospero suddenly remembered Caliban’s plot. Waving the spirits away, he reflected that the entire world, like a passing dream, would one day dissolve into thin air—calling humans “such stuff as dreams are made on.”',
-                    'When Stephano, Trinculo, and Caliban crept toward Prospero’s cell, Ariel hung gleaming royal garments on a line outside to distract them. While the two fools greedily snatched the clothes, Caliban pleaded in vain for them to stay focused on the mission. Before they could strike, Prospero unleashed <span class="vocab-word" tabindex="0" data-pos="n." data-zh="幻象、虛幻嘅景象" data-en="A deceptive appearance or magical vision that seems real.">illusion</span>ary hounds, driving all three screaming into the marshes.'
+                "type": "mc",
+                "label": "Structure and contrast",
+                "prompt": "What parallel does Act II build between the nobles and Caliban’s group?",
+                "options": [
+                    "Both groups decide to build a raft and leave the island.",
+                    "Both groups plot to overthrow the person in power.",
+                    "Both groups refuse to trust Prospero’s magic.",
+                    "Both groups try to rescue Ferdinand from log-carrying."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Plot Mechanics',
-                        prompt: 'Why do Stephano and Trinculo fail to reach Prospero’s cell in Act IV?',
-                        options: [
-                            'They get distracted stealing glittering clothes hung out as a trap.',
-                            'Ferdinand challenges them to a duel on the beach.',
-                            'Caliban changes his mind and locks them in a cave.',
-                            'Miranda hides Prospero’s books in the forest.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Greedy for the shiny garments Ariel hung outside, Stephano and Trinculo ignore Caliban’s warnings and are chased away by spirit hounds.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Theme & Meaning',
-                        prompt: 'What idea does Prospero express with the line “such stuff as dreams are made on”?',
-                        options: [
-                            'Revenge lasts forever even after enemies die.',
-                            'Earthly power, spectacles, and human life are brief and fragile.',
-                            'Only spirits on the island are truly alive.',
-                            'Marriage promises are meant to be forgotten.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The vanishing masque reminds Prospero—and the audience—how temporary all human achievements and theatrical illusions are.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why is Caliban suddenly smarter than Stephano and Trinculo during the clothing trap?',
-                        modelAnswer: 'Unlike the two greedy fools who get distracted by shiny clothes, Caliban stays focused on his real goal—freedom from Prospero.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Yet when Ariel lulled Alonso and Gonzalo to sleep, Antonio whispered to Sebastian to murder his sleeping brother and seize the crown of Naples.",
+                    "Amazed by Stephano’s bottle of wine, Caliban knelt before him as a new master and vowed to serve him faithfully if Stephano helped overthrow Prospero."
+                ],
+                "explanation": "Antonio and Sebastian plot to kill Alonso and take the crown of Naples. Caliban promises to serve Stephano if Stephano overthrows Prospero. The two plots mirror each other, one serious and one comic."
             },
             {
-                id: 'act5',
-                tabLabel: 'Act V',
-                title: 'Breaking the Staff',
-                meta: 'Act V · Forgiveness & Farewell to Magic',
-                paragraphs: [
-                    'As the sun dipped low, Ariel reported that Alonso, Antonio, and Sebastian were broken with sorrow. Even the spirit admitted that if he were human, he would pity them. Touched by Ariel’s words, Prospero made his hardest choice: “the rarer action is in virtue than in vengeance.” He swore to forgive his enemies, break his magic staff, and drown his books deep beneath the sea.',
-                    'Gathering everyone before his cell, Prospero revealed himself as the rightful Duke of Milan, forgave Antonio’s treachery, and pulled back a curtain to show Alonso a joyful sight—Ferdinand and Miranda calmly playing chess, alive and in love. With the royal ship safely restored, Prospero kept his final promise: granting Ariel <span class="vocab-word" tabindex="0" data-pos="n." data-zh="解放、重獲自由" data-en="The act of setting someone free from control or captivity.">emancipation</span> into the open sky. Stepping forward alone, Prospero asked the audience to release him from the stage with their applause.'
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why is Caliban eager to trade one master, Prospero, for another, Stephano?",
+                "modelAnswer": "Caliban hates Prospero’s punishments and believes that Prospero stole his island. He is amazed by Stephano’s wine and foolish confidence, and he mistakes these for real power and freedom. His plan is understandable, but it is also naive: Stephano is a drunken butler who is unlikely to make a good master."
+            }
+        ]
+    },
+    {
+        "id": "act3",
+        "tabLabel": "Act III",
+        "title": "Logs, Vows and a Vanishing Feast",
+        "meta": "Act III · Love Tested and Guilt Awakened",
+        "paragraphs": [
+            "Outside Prospero’s cell, Ferdinand patiently carried heavy logs, declaring the hard labour sweet because it let him glimpse Miranda. Moved by his devotion, Miranda defied her father’s warning and openly proposed marriage—leaving Prospero quietly delighted as he watched from afar. Miranda told Ferdinand that she would marry no one else, and he promised to love and serve her for the rest of his life. Elsewhere, Caliban urged Stephano to steal Prospero’s magic books first, warning that without them the sorcerer had no power.",
+            "Meanwhile, the exhausted nobles were stunned when strange island spirits laid out a magnificent banquet before them. Just as they reached for the food, thunder cracked and Ariel swept in disguised as a fierce <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"In Greek myth, a fierce bird-woman who carried people off as punishment.\">harpy</span>, making the feast vanish. The spirits danced and sang, then disappeared, leaving the nobles bewildered and afraid. Reminding Alonso, Antonio and Sebastian of how they had cast Prospero and Miranda to the sea, Ariel accused them of cruelty and left them paralysed by <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Deep guilt and regret for a wrong done in the past.\">remorse</span>."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Character and theme",
+                "prompt": "What does Ferdinand’s willingness to carry logs show Miranda and Prospero?",
+                "options": [
+                    "He is willing to endure humble labour out of genuine love for Miranda.",
+                    "He is secretly trying to weaken Prospero’s defences.",
+                    "He plans to use the logs to build an escape raft.",
+                    "He wants to prove that he is stronger than Caliban."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Theme & Resolution',
-                        prompt: 'What finally convinces Prospero to choose forgiveness over revenge in Act V?',
-                        options: [
-                            'Miranda threatens to leave the island forever.',
-                            'Ariel’s reminder of compassion moves him to value virtue over vengeance.',
-                            'Alonso promises to pay Prospero a ransom in gold.',
-                            'Antonio offers to surrender his life in battle.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Hearing Ariel speak of pity for the suffering nobles convinces Prospero that forgiveness is nobler than revenge.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Symbolism',
-                        prompt: 'What does Prospero’s promise to break his staff and drown his books symbolize?',
-                        options: [
-                            'He is giving up his magical control and returning to ordinary human life.',
-                            'He wants to punish Caliban one last time before leaving.',
-                            'He plans to teach Ferdinand dark sorcery in Naples.',
-                            'He fears Ariel will steal his books at night.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Destroying his staff and books marks his surrender of absolute power and his farewell to magic (often read as Shakespeare’s farewell to the stage).'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Do you find Prospero’s forgiveness completely generous, or does he still seem in control at the end?',
-                        modelAnswer: 'Answers will vary. He genuinely spares his enemies and frees Ariel, yet he forgives Antonio rather coldly and orchestrates the final reveal like a master director.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "Outside Prospero’s cell, Ferdinand patiently carried heavy logs, declaring the hard labour sweet because it let him glimpse Miranda."
+                ],
+                "explanation": "Ferdinand does not complain about the hard, lowly work because it brings him closer to Miranda. His patience proves to Prospero that his love is sincere."
+            },
+            {
+                "type": "mc",
+                "label": "Symbolism",
+                "prompt": "According to Caliban, where does Prospero’s true power reside?",
+                "options": [
+                    "In his royal sword from Milan.",
+                    "In his magic books.",
+                    "In King Alonso’s pardon.",
+                    "In Miranda’s bracelet."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Elsewhere, Caliban urged Stephano to steal Prospero’s magic books first, warning that without them the sorcerer had no power."
+                ],
+                "explanation": "Caliban understands that Prospero’s power comes from his books of magic. If Stephano steals them first, Prospero will no longer be able to command the spirits."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why is the vanishing banquet such an effective punishment for the nobles?",
+                "modelAnswer": "The banquet offers food and comfort to hungry, exhausted men and then snatches it away. It makes them feel helpless. It also reminds them of what they did to Prospero: they stripped him of his dukedom and left him with nothing. Ariel’s accusation turns the lost feast into a lesson about their past cruelty."
             }
-        ];
-
-        let currentActId = ACTS[0].id;
-        const userAnswers = {};
-        const checkedState = {};
-
-        const tabsContainer = document.getElementById('act-tabs');
-        const actTitle = document.getElementById('act-title');
-        const actMeta = document.getElementById('act-meta');
-        const actBody = document.getElementById('act-body');
-        const questionsContainer = document.getElementById('questions-container');
-        const scoreBanner = document.getElementById('score-banner');
-        const scoreText = document.getElementById('score-text');
-        const scoreBadge = document.getElementById('score-badge');
-        const checkBtn = document.getElementById('check-btn');
-        const resetBtn = document.getElementById('reset-btn');
-
-        const tooltip = document.getElementById('vocab-tooltip');
-        const ttWord = document.getElementById('tt-word');
-        const ttPos = document.getElementById('tt-pos');
-        const ttZh = document.getElementById('tt-zh');
-        const ttEn = document.getElementById('tt-en');
-
-        const passageSection = document.getElementById('passage-section');
-        const questionsDivider = document.getElementById('questions-divider');
-        const questionsSection = document.getElementById('questions-section');
-        const extensionSection = document.getElementById('extension-section');
-
-        function renderTabs() {
-            tabsContainer.innerHTML = '';
-            const allTabs = [
-                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
-                { id: 'extension', label: 'Extension' }
-            ];
-            allTabs.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentActId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentActId = tab.id;
-                    hideTooltip();
-                    renderAll();
-                });
-                tabsContainer.appendChild(btn);
-            });
-        }
-
-        function getCurrentAct() {
-            return ACTS.find(a => a.id === currentActId) || ACTS[0];
-        }
-
-        function renderPassage() {
-            const act = getCurrentAct();
-            actTitle.textContent = act.title;
-            actMeta.textContent = act.meta;
-            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
-
-            actBody.querySelectorAll('.vocab-word').forEach(node => {
-                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
-                node.addEventListener('mouseleave', hideTooltip);
-                node.addEventListener('focus', e => showTooltip(e.currentTarget));
-                node.addEventListener('blur', hideTooltip);
-                node.addEventListener('click', e => {
-                    e.stopPropagation();
-                    showTooltip(e.currentTarget);
-                });
-            });
-        }
-
-        function showTooltip(el) {
-            ttWord.textContent = el.textContent.trim();
-            ttPos.textContent = el.getAttribute('data-pos') || '';
-            ttZh.textContent = el.getAttribute('data-zh') || '';
-            ttEn.textContent = el.getAttribute('data-en') || '';
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const rect = el.getBoundingClientRect();
-            const ttRect = tooltip.getBoundingClientRect();
-
-            let top = rect.top - ttRect.height - 10;
-            if (top < 12) top = rect.bottom + 10;
-
-            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
-            const padding = 12;
-            if (left < padding) left = padding;
-            if (left + ttRect.width > window.innerWidth - padding) {
-                left = window.innerWidth - ttRect.width - padding;
+        ]
+    },
+    {
+        "id": "act4",
+        "tabLabel": "Act IV",
+        "title": "Such Stuff as Dreams Are Made On",
+        "meta": "Act IV · The Masque and the Interrupted Plot",
+        "paragraphs": [
+            "Satisfied that Ferdinand had passed every test, Prospero gave his blessing to the young couple’s engagement and conjured a dazzling <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A dramatic entertainment with music, dancing and beautiful costumes.\">masque</span> of goddesses and spirits to celebrate their future. The goddesses blessed the couple with a rich harvest and fair weather, and Ferdinand and Miranda watched in wonder. Yet right in the middle of the joyful dance, Prospero suddenly remembered Caliban’s plot. Waving the spirits away, he reflected that the entire world, like a passing dream, would one day dissolve into thin air—calling humans “such stuff as dreams are made on.”",
+            "When Stephano, Trinculo and Caliban crept towards Prospero’s cell, Ariel hung gleaming royal garments on a line outside to distract them. While the two fools greedily snatched the clothes, Caliban pleaded in vain for them to stay focused on the mission. Before they could strike, Prospero unleashed a pack of terrifying hounds—<span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"False images or appearances created by magic or trickery.\">illusions</span> that drove all three screaming into the marshes. The hounds were not real animals, but shapes created by magic, and the three men fled in terror."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Plot",
+                "prompt": "Why do Stephano and Trinculo fail to reach Prospero’s cell in Act IV?",
+                "options": [
+                    "They get distracted by glittering clothes hung out as a trap.",
+                    "Ferdinand challenges them to a duel on the beach.",
+                    "Caliban changes his mind and locks them in a cave.",
+                    "Miranda hides Prospero’s books in the forest."
+                ],
+                "correctIndex": 0,
+                "evidence": [
+                    "When Stephano, Trinculo and Caliban crept towards Prospero’s cell, Ariel hung gleaming royal garments on a line outside to distract them.",
+                    "While the two fools greedily snatched the clothes, Caliban pleaded in vain for them to stay focused on the mission."
+                ],
+                "explanation": "Ariel turns the men’s greed against them. Stephano and Trinculo cannot resist the shiny clothes, so they waste time and are chased away by Prospero’s magical hounds."
+            },
+            {
+                "type": "mc",
+                "label": "Theme and meaning",
+                "prompt": "What idea does Prospero express with the line “such stuff as dreams are made on”?",
+                "options": [
+                    "That revenge lasts for ever, even after enemies die.",
+                    "That earthly power, spectacles and human life are brief and fragile.",
+                    "That only spirits on the island are truly alive.",
+                    "That marriage promises are meant to be forgotten."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Waving the spirits away, he reflected that the entire world, like a passing dream, would one day dissolve into thin air—calling humans “such stuff as dreams are made on.”"
+                ],
+                "explanation": "Prospero has just watched his beautiful masque vanish. He realises that everything in human life—power, celebrations, palaces and people—is temporary, like a dream that fades when we wake."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "How does Caliban’s behaviour during the clothing trap contrast with Stephano’s and Trinculo’s?",
+                "modelAnswer": "Caliban stays focused on the real goal: getting to Prospero’s cell and gaining freedom. He pleads with Stephano and Trinculo to ignore the clothes and keep moving. The two fools are greedy for shiny things and cannot concentrate. The contrast is comic, but it also suggests that Caliban is more serious and clear-sighted than his new masters."
             }
-
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        }
-
-        function hideTooltip() {
-            tooltip.classList.remove('visible');
-            tooltip.setAttribute('aria-hidden', 'true');
-        }
-
-        function renderQuestions() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            const isChecked = !!checkedState[act.id];
-
-            questionsContainer.innerHTML = '';
-
-            act.questions.forEach((q, qIndex) => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'space-y-3';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                wrapper.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const optionsList = document.createElement('div');
-                    optionsList.className = 'space-y-1.5 pt-1';
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        const isSelected = answers[qIndex] === oIndex;
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (isChecked) {
-                            classes += ' disabled cursor-default';
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (isSelected) classes += ' incorrect';
-                        } else if (isSelected) {
-                            classes += ' selected';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        if (!isChecked) {
-                            btn.addEventListener('click', () => {
-                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                                userAnswers[act.id][qIndex] = oIndex;
-                                renderQuestions();
-                            });
-                        }
-
-                        optionsList.appendChild(btn);
-                    });
-
-                    wrapper.appendChild(optionsList);
-
-                    if (isChecked && q.explanation) {
-                        const exp = document.createElement('p');
-                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        wrapper.appendChild(exp);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your thoughts here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    wrapper.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Model Answer';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
-                    });
-
-                    wrapper.appendChild(toggleBtn);
-                    wrapper.appendChild(modelBox);
-                }
-
-                questionsContainer.appendChild(wrapper);
-            });
-
-            updateScoreBanner();
-        }
-
-        function updateScoreBanner() {
-            const act = getCurrentAct();
-            const isChecked = !!checkedState[act.id];
-            if (!isChecked) {
-                scoreBanner.classList.add('hidden');
-                return;
+        ]
+    },
+    {
+        "id": "act5",
+        "tabLabel": "Act V",
+        "title": "Breaking the Staff",
+        "meta": "Act V · Forgiveness and Farewell to Magic",
+        "paragraphs": [
+            "As the sun dipped low, Ariel reported that Alonso, Antonio and Sebastian were broken with sorrow. Even the spirit admitted that if he were human, he would pity them. Touched by Ariel’s words, Prospero made his hardest choice: “the rarer action is in <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Behaviour that shows high moral standards, such as mercy and honesty.\">virtue</span> than in <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Punishment or harm done to someone in return for a wrong.\">vengeance</span>.” He swore to forgive his enemies, break his magic staff and drown his books deep beneath the sea.",
+            "Gathering everyone before his cell, Prospero revealed himself as the rightful Duke of Milan and forgave Antonio’s treachery. He warned the lords that he could expose their plot, however, and held them inside a magic circle, so even his forgiveness was carefully staged. Then he pulled back a curtain to show Alonso a joyful sight—Ferdinand and Miranda calmly playing chess, alive and in love. With the royal ship safely restored, Prospero kept his final promise: granting Ariel <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The act of setting someone free from control or captivity.\">emancipation</span> into the open sky. Stepping forward alone, Prospero asked the audience to release him from the stage with their applause."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Theme and resolution",
+                "prompt": "What finally convinces Prospero to choose forgiveness over revenge in Act V?",
+                "options": [
+                    "Miranda threatens to leave the island for ever.",
+                    "Ariel’s reminder of compassion moves him to value virtue over vengeance.",
+                    "Alonso promises to pay Prospero a ransom in gold.",
+                    "Antonio offers to surrender his life in battle."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Even the spirit admitted that if he were human, he would pity them.",
+                    "Touched by Ariel’s words, Prospero made his hardest choice: “the rarer action is in virtue than in vengeance.”"
+                ],
+                "explanation": "Ariel says that he would pity the suffering nobles if he were human. Prospero is moved by this display of compassion and decides that forgiveness is nobler than revenge."
+            },
+            {
+                "type": "mc",
+                "label": "Symbolism",
+                "prompt": "What does Prospero’s promise to break his staff and drown his books symbolise?",
+                "options": [
+                    "He is giving up his magical control and returning to ordinary human life.",
+                    "He wants to punish Caliban one last time before leaving.",
+                    "He plans to teach Ferdinand dark sorcery in Naples.",
+                    "He fears that Ariel will steal his books at night."
+                ],
+                "correctIndex": 0,
+                "evidence": [
+                    "He swore to forgive his enemies, break his magic staff and drown his books deep beneath the sea."
+                ],
+                "explanation": "The staff and books are the sources of Prospero’s magic. Destroying them shows that he is giving up his extraordinary power, forgiving his enemies and returning to life as an ordinary Duke. Some readers also see this as Shakespeare’s farewell to the theatre."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Do you find Prospero’s forgiveness completely generous, or does he still seem in control at the end? Explain your view.",
+                "modelAnswer": "Answers will vary. Prospero genuinely spares his enemies, gives up his magic and frees Ariel, so his forgiveness is real. Yet he also keeps the lords inside a magic circle, warns them that he could expose their plot and stages the reveal of Ferdinand and Miranda like a director. He is merciful, but he remains firmly in control throughout the scene."
             }
-
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
-            let correctCount = 0;
-
-            act.questions.forEach((q, idx) => {
-                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
-            });
-
-            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
-            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
-            scoreBanner.classList.remove('hidden');
-        }
-
-        function renderAll() {
-            renderTabs();
-            if (currentActId === 'extension') {
-                passageSection.classList.add('hidden');
-                questionsDivider.classList.add('hidden');
-                questionsSection.classList.add('hidden');
-                extensionSection.classList.remove('hidden');
-                renderExtension();
-            } else {
-                passageSection.classList.remove('hidden');
-                questionsDivider.classList.remove('hidden');
-                questionsSection.classList.remove('hidden');
-                extensionSection.classList.add('hidden');
-                renderPassage();
-                renderQuestions();
-            }
-        }
-
-        checkBtn.addEventListener('click', () => {
-            checkedState[currentActId] = true;
-            renderQuestions();
-            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-
-        resetBtn.addEventListener('click', () => {
-            delete userAnswers[currentActId];
-            delete checkedState[currentActId];
-            renderQuestions();
-        });
-
-        document.addEventListener('click', hideTooltip);
-        window.addEventListener('scroll', hideTooltip, { passive: true });
-        window.addEventListener('resize', hideTooltip);
+        ]
+    }
+];
 
         const EXTENSION_TABS = [
+    {
+        "id": "symbolism",
+        "label": "Symbolism",
+        "intro": "Look at how objects and weather carry deeper meaning across the island.",
+        "questions": [
             {
-                id: 'symbolism',
-                label: 'Symbolism',
-                intro: 'Look at how objects and weather carry deeper meaning across the island.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Central Motif',
-                        prompt: 'What does the opening storm (the tempest) symbolize beyond bad weather?',
-                        options: [
-                            'Political upheaval, unresolved guilt, and a turning point that forces change.',
-                            'Miranda’s fear of sailing back to Italy.',
-                            'A simple accident caused by Caliban’s fishing boat.',
-                            'Prospero’s wish to abandon Ariel forever.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'The storm shakes loose old power structures and brings everyone face to face with past betrayal.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Try It Yourself',
-                        prompt: 'Invent one everyday object in a story (e.g. a broken watch or locked diary) and explain what it symbolizes about a character.',
-                        modelAnswer: 'Example: A cracked compass that always points slightly east—symbolizing a character who keeps chasing a memory instead of moving forward.'
-                    }
-                ]
+                "type": "mc",
+                "label": "Central motif",
+                "prompt": "What does the opening storm, the tempest, symbolise beyond bad weather?",
+                "options": [
+                    "Political upheaval, unresolved guilt and a turning point that forces change.",
+                    "Miranda’s fear of sailing back to Italy.",
+                    "A simple accident caused by Caliban’s fishing boat.",
+                    "Prospero’s wish to abandon Ariel for ever."
+                ],
+                "correctIndex": 0,
+                "explanation": "The storm shakes up the old political order and brings everyone face to face with past betrayals. It is both a real shipwreck and a symbol of the upheaval Prospero creates."
             },
             {
-                id: 'power',
-                label: 'Power & Freedom',
-                intro: 'Notice how every character wants either control or release.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Contrasting Demands',
-                        prompt: 'How does Prospero’s treatment of Ariel differ from his treatment of Caliban?',
-                        options: [
-                            'He promises Ariel eventual freedom, while holding Caliban in harsher servitude.',
-                            'He gives Caliban the throne of Milan and banishes Ariel.',
-                            'He treats both equally as royal guests on the island.',
-                            'He relies on Caliban’s magic to summon the tempest.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Prospero views Ariel with affection and keeps his promise of emancipation, whereas his bond with Caliban is marked by anger and coercion.'
-                    }
-                ]
-            },
-            {
-                id: 'vocab',
-                label: 'Richer Vocabulary',
-                intro: 'Reuse crisp thematic nouns and verbs from the island in your own essays.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Word Choice',
-                        prompt: 'Which verb best means “to seize a throne or position of power illegally”?',
-                        options: ['usurp', 'conjure', 'emancipate', 'lament'],
-                        correctIndex: 0,
-                        explanation: 'Usurp means taking power or authority by force or without right.'
-                    }
-                ]
+                "type": "short",
+                "label": "Try it yourself",
+                "prompt": "Invent one everyday object in a story (for example, a broken watch or a locked diary) and explain what it symbolises about a character.",
+                "modelAnswer": "A cracked compass that always points slightly east symbolises a character who keeps chasing a memory instead of moving forward."
             }
-        ];
-
-        let currentExtId = EXTENSION_TABS[0].id;
-        const extAnswers = {};
-        const extTabsEl = document.getElementById('extension-tabs');
-        const extContentEl = document.getElementById('extension-content');
-
-        function renderExtension() {
-            extTabsEl.innerHTML = '';
-            EXTENSION_TABS.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentExtId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentExtId = tab.id;
-                    renderExtension();
-                });
-                extTabsEl.appendChild(btn);
-            });
-
-            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
-            extContentEl.innerHTML = '';
-
-            const intro = document.createElement('p');
-            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
-            intro.textContent = activeTab.intro;
-            extContentEl.appendChild(intro);
-
-            activeTab.questions.forEach((q, qIndex) => {
-                const key = `${activeTab.id}-${qIndex}`;
-                const card = document.createElement('div');
-                card.className = 'space-y-3 pt-2';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                card.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const list = document.createElement('div');
-                    list.className = 'space-y-1.5 pt-1';
-                    const chosen = extAnswers[key];
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (chosen !== undefined) {
-                            classes += ' disabled cursor-default';
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (oIndex === chosen) classes += ' incorrect';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        if (chosen === undefined) {
-                            btn.addEventListener('click', () => {
-                                extAnswers[key] = oIndex;
-                                renderExtension();
-                            });
-                        }
-                        list.appendChild(btn);
-                    });
-
-                    card.appendChild(list);
-
-                    if (chosen !== undefined && q.explanation) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        card.appendChild(note);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your own idea here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    card.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Sample Idea';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
-                    });
-
-                    card.appendChild(toggleBtn);
-                    card.appendChild(modelBox);
-                }
-
-                extContentEl.appendChild(card);
-            });
-        }
-
-        renderAll();
+        ]
+    },
+    {
+        "id": "power",
+        "label": "Power and freedom",
+        "intro": "Notice how every character wants either control or release.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Contrasting demands",
+                "prompt": "How does Prospero’s treatment of Ariel differ from his treatment of Caliban?",
+                "options": [
+                    "He promises Ariel eventual freedom, while holding Caliban in harsher servitude.",
+                    "He gives Caliban the throne of Milan and banishes Ariel.",
+                    "He treats both equally as royal guests on the island.",
+                    "He relies on Caliban’s magic to summon the tempest."
+                ],
+                "correctIndex": 0,
+                "explanation": "Prospero treats Ariel with affection and eventually keeps his promise to free him. His relationship with Caliban is full of anger and force, and Caliban is kept in servitude."
+            },
+            {
+                "type": "short",
+                "label": "Write a speech",
+                "prompt": "Imagine you are Caliban. Write two sentences explaining why you want the island back.",
+                "modelAnswer": "This island was my mother’s home and then mine, and I taught Prospero where to find water and food. Now he keeps me in a cave and punishes me, so I want the land that belongs to me."
+            }
+        ]
+    },
+    {
+        "id": "vocab",
+        "label": "Richer vocabulary",
+        "intro": "Reuse precise, thematic words from the island in your own descriptions and essays.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word choice",
+                "prompt": "Which verb best means “to seize a throne or position of power illegally”?",
+                "options": [
+                    "usurp",
+                    "conjure",
+                    "emancipate",
+                    "lament"
+                ],
+                "correctIndex": 0,
+                "explanation": "Usurp means to take power or authority by force or without the right to do so. Antonio usurped Prospero’s dukedom."
+            },
+            {
+                "type": "mc",
+                "label": "Precision",
+                "prompt": "In Act V, Prospero chooses “virtue” over “vengeance.” What does “virtue” mean here?",
+                "options": [
+                    "Behaviour that shows high moral standards, such as mercy.",
+                    "A powerful spell used to control spirits.",
+                    "A rightful claim to a royal title.",
+                    "A feeling of deep guilt and regret."
+                ],
+                "correctIndex": 0,
+                "explanation": "Virtue means moral goodness. Prospero chooses the goodness of forgiveness rather than the satisfaction of punishing his enemies."
+            }
+        ]
+    },
+    {
+        "id": "character",
+        "label": "Character and change",
+        "intro": "A strong character can change because of what they learn.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Character arc",
+                "prompt": "How does Prospero change between Act I and Act V?",
+                "options": [
+                    "At first he uses magic to control and punish; by Act V he chooses forgiveness and gives up his magic.",
+                    "At first he is a weak prisoner; by Act V he becomes King of Naples.",
+                    "At first he loves Caliban; by Act V he makes Caliban his heir.",
+                    "At first he refuses to meet his enemies; by Act V he orders Ariel to drown them."
+                ],
+                "correctIndex": 0,
+                "explanation": "Prospero begins by raising a storm and controlling the people on his island. By Act V, Ariel’s compassion moves him to forgive his enemies, free Ariel and give up his magic."
+            },
+            {
+                "type": "short",
+                "label": "Design a character",
+                "prompt": "Design a character who must choose between revenge and forgiveness. Give them one reason to choose each.",
+                "modelAnswer": "Reason for revenge: their best friend betrayed them and caused them to lose a place on the school team. Reason for forgiveness: they learn that the friend was being pressured by someone else and has been genuinely sorry ever since."
+            }
+        ]
+    }
+];
     </script>
+    <script src="assets/play.js"></script>
 </body>
 </html>

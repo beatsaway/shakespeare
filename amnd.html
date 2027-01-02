@@ -1,908 +1,446 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Midsummer Night's Dream: The Five Acts — Reading Comprehension</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#1E3A5F'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Clean, borderless editorial base */
-        body {
-            background-color: #FFFFFF;
-            color: #1F2937;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Subtle underline for interactive vocabulary words */
-        .vocab-word {
-            border-bottom: 1.5px dotted #1E3A5F;
-            color: #1E3A5F;
-            cursor: help;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            border-radius: 2px;
-            padding: 0 2px;
-        }
-        .vocab-word:hover,
-        .vocab-word:focus {
-            background-color: #F0F4F8;
-            outline: none;
-        }
-
-        /* Minimalist floating tooltip */
-        #vocab-tooltip {
-            position: fixed;
-            z-index: 50;
-            max-width: 280px;
-            background-color: #111827;
-            color: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        #vocab-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Flat multiple-choice options without nested borders */
-        .mc-option {
-            background-color: #F9FAFB;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .mc-option:hover:not(.disabled):not(.correct):not(.incorrect) {
-            background-color: #F3F4F6;
-        }
-        .mc-option.selected {
-            background-color: #EBF1F6;
-            color: #1E3A5F;
-            font-weight: 500;
-        }
-        .mc-option.correct {
-            background-color: #ECFDF5;
-            color: #065F46;
-            font-weight: 500;
-        }
-        .mc-option.incorrect {
-            background-color: #FEF2F2;
-            color: #991B1B;
-        }
-    </style>
+    <meta name="description" content="Follow the lovers, fairies and tradesmen through an enchanted Athenian forest. Reading comprehension and literary analysis for Key Stage 3 English.">
+    <title>A Midsummer Night’s Dream: The Five Acts — KS3 Reading Comprehension</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/play.css">
 </head>
-<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
-
-    <!-- Main Container -->
-    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-
-        <!-- Header -->
-        <header class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                English Literature · In-Depth Reading Comprehension
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
-                A Midsummer Night's Dream: The Five Acts
-            </h1>
-            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                Follow the lovers, fairies, and rude mechanicals through an enchanted Athenian forest. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
-            </p>
+<body>
+    <main class="page">
+        <header class="site-header">
+            <a class="back-link" href="index.html">← All plays</a>
+            <p class="eyebrow">Key Stage 3 English · Reading comprehension and literary analysis</p>
+            <h1>A Midsummer Night’s Dream: The Five Acts</h1>
+            <p class="intro">Follow the lovers, fairies and tradesmen through an enchanted Athenian forest. Hover or tap any <span class="inline-key">underlined word</span> for its meaning.</p>
         </header>
 
-        <!-- Minimal Tab Navigation (No nested borders, bottom indicator only) -->
-        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of A Midsummer Night's Dream">
-            <!-- Tabs rendered by JavaScript -->
-        </nav>
+        <nav id="act-tabs" class="tabs" aria-label="Acts of A Midsummer Night’s Dream"></nav>
 
-        <!-- Passage Section -->
-        <article id="passage-section" class="mb-12">
-            <div class="mb-6">
-                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
-                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+        <article id="passage-section" class="passage-section">
+            <div class="passage-heading">
+                <h2 id="act-title"></h2>
+                <p id="act-meta" class="meta"></p>
             </div>
-            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
-                <!-- Paragraphs rendered by JavaScript -->
-            </div>
+            <div id="act-body" class="act-body"></div>
         </article>
 
-        <!-- Divider -->
-        <hr id="questions-divider" class="border-gray-100 my-10">
+        <hr id="questions-divider" class="divider">
 
-        <!-- Comprehension Questions Section -->
         <section id="questions-section" aria-labelledby="questions-heading">
-            <div class="flex items-center justify-between mb-8">
-                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
-                    Comprehension Check
-                </h3>
-                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            <div class="section-head">
+                <h3 id="questions-heading">Comprehension check</h3>
+                <span class="helper">Read the act, then choose your answers</span>
             </div>
 
-            <!-- Score Banner (Shown after the first answer) -->
-            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
-                <p id="score-text" class="text-sm font-medium text-ink"></p>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            <div id="score-banner" class="score-banner" hidden>
+                <p id="score-text"></p>
+                <span id="score-badge" class="score-badge"></span>
             </div>
 
-            <!-- Questions Container -->
-            <div id="questions-container" class="space-y-9">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <div id="questions-container" class="questions"></div>
 
-            <!-- Actions -->
-            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
-                    Reset
-                </button>
+            <div class="actions">
+                <button id="reset-btn" type="button" class="btn btn-secondary">Reset this act</button>
             </div>
         </section>
 
-        <!-- Extension Section: Learning from Shakespeare's Craft -->
-        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                    Extension Practice · Writer’s Craft
-                </p>
-                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
-                    Learning from Shakespeare’s Craft
-                </h3>
-                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                    Use <em>A Midsummer Night’s Dream</em> to sharpen your own storytelling across structure, vocabulary, dialogue, and character design.
-                </p>
+        <section id="extension-section" class="extension-section" aria-labelledby="extension-heading" hidden>
+            <div class="extension-head">
+                <p class="eyebrow">Extension practice · Writer’s craft</p>
+                <h3 id="extension-heading">Learning from Shakespeare’s craft</h3>
+                <p class="ext-intro">Look at how Shakespeare weaves multiple storylines together—lovers, fairies and tradesmen—into one comic dream.</p>
             </div>
 
-            <!-- Minimal Extension Tabs -->
-            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
-                <!-- Tabs rendered by JavaScript -->
-            </nav>
-
-            <!-- Active Extension Content -->
-            <div id="extension-content" class="space-y-6 pt-2">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <nav id="extension-tabs" class="tabs" aria-label="Writer’s craft categories"></nav>
+            <div id="extension-content" class="extension-content"></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
-            Adapted from William Shakespeare’s <em>A Midsummer Night’s Dream</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        <footer class="site-footer">
+            A plain-English Key Stage 3 retelling of William Shakespeare’s <em>A Midsummer Night’s Dream</em>, with comprehension and writer’s craft activities.
         </footer>
     </main>
 
-    <!-- Floating Vocabulary Tooltip -->
     <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
-        <div class="flex items-baseline gap-2 mb-1">
-            <span id="tt-word" class="font-semibold text-sm text-white"></span>
-            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        <div class="tt-head">
+            <span id="tt-word" class="tt-word"></span>
+            <span id="tt-pos" class="tt-pos"></span>
         </div>
-        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
-        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+        <p id="tt-definition" class="tt-definition"></p>
     </div>
 
     <script>
-        // Complete 5-Act A Midsummer Night's Dream Passage & Question Data
         const ACTS = [
+    {
+        "id": "act1",
+        "tabLabel": "Act I",
+        "title": "The Course of True Love Never Did Run Smooth",
+        "meta": "Act I · Athens and the Lovers’ Flight",
+        "paragraphs": [
+            "Under a bright Athenian sky, Duke Theseus prepared to wed Hippolyta, Queen of the Amazons, in four short days. Yet the joyful palace was soon interrupted by an angry father. Egeus dragged his daughter Hermia before the Duke, insisting that she obey an ancient Athenian law and marry Demetrius, the man of his choice. Hermia stood firm, for her heart belonged only to Lysander. Theseus delivered a harsh <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"An official order made by someone in authority.\">decree</span>: by the wedding day, Hermia must marry Demetrius, face death or live for ever as a nun. Refusing to surrender, Hermia and Lysander made a secret plan to <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"v.\" data-definition=\"To run away secretly to get married.\">elope</span> through the moonlit forest outside Athens. When they confided in Hermia’s friend Helena, the heartbroken girl—who still adored Demetrius—decided to tell Demetrius of their flight, hoping to win a single glance of gratitude.",
+            "Meanwhile, in a dusty workshop across the city, a band of honest tradesmen known as the “Rude Mechanicals” gathered to rehearse a tragedy for the Duke’s wedding feast: Pyramus and Thisbe. At the centre of the bustle stood Nick Bottom, a weaver bursting with loud confidence and theatrical <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Too much pride in yourself and your abilities.\">vanity</span>. Bottom eagerly begged to play every role—the weeping lover, the roaring lion and the timid heroine—convinced that no one else could roar so sweetly or die so nobly. Laughing and squabbling, the players agreed to meet the very next night beneath the ancient oak tree in the woods, unaware that the Athenian forest was already buzzing with magic and mischief."
+        ],
+        "questions": [
             {
-                id: 'act1',
-                tabLabel: 'Act I',
-                title: 'The Course of True Love Never Did Run Smooth',
-                meta: 'Act I · Athens & the Lovers’ Flight',
-                paragraphs: [
-                    `Under a bright Athenian sky, Duke Theseus prepared to wed Hippolyta, Queen of the Amazons, in four short days. Yet the joyful palace was soon interrupted by an angry father. Egeus dragged his daughter Hermia before the Duke, insisting she obey ancient Athenian law and marry Demetrius, the man of his choice. Hermia stood firm, for her heart belonged only to Lysander. Theseus delivered a harsh <span class="vocab-word" tabindex="0" data-pos="n." data-zh="法令、諭令（有權力嘅人發出嘅正式命令）" data-en="An official order issued by a legal authority or ruler.">decree</span>: by the wedding day, Hermia must marry Demetrius, face death, or live forever as a nun. Refusing to surrender, Hermia and Lysander made a secret plan to <span class="vocab-word" tabindex="0" data-pos="v." data-zh="私奔（偷偷地同愛人走去結婚）" data-en="To run away secretly in order to get married, especially without parental consent.">elope</span> through the moonlit forest outside Athens. When they confided in Hermia’s friend Helena, the heartbroken girl—who still adored Demetrius—decided to tell Demetrius of their flight, hoping to win a single glance of gratitude.`,
-                    `Meanwhile, in a dusty workshop across the city, a band of honest tradesmen known as the “Rude Mechanicals” gathered to rehearse a tragedy for the Duke’s wedding feast: <em>Pyramus and Thisbe</em>. At the centre of the bustle stood Nick Bottom, a weaver bursting with loud confidence and theatrical <span class="vocab-word" tabindex="0" data-pos="n." data-zh="自負、虛榮（過分自我感覺良好）" data-en="Excessive pride in one’s own appearance, abilities, or importance.">vanity</span>. Bottom eagerly begged to play every role—the weeping lover, the roaring lion, and the timid heroine—convinced that no one else could roar so sweetly or die so nobly. Laughing and squabbling, the players agreed to meet the very next night beneath the ancient oak tree in the woods, unaware that the Athenian forest was already buzzing with magic and mischief.`
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "According to Duke Theseus, what were Hermia’s choices if she refused to marry Demetrius?",
+                "options": [
+                    "She would be banished from Athens for ever with Lysander.",
+                    "She would face death or live for ever as a nun.",
+                    "She would have to perform in the wedding play.",
+                    "She would lose her family home to Helena."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'According to Duke Theseus, what were Hermia’s choices if she refused to marry Demetrius?',
-                        options: [
-                            'She would be banished from Athens forever with Lysander.',
-                            'She would face death or live forever as a nun.',
-                            'She would have to perform in the wedding play.',
-                            'She would lose her family home to Helena.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Theseus decreed that Hermia must marry Demetrius, face death, or live forever as a nun.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Character',
-                        prompt: 'Why did Helena decide to tell Demetrius about Hermia and Lysander’s secret plan?',
-                        options: [
-                            'She wanted to protect Hermia from the dark forest.',
-                            'She hoped to gain Demetrius’s thanks and win back his attention.',
-                            'She was jealous of Nick Bottom’s acting role.',
-                            'Duke Theseus ordered her to spy on the lovers.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Helena still loved Demetrius and hoped that telling him where Hermia had gone would earn her a glance of gratitude.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'What does Nick Bottom’s eagerness to play every single part in the play tell us about his personality?',
-                        modelAnswer: 'It shows that Bottom is loud, enthusiastic, and hilariously full of himself. Even though he has very little real acting skill, he is confident that he is the best person for every role.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Theseus delivered a harsh decree: by the wedding day, Hermia must marry Demetrius, face death or live for ever as a nun."
+                ],
+                "explanation": "Theseus gives Hermia three options: marry Demetrius, die or become a nun. The text does not say that she would be banished with Lysander."
             },
             {
-                id: 'act2',
-                tabLabel: 'Act II',
-                title: 'Ill Met by Moonlight',
-                meta: 'Act II · The Enchanted Forest & the Love Juice',
-                paragraphs: [
-                    `Deep in the silver-lit woods outside Athens, the fairy world was already at war. Oberon, King of the Fairies, and Titania, his proud Queen, had quarrelled bitterly over a graceful <span class="vocab-word" tabindex="0" data-pos="n." data-zh="被調換嘅小孩（傳說中被仙子帶走嘅人間細路）" data-en="In folklore, a child secretly taken or raised by fairies.">changeling</span> boy whom Titania refused to give up. Their anger threw nature itself into confusion, turning summer nights wet and stormy. Determined to humble his queen, Oberon summoned Puck, a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="頑皮、愛惡作劇嘅" data-en="Causing or showing a fondness for playfully causing trouble.">mischievous</span> hobgoblin who delighted in pranks and laughter. Oberon sent him flying across the globe to fetch a rare purple flower called “love-in-idleness.” Once its juice was squeezed onto sleeping eyelids, the victim would fall madly in love with the very first living creature they saw upon waking.`,
-                    `While Titania slept upon a mossy bank fragrant with wild thyme, Oberon silently anointed her eyes with the magic juice. Nearby, he overheard Demetrius cruelly pushing away the devoted Helena, who trailed faithfully behind him like a spaniel. Taking pity on her, Oberon ordered Puck to find the Athenian man in the woods and place a drop of the <span class="vocab-word" tabindex="0" data-pos="n." data-zh="魔藥、靈藥（有神奇效果嘅液體）" data-en="A liquid with healing, magical, or poisonous properties.">potion</span> on his eyes so he would love Helena in return. Unfortunately, Puck had never seen Demetrius. Finding poor Lysander sleeping politely a short distance from Hermia, the fairy assumed this was the cold-hearted youth and swiftly dripped the flower’s juice onto Lysander’s lids. Moments later, Helena stumbled over Lysander and woke him—and with a single blink, Lysander forgot Hermia completely and swore his eternal love to the astonished Helena.`
+                "type": "mc",
+                "label": "Inference and character",
+                "prompt": "Why did Helena decide to tell Demetrius about Hermia and Lysander’s secret plan?",
+                "options": [
+                    "She wanted to protect Hermia from the dark forest.",
+                    "She hoped to gain Demetrius’s thanks and win back his attention.",
+                    "She was jealous of Nick Bottom’s acting role.",
+                    "Duke Theseus ordered her to spy on the lovers."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What effect does the juice of the “love-in-idleness” flower have?',
-                        options: [
-                            'It puts the victim into a deep sleep for a hundred years.',
-                            'It makes the victim fall madly in love with the first living creature they see upon waking.',
-                            'It turns the victim into a forest animal until sunrise.',
-                            'It erases all memories of Athens.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The text states that once squeezed onto sleeping eyelids, the victim falls madly in love with the very first living creature they see.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Plot & Mistake',
-                        prompt: 'Why did Puck accidentally anoint Lysander instead of Demetrius?',
-                        options: [
-                            'Oberon told him to trick Hermia as a joke.',
-                            'Puck had never seen Demetrius before and mistook the sleeping Athenian man for him.',
-                            'Lysander asked Puck for the potion.',
-                            'The flower only worked on people wearing blue cloaks.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Because Puck had never seen Demetrius, he saw Lysander wearing Athenian clothes sleeping apart from Hermia and assumed he was the right man.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'How does the magical forest contrast with the strict, law-bound city of Athens in Act I?',
-                        modelAnswer: 'Athens represents strict rules, fathers’ control, and harsh punishments. The forest represents freedom, imagination, and unpredictable magic—where feelings can change overnight and normal rules do not apply.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "When they confided in Hermia’s friend Helena, the heartbroken girl—who still adored Demetrius—decided to tell Demetrius of their flight, hoping to win a single glance of gratitude."
+                ],
+                "explanation": "Helena is in love with Demetrius, who loves Hermia. She hopes that telling him where Hermia has gone will make him grateful to her, and perhaps help her win his love."
             },
             {
-                id: 'act3',
-                tabLabel: 'Act III',
-                title: 'Lord, What Fools These Mortals Be!',
-                meta: 'Act III · Confusion, Folly & Tangled Hearts',
-                paragraphs: [
-                    `As the mechanicals rehearsed beside Titania’s bower, Puck slipped quietly through the shadows and decided to join the sport. When Nick Bottom stepped behind a bush, the sprite worked a swift spell and crowned the weaver’s shoulders with a furry donkey’s head. Terrified by the monster walking back out, his friends shrieked and scattered into the night. Left alone, Bottom began to sing aloud to keep up his courage. His loud braying woke Titania—and instantly, the love juice worked its <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="荒謬、好笑到離譜嘅" data-en="Deserving or inviting derision or mockery; utterly absurd.">ridiculous</span> magic. The graceful Fairy Queen gasped in delight, declaring the donkey-headed weaver to be as wise as he was handsome, and commanded her fairies to feed him honey, figs, and gentle music.`,
-                    `Meanwhile, Oberon watched in dismay as his plan for the mortals collapsed into <span class="vocab-word" tabindex="0" data-pos="n." data-zh="混亂、大亂（完全冇秩序嘅狀態）" data-en="Complete disorder and confusion.">chaos</span>. Demetrius had wandered off to sleep, and when Oberon quickly anointed his eyes, Demetrius woke just in time to see Helena too. Suddenly, both young men were desperately in love with Helena—and neither cared a fig for poor Hermia! Helena, convinced the two men and her oldest friend were cruelly mocking her, burst into tears. Furious words flew between the friends as Puck watched the shouting, chasing lovers and chuckled: “Lord, what fools these mortals be!” To prevent a bloody <span class="vocab-word" tabindex="0" data-pos="n." data-zh="決鬥（兩個人用武器進行嘅正式比試）" data-en="A formal contest or fight with deadly weapons between two people.">duel</span> between Lysander and Demetrius, Oberon ordered Puck to shroud the woods in thick fog and mimic their voices, leading all four exhausted mortals in circles until they collapsed in sleep.`
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "What does Nick Bottom’s eagerness to play every single part in the play tell us about his personality?",
+                "modelAnswer": "It shows that Bottom is loud, enthusiastic and full of himself. He believes he can play every part—the lover, the lion and the heroine—and boasts that no one could do it better. His confidence is comical because it is so exaggerated, and it makes him a memorable comic character."
+            }
+        ]
+    },
+    {
+        "id": "act2",
+        "tabLabel": "Act II",
+        "title": "Ill Met by Moonlight",
+        "meta": "Act II · The Enchanted Forest and the Love Juice",
+        "paragraphs": [
+            "Deep in the silver-lit woods outside Athens, the fairy world was already at war. Oberon, King of the Fairies, and Titania, his proud Queen, had quarrelled bitterly over a graceful <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"In folklore, a child secretly taken or raised by fairies.\">changeling</span> boy whom Titania refused to give up. Their anger threw nature itself into confusion, turning summer nights wet and stormy. Determined to humble his queen, Oberon summoned Puck, a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Playfully causing trouble; liking tricks and pranks.\">mischievous</span> hobgoblin who delighted in pranks and laughter. Oberon sent him flying across the globe to fetch a rare purple flower called “love-in-idleness.” Once its juice was squeezed onto sleeping eyelids, the victim would fall madly in love with the very first living creature they saw upon waking.",
+            "While Titania slept upon a mossy bank fragrant with wild thyme, Oberon silently anointed her eyes with the magic <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A magical liquid that has a special effect on the person who takes or receives it.\">potion</span>. Nearby, he overheard Demetrius cruelly pushing away the devoted Helena, who trailed faithfully behind him like a spaniel. Taking pity on her, Oberon ordered Puck to find the Athenian man in the woods and place a drop of the potion on his eyes so that he would love Helena in return. Unfortunately, Puck had never seen Demetrius. Finding poor Lysander sleeping politely a short distance from Hermia, the fairy assumed that this was the cold-hearted youth and swiftly dripped the flower’s juice onto Lysander’s lids. Moments later, Helena stumbled over Lysander and woke him—and with a single blink, Lysander forgot Hermia completely and swore his eternal love to the astonished Helena."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What effect does the juice of the “love-in-idleness” flower have?",
+                "options": [
+                    "It puts the victim into a deep sleep for a hundred years.",
+                    "It makes the victim fall madly in love with the first living creature they see upon waking.",
+                    "It turns the victim into a forest animal until sunrise.",
+                    "It erases all memories of Athens."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Puck stop Lysander and Demetrius from fighting a duel in the forest?',
-                        options: [
-                            'He froze both men into stone statues until morning.',
-                            'He covered the woods in fog and imitated their voices to lead them in circles until they fell asleep.',
-                            'He sent Nick Bottom to scare them away.',
-                            'He brought Duke Theseus into the woods to arrest them.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Oberon ordered Puck to shroud the woods in thick fog and mimic their voices, tiring out all four lovers until they slept.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Theme & Comedy',
-                        prompt: 'Why is the sight of Queen Titania doting on donkey-headed Nick Bottom so comical?',
-                        options: [
-                            'It contrasts her graceful, magical nobility with his clumsy, ordinary, beast-like appearance.',
-                            'Titania is actually afraid of music and honey.',
-                            'Bottom refuses to speak to fairies.',
-                            'The scene takes place in a serious courtroom.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Shakespeare uses strong contrast for comedy: the delicate Fairy Queen passionately loves a loud, foolish tradesman wearing a donkey’s head.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'What does Puck mean when he says, “Lord, what fools these mortals be!”? Do you agree with him?',
-                        modelAnswer: 'He means that humans look silly and foolish when they let their emotions and love drive them to fight and argue blindly. Students may agree that the lovers act absurdly, though Puck himself caused much of the trouble!'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Once its juice was squeezed onto sleeping eyelids, the victim would fall madly in love with the very first living creature they saw upon waking."
+                ],
+                "explanation": "The flower’s juice does not simply make someone sleepy or forgetful. It makes them fall in love with the first living creature they see when they open their eyes."
             },
             {
-                id: 'act4',
-                tabLabel: 'Act IV',
-                title: 'As a Dream, Past the Wit of Man',
-                meta: 'Act IV · Awakening & Restoration',
-                paragraphs: [
-                    `As the darkest hours softened toward dawn, Oberon looked tenderly upon his sleeping queen, still curled fondly around the snoring Bottom. Having won the changeling boy from Titania during her enchantment, the Fairy King felt a sudden pang of pity. He pressed a counter-herb to her eyelids, breaking the spell and restoring her clear sight. Waking with a gasp of disgust at the donkey beside her, Titania quickly made peace with Oberon, and the two rulers joined hands in a stately dance. At the same moment, Puck lifted the furry disguise from Bottom’s head, and Oberon anointed Lysander’s eyes so that the young man’s true love for Hermia was gently <span class="vocab-word" tabindex="0" data-pos="v." data-zh="恢復、還原（令事物變返原本咁好）" data-en="To bring back or return to a former, rightful, or normal condition.">restored</span>.`,
-                    `Morning broke bright and golden over the forest with the sound of hunting horns. Duke Theseus, Hippolyta, and Egeus rode through the clearing and discovered the four young lovers blinking awake upon the mossy ground. When questioned, Lysander confessed he loved Hermia alone, and Demetrius quietly declared that his fierce desire for Hermia had melted away like snow—he now loved only Helena. Overruling Egeus’s stubborn protests, Theseus joyfully proclaimed that all three couples would be wed together in Athens that very afternoon. Last to wake was Nick Bottom, stretching his arms and rubbing his ears in breathless <span class="vocab-word" tabindex="0" data-pos="n." data-zh="驚奇、驚嘆（又驚又覺得不可思議）" data-en="A feeling of great surprise, awe, and amazement.">wonder</span>. Certain that no mortal tongue could explain what had happened to him, he staggered back toward town, mumbling of a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="深奧、難以理解嘅" data-en="Very great, intense, or deep in meaning and insight.">profound</span> vision he vowed to call “Bottom’s Dream”—because it had no bottom.`
+                "type": "mc",
+                "label": "Plot and mistake",
+                "prompt": "Why did Puck accidentally anoint Lysander instead of Demetrius?",
+                "options": [
+                    "Oberon told him to trick Hermia as a joke.",
+                    "Puck had never seen Demetrius before and mistook the sleeping Athenian man for him.",
+                    "Lysander asked Puck for the potion.",
+                    "The flower only worked on people wearing blue cloaks."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How were the four lovers paired when they woke up and were found by Duke Theseus?',
-                        options: [
-                            'Lysander loved Helena, and Demetrius loved Hermia.',
-                            'Both men still loved Helena.',
-                            'Lysander loved Hermia again, and Demetrius loved Helena.',
-                            'Both women decided to return to Athens alone.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'Oberon restored Lysander’s love for Hermia, while Demetrius remained happily enchanted in love with Helena.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Symbolism',
-                        prompt: 'Why do both the lovers and Bottom feel that the night’s events were like a dream?',
-                        options: [
-                            'They literally never left their bedrooms in Athens.',
-                            'The magical events felt so strange, fleeting, and beyond human explanation once daylight returned.',
-                            'Duke Theseus ordered them never to speak of the forest again.',
-                            'Puck erased their ability to talk.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'In daylight, the wild transformations and sudden changes of heart feel impossible and dreamlike—beyond ordinary human logic.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why do you think Duke Theseus overruled Egeus’s wishes and allowed all three couples to marry?',
-                        modelAnswer: 'Everything was naturally resolved: Demetrius no longer wanted to marry Hermia anyway, and since it was Theseus’s own wedding day, he wanted the entire city to share in the joy and harmony.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Unfortunately, Puck had never seen Demetrius.",
+                    "Finding poor Lysander sleeping politely a short distance from Hermia, the fairy assumed that this was the cold-hearted youth and swiftly dripped the flower’s juice onto Lysander’s lids."
+                ],
+                "explanation": "Puck has never met Demetrius, so he guesses wrongly. He sees an Athenian man sleeping near a woman and assumes that this must be the couple Oberon described. His mistake sets off the main confusion of the play."
             },
             {
-                id: 'act5',
-                tabLabel: 'Act V',
-                title: 'If We Shadows Have Offended',
-                meta: 'Act V · The Wedding Feast & Puck’s Epilogue',
-                paragraphs: [
-                    `That evening, the great hall of Theseus’s palace glowed with candlelight as the newlyweds celebrated their grand triple wedding. For the evening’s entertainment, Theseus chose the humble tragedy prepared by Bottom and his fellow mechanicals. What followed was a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="惹人捧腹大笑、極之滑稽嘅" data-en="Extremely amusing and causing great laughter.">hilarious</span> disaster: one player held up a lantern to represent the Moon, another stood with plastered fingers to act as a “Wall,” and Bottom’s Pyramus stabbed himself over and over with dramatic groans that sent the royal audience into fits of laughter. Yet Theseus kindly praised their honest effort, reminding his court that true generosity values a warm heart over polished skill.`,
-                    `When the clocks struck midnight and the tired mortals drifted off to bed, the silent palace filled softly with fairy light. Oberon and Titania floated through the halls, casting a gentle <span class="vocab-word" tabindex="0" data-pos="n." data-zh="祝福（祈求好運與平安）" data-en="A prayer or wish for happiness, safety, and good fortune.">blessing</span> upon every bride and groom so that their homes would remain peaceful and their children fortunate. Last of all, Puck stepped quietly forward alone, broom in hand, to address the audience directly. In his playful <span class="vocab-word" tabindex="0" data-pos="n." data-zh="結語、尾聲（故事或戲劇結束前嘅一段話）" data-en="A short speech or section at the end of a play or book that comments on what has happened.">epilogue</span>, he told the watchers that if any part of the tale had displeased them, they had only to imagine they had nodded off for a moment—and that all the wild magic of the forest had been nothing more than a passing midsummer dream.`
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "How does the magical forest contrast with the strict, law-bound city of Athens in Act I?",
+                "modelAnswer": "Athens is ruled by strict laws, powerful fathers and harsh punishments. Hermia is told whom she must marry or face death. The forest is the opposite: it is wild, magical and unpredictable, and normal rules do not seem to apply. In the forest, feelings can change overnight, which creates both freedom and chaos."
+            }
+        ]
+    },
+    {
+        "id": "act3",
+        "tabLabel": "Act III",
+        "title": "Lord, What Fools These Mortals Be!",
+        "meta": "Act III · Confusion, Folly and Tangled Hearts",
+        "paragraphs": [
+            "As the mechanicals rehearsed beside Titania’s bower, Puck slipped quietly through the shadows and decided to join the sport. When Nick Bottom stepped behind a bush, the sprite worked a swift spell and crowned the weaver’s shoulders with a furry donkey’s head. Terrified by the monster walking back out, his friends shrieked and scattered into the night. Left alone, Bottom began to sing aloud to keep up his courage. His loud braying woke Titania—and instantly, the love juice worked its <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"So silly or absurd that it makes people laugh.\">ridiculous</span> magic. The graceful Fairy Queen gasped in delight, declaring the donkey-headed weaver to be as wise as he was handsome, and commanded her fairies to feed him honey, figs and gentle music.",
+            "Meanwhile, Oberon watched in dismay as his plan for the mortals collapsed into <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Complete disorder and confusion.\">chaos</span>. Demetrius had wandered off to sleep, and when Oberon quickly anointed his eyes, Demetrius woke just in time to see Helena too. Suddenly, both young men were desperately in love with Helena—and neither cared a fig for poor Hermia! Helena, convinced that the two men and her oldest friend were cruelly mocking her, burst into tears. Furious words flew between the friends as Puck watched the shouting, chasing lovers and chuckled: “Lord, what fools these mortals be!” To prevent a bloody <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A formal fight between two people, often with weapons.\">duel</span> between Lysander and Demetrius, Oberon ordered Puck to shroud the woods in thick fog and mimic their voices, leading all four exhausted mortals in circles until they collapsed in sleep."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Puck stop Lysander and Demetrius from fighting a duel in the forest?",
+                "options": [
+                    "He froze both men into stone statues until morning.",
+                    "He covered the woods in fog and imitated their voices to lead them in circles until they fell asleep.",
+                    "He sent Nick Bottom to scare them away.",
+                    "He brought Duke Theseus into the woods to arrest them."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Duke Theseus respond to the mechanicals’ clumsy performance of Pyramus and Thisbe?',
-                        options: [
-                            'He stopped the play halfway and sent them home.',
-                            'He graciously accepted their performance, valuing their honest effort and goodwill.',
-                            'He ordered Puck to turn Bottom back into a donkey.',
-                            'He asked Helena to rewrite the script.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Even though the play was hilariously clumsy, Theseus praised their honest effort and kindness.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Theme',
-                        prompt: 'What does Puck suggest the audience do at the very end of the play?',
-                        options: [
-                            'Go straight to the forest to search for fairies.',
-                            'Treat the entire play as if it were just a harmless dream if it offended them.',
-                            'Vote on which lover acted most foolishly.',
-                            'Ask Egeus to rewrite Athenian law.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'In his epilogue, Puck asks the audience to think they merely slumbered and treat the play as a passing dream.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why is “A Midsummer Night’s Dream” a fitting title for this play? Explain using at least one example from the five acts.',
-                        modelAnswer: 'Answers will vary. The title captures how magical, confusing, and temporary the night in the woods feels—for example, Bottom waking up believing he had “Bottom’s Dream,” or the lovers feeling their sudden changes of heart were like a dream by morning.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "To prevent a bloody duel between Lysander and Demetrius, Oberon ordered Puck to shroud the woods in thick fog and mimic their voices, leading all four exhausted mortals in circles until they collapsed in sleep."
+                ],
+                "explanation": "Puck does not use force against the men. He uses fog and copied voices to confuse them, tire them out and separate them until they fall asleep."
+            },
+            {
+                "type": "mc",
+                "label": "Theme and comedy",
+                "prompt": "Why is the sight of Queen Titania doting on donkey-headed Nick Bottom so comical?",
+                "options": [
+                    "It contrasts her graceful, magical nobility with his clumsy, ordinary, beast-like appearance.",
+                    "Titania is actually afraid of music and honey.",
+                    "Bottom refuses to speak to fairies.",
+                    "The scene takes place in a serious courtroom."
+                ],
+                "correctIndex": 0,
+                "evidence": [
+                    "The graceful Fairy Queen gasped in delight, declaring the donkey-headed weaver to be as wise as he was handsome, and commanded her fairies to feed him honey, figs and gentle music."
+                ],
+                "explanation": "The comedy comes from the extreme contrast. A powerful, elegant fairy queen falls in love with a loud, ordinary tradesman who now has a donkey’s head. The magic makes the impossible match seem completely real to her."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "What does Puck mean when he says, “Lord, what fools these mortals be!”? Do you agree with him?",
+                "modelAnswer": "Puck means that humans look foolish when love and jealousy make them quarrel and chase each other. He finds their confusion funny. You might agree because the lovers do act absurdly, shouting insults and challenging each other to a duel over a misunderstanding. It is also fair to point out that Puck himself caused much of the trouble, so he is laughing at a mess he helped to create."
             }
-        ];
-
-        // App State
-        let currentActId = ACTS[0].id;
-        const userAnswers = {};
-
-        // DOM Elements
-        const tabsContainer = document.getElementById('act-tabs');
-        const actTitle = document.getElementById('act-title');
-        const actMeta = document.getElementById('act-meta');
-        const actBody = document.getElementById('act-body');
-        const questionsContainer = document.getElementById('questions-container');
-        const scoreBanner = document.getElementById('score-banner');
-        const scoreText = document.getElementById('score-text');
-        const scoreBadge = document.getElementById('score-badge');
-        const resetBtn = document.getElementById('reset-btn');
-
-        // Tooltip Elements
-        const tooltip = document.getElementById('vocab-tooltip');
-        const ttWord = document.getElementById('tt-word');
-        const ttPos = document.getElementById('tt-pos');
-        const ttZh = document.getElementById('tt-zh');
-        const ttEn = document.getElementById('tt-en');
-
-        // Render Act Tabs (including Extension tab after Act V)
-        function renderTabs() {
-            tabsContainer.innerHTML = '';
-            const allTabs = [
-                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
-                { id: 'extension', label: 'Extension' }
-            ];
-            allTabs.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentActId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentActId = tab.id;
-                    hideTooltip();
-                    renderAll();
-                });
-                tabsContainer.appendChild(btn);
-            });
-        }
-
-        // Toggle Between Act View and Extension Tab View
-        const passageSection = document.getElementById('passage-section');
-        const questionsDivider = document.getElementById('questions-divider');
-        const questionsSection = document.getElementById('questions-section');
-        const extensionSection = document.getElementById('extension-section');
-
-        function getCurrentAct() {
-            return ACTS.find(a => a.id === currentActId) || ACTS[0];
-        }
-
-        // Render Passage & Bind Vocabulary Tooltips
-        function renderPassage() {
-            const act = getCurrentAct();
-            actTitle.textContent = act.title;
-            actMeta.textContent = act.meta;
-            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
-
-            const vocabNodes = actBody.querySelectorAll('.vocab-word');
-            vocabNodes.forEach(node => {
-                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
-                node.addEventListener('mouseleave', hideTooltip);
-                node.addEventListener('focus', e => showTooltip(e.currentTarget));
-                node.addEventListener('blur', hideTooltip);
-                node.addEventListener('click', e => {
-                    e.stopPropagation();
-                    showTooltip(e.currentTarget);
-                });
-            });
-        }
-
-        // Tooltip Positioning & Content
-        function showTooltip(el) {
-            ttWord.textContent = el.textContent.trim();
-            ttPos.textContent = el.getAttribute('data-pos') || '';
-            ttZh.textContent = el.getAttribute('data-zh') || '';
-            ttEn.textContent = el.getAttribute('data-en') || '';
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const rect = el.getBoundingClientRect();
-            const ttRect = tooltip.getBoundingClientRect();
-
-            let top = rect.top - ttRect.height - 10;
-            if (top < 12) {
-                top = rect.bottom + 10;
+        ]
+    },
+    {
+        "id": "act4",
+        "tabLabel": "Act IV",
+        "title": "As a Dream, Past the Wit of Man",
+        "meta": "Act IV · Awakening and Restoration",
+        "paragraphs": [
+            "As the darkest hours softened towards dawn, Oberon looked tenderly upon his sleeping queen, still curled fondly around the snoring Bottom. Having won the changeling boy from Titania during her enchantment, the Fairy King felt a sudden pang of pity. He pressed a counter-herb to her eyelids, breaking the spell and restoring her clear sight. Waking with a gasp of disgust at the donkey beside her, Titania quickly made peace with Oberon, and the two rulers joined hands in a stately dance. At the same moment, Puck lifted the furry disguise from Bottom’s head, and Oberon anointed Lysander’s eyes so that the young man’s true love for Hermia was gently <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"v.\" data-definition=\"Brought back to its original or proper condition.\">restored</span>.",
+            "Morning broke bright and golden over the forest with the sound of hunting horns. Duke Theseus, Hippolyta and Egeus rode through the clearing and discovered the four young lovers blinking awake upon the mossy ground. When questioned, Lysander confessed that he loved Hermia alone, and Demetrius quietly declared that his fierce desire for Hermia had melted away like snow—he now loved only Helena. The lovers could barely believe how completely their feelings had changed. Overruling Egeus’s stubborn protests, Theseus joyfully proclaimed that all three couples would be wed together in Athens that very afternoon. Last to wake was Nick Bottom, stretching his arms and rubbing his ears in breathless <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A feeling of surprise and amazement.\">wonder</span>. Certain that no mortal tongue could explain what had happened to him, he staggered back towards town, mumbling of a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Very great, deep or intense.\">profound</span> vision he vowed to call “Bottom’s Dream”—because it had no bottom."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How were the four lovers paired when they woke up and were found by Duke Theseus?",
+                "options": [
+                    "Lysander loved Helena, and Demetrius loved Hermia.",
+                    "Both men still loved Helena.",
+                    "Lysander loved Hermia again, and Demetrius loved Helena.",
+                    "Both women decided to return to Athens alone."
+                ],
+                "correctIndex": 2,
+                "evidence": [
+                    "When questioned, Lysander confessed that he loved Hermia alone, and Demetrius quietly declared that his fierce desire for Hermia had melted away like snow—he now loved only Helena."
+                ],
+                "explanation": "Oberon restores Lysander’s love for Hermia. Demetrius now loves Helena, so the two pairs are finally matched as Hermia and Lysander, and Helena and Demetrius."
+            },
+            {
+                "type": "mc",
+                "label": "Symbolism",
+                "prompt": "Why do both the lovers and Bottom feel that the night’s events were like a dream?",
+                "options": [
+                    "They literally never left their bedrooms in Athens.",
+                    "The magical events felt so strange, fleeting and beyond human explanation once daylight returned.",
+                    "Duke Theseus ordered them never to speak of the forest again.",
+                    "Puck erased their ability to talk."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "The lovers could barely believe how completely their feelings had changed.",
+                    "Certain that no mortal tongue could explain what had happened to him, he staggered back towards town, mumbling of a profound vision he vowed to call “Bottom’s Dream”—because it had no bottom."
+                ],
+                "explanation": "In daylight, the magical transformations and sudden changes of heart seem impossible. The lovers are amazed by how completely their feelings changed, while Bottom cannot find words for his experience and calls it a dream."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why do you think Duke Theseus overrules Egeus’s wishes and allows all three couples to marry?",
+                "modelAnswer": "A strong answer uses the ending of the act. The problem has been solved: Demetrius now loves Helena and no longer wants to marry Hermia, while Lysander loves Hermia again. Egeus’s accusation has lost its force, and Theseus chooses to celebrate the weddings rather than punish Hermia. He may also want harmony on his own wedding day."
             }
-
-            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
-            const padding = 12;
-            if (left < padding) left = padding;
-            if (left + ttRect.width > window.innerWidth - padding) {
-                left = window.innerWidth - ttRect.width - padding;
+        ]
+    },
+    {
+        "id": "act5",
+        "tabLabel": "Act V",
+        "title": "If We Shadows Have Offended",
+        "meta": "Act V · The Wedding Feast and Puck’s Epilogue",
+        "paragraphs": [
+            "That evening, the great hall of Theseus’s palace glowed with candlelight as the newlyweds celebrated their grand triple wedding. For the evening’s entertainment, Theseus chose the humble tragedy prepared by Bottom and his fellow mechanicals. What followed was a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Extremely funny.\">hilarious</span> disaster: one player held up a lantern to represent the Moon, another stood with plastered fingers to act as a “Wall,” and Bottom’s Pyramus stabbed himself with dramatic groans that sent the royal audience into fits of laughter. Yet Theseus kindly praised their honest effort, reminding his court that true generosity values a warm heart over polished skill.",
+            "When the clocks struck midnight and the tired mortals drifted off to bed, the silent palace filled softly with fairy light. Oberon and Titania floated through the halls, casting a gentle <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Words asking for happiness, safety or good fortune for someone.\">blessing</span> upon every bride and groom so that their homes would remain peaceful and their children fortunate. Last of all, Puck stepped quietly forward alone to address the audience directly. In his playful <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A short speech at the end of a play that comments on what has happened.\">epilogue</span>, he told the watchers that if any part of the tale had displeased them, they had only to imagine that they had nodded off for a moment—and that all the wild magic of the forest had been nothing more than a passing midsummer dream."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Duke Theseus respond to the mechanicals’ clumsy performance of Pyramus and Thisbe?",
+                "options": [
+                    "He stopped the play halfway through and sent them home.",
+                    "He graciously accepted their performance, valuing their honest effort and goodwill.",
+                    "He ordered Puck to turn Bottom back into a donkey.",
+                    "He asked Helena to rewrite the script."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Yet Theseus kindly praised their honest effort, reminding his court that true generosity values a warm heart over polished skill."
+                ],
+                "explanation": "Theseus does not mock the players or stop the play. He appreciates their effort and kindness, even though their acting is clumsy and the audience is laughing."
+            },
+            {
+                "type": "mc",
+                "label": "Inference and theme",
+                "prompt": "What does Puck suggest the audience do at the very end of the play?",
+                "options": [
+                    "Go straight to the forest to search for fairies.",
+                    "Treat the entire play as if it were just a harmless dream if it offended them.",
+                    "Vote on which lover acted most foolishly.",
+                    "Ask Egeus to rewrite Athenian law."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "In his playful epilogue, he told the watchers that if any part of the tale had displeased them, they had only to imagine that they had nodded off for a moment—and that all the wild magic of the forest had been nothing more than a passing midsummer dream."
+                ],
+                "explanation": "Puck asks the audience to imagine that they have been dreaming. If they did not enjoy the play, they can pretend that nothing happened. This playful ending turns the whole performance into a dream."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why is “A Midsummer Night’s Dream” a fitting title for this play? Explain using at least one example from the five acts.",
+                "modelAnswer": "Answers will vary. The title captures how magical, confusing and temporary the night in the woods feels. For example, Bottom wakes believing that he has had a strange vision which he calls “Bottom’s Dream,” and the lovers can barely believe how completely their feelings changed by morning. Puck’s epilogue then invites the audience to treat the whole play as a dream."
             }
+        ]
+    }
+];
 
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        }
-
-        function hideTooltip() {
-            tooltip.classList.remove('visible');
-            tooltip.setAttribute('aria-hidden', 'true');
-        }
-
-        // Render Comprehension Questions
-        function renderQuestions() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            questionsContainer.innerHTML = '';
-
-            act.questions.forEach((q, qIndex) => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'space-y-3';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                wrapper.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const optionsList = document.createElement('div');
-                    optionsList.className = 'space-y-1.5 pt-1';
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        const isSelected = answers[qIndex] === oIndex;
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (isSelected && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (isSelected || answers[qIndex] !== undefined) {
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `
-                            <span class="font-semibold shrink-0 opacity-70">${letter}.</span>
-                            <span>${optText}</span>
-                        `;
-
-                        btn.addEventListener('click', () => {
-                            if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                            userAnswers[act.id][qIndex] = oIndex;
-                            renderQuestions();
-                        });
-
-                        optionsList.appendChild(btn);
-                    });
-
-                    wrapper.appendChild(optionsList);
-
-                    if (answers[qIndex] !== undefined && q.explanation) {
-                        const exp = document.createElement('p');
-                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        wrapper.appendChild(exp);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your thoughts here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    wrapper.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Model Answer';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
-                    });
-
-                    wrapper.appendChild(toggleBtn);
-                    wrapper.appendChild(modelBox);
-                }
-
-                questionsContainer.appendChild(wrapper);
-            });
-
-            updateScoreBanner();
-        }
-
-        // Update Score Banner
-        function updateScoreBanner() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
-            const answeredCount = act.questions.filter((q, idx) => q.type === 'mc' && answers[idx] !== undefined).length;
-            if (answeredCount === 0) {
-                scoreBanner.classList.add('hidden');
-                return;
-            }
-
-            let correctCount = 0;
-
-            act.questions.forEach((q, idx) => {
-                if (q.type === 'mc' && answers[idx] === q.correctIndex) {
-                    correctCount++;
-                }
-            });
-
-            scoreText.textContent = `You answered ${correctCount} of ${answeredCount} answered multiple-choice questions correctly.`;
-            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
-            scoreBanner.classList.remove('hidden');
-        }
-
-        function renderAll() {
-            renderTabs();
-            if (currentActId === 'extension') {
-                passageSection.classList.add('hidden');
-                questionsDivider.classList.add('hidden');
-                questionsSection.classList.add('hidden');
-                extensionSection.classList.remove('hidden');
-                renderExtension();
-            } else {
-                passageSection.classList.remove('hidden');
-                questionsDivider.classList.remove('hidden');
-                questionsSection.classList.remove('hidden');
-                extensionSection.classList.add('hidden');
-                renderPassage();
-                renderQuestions();
-            }
-        }
-
-        // Event Listeners
-        resetBtn.addEventListener('click', () => {
-            delete userAnswers[currentActId];
-            renderQuestions();
-        });
-
-        document.addEventListener('click', hideTooltip);
-        window.addEventListener('scroll', hideTooltip, { passive: true });
-        window.addEventListener('resize', hideTooltip);
-
-        // Extension Practice Data (Story Structure, Vocabulary, Dialogue, Character Design)
         const EXTENSION_TABS = [
+    {
+        "id": "structure",
+        "label": "Story structure",
+        "intro": "Look at how the comedy moves from strict order to magical confusion and back to harmony.",
+        "questions": [
             {
-                id: 'structure',
-                label: 'Story Structure',
-                intro: 'Look at how Shakespeare weaves multiple storylines together—lovers, fairies, and tradesmen—into one comic dream.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Five-Act Comedy',
-                        prompt: 'How is the structure of A Midsummer Night’s Dream different from a tragedy like Macbeth?',
-                        options: [
-                            'It starts with a strict problem in Athens, moves into magical confusion in the forest, and ends in harmony and weddings.',
-                            'Everyone loses their crown at the end of Act V.',
-                            'There are no changes of setting in the play.',
-                            'The story ends before the main characters wake up.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Shakespearean comedies typically move from order → magical chaos/confusion → joyful harmony and marriage.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Try It Yourself',
-                        prompt: 'Write a 3-sentence plan for a funny story that uses the pattern: strict rule → magical mix-up → happy ending.',
-                        modelAnswer: 'Example: (1) A school bans students from bringing pets on photo day. (2) A wizard accidentally turns the principal’s coffee mug into a talking parrot. (3) The parrot gives the best assembly speech ever, and the principal declares an annual Pet Day.'
-                    }
-                ]
+                "type": "mc",
+                "label": "Five-act comedy",
+                "prompt": "Which description best fits the structure of A Midsummer Night’s Dream across the five acts?",
+                "options": [
+                    "It starts with strict rules in Athens, moves into magical confusion in the forest and ends with weddings and harmony in Athens.",
+                    "It starts in the forest and stays there until everyone loses a crown.",
+                    "It has no changes of setting or complications.",
+                    "It ends with the lovers still asleep in the forest."
+                ],
+                "correctIndex": 0,
+                "explanation": "Shakespearean comedies often move from order to confusion and then to harmony. Here the strict law of Athens gives way to the wild forest, and the play ends with weddings, a blessing and music."
             },
             {
-                id: 'vocab',
-                label: 'Richer Vocabulary',
-                intro: 'Upgrade everyday words using expressive, playful vocabulary from the five acts.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Word Choice',
-                        prompt: 'Which word from the play best describes Puck’s love of playing tricks on humans?',
-                        options: [
-                            'profound',
-                            'mischievous',
-                            'decree',
-                            'epilogue'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Mischievous means playfully causing trouble or liking pranks.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Tone & Mood',
-                        prompt: 'In Act III, Oberon’s plan collapses into “chaos.” What does this word help the reader picture?',
-                        options: [
-                            'A quiet, well-organized garden party.',
-                            'Complete disorder and confusion with everyone shouting and running.',
-                            'A slow, sad funeral march.',
-                            'A secret library meeting.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Chaos emphasizes the loud, tangled mess created by Puck’s mistake with the love potion.'
-                    }
-                ]
-            },
-            {
-                id: 'dialogue',
-                label: 'Memorable Dialogue',
-                intro: 'Short, witty lines help the audience laugh and see the world through a character’s eyes.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Comic Observation',
-                        prompt: 'Why is Puck’s famous line “Lord, what fools these mortals be!” so effective?',
-                        options: [
-                            'It gives the audience a clever, outside view of how silly the arguing lovers look.',
-                            'It explains how to mix the love potion.',
-                            'It proves that Puck is afraid of Hermia.',
-                            'It reveals the ending of Act V.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'As a magical outsider, Puck comments directly on human folly, inviting the audience to laugh along with him.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Write a Line',
-                        prompt: 'Write one funny, overconfident line of dialogue that a character like Nick Bottom might say before a school talent show.',
-                        modelAnswer: 'Example: “Step aside, everyone—I can play the piano, juggle the chairs, and sing the solo all at once so the audience gets their money’s worth!”'
-                    }
-                ]
-            },
-            {
-                id: 'character',
-                label: 'Character Design',
-                intro: 'Comedy shines when very different types of characters collide in the same scene.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Contrast',
-                        prompt: 'Why does Shakespeare place the “Rude Mechanicals” (tradesmen) in the same forest as the graceful Fairy Queen?',
-                        options: [
-                            'To create hilarious contrast between ordinary, clumsy humans and magical nobility.',
-                            'Because the fairies need someone to build a palace wall.',
-                            'So the lovers can learn how to weave cloth.',
-                            'To make the play as tragic as possible.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'The sharp contrast between Titania’s elegance and Bottom’s clumsy vanity makes Act III unforgettable.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Design a Trickster',
-                        prompt: 'Invent a magical trickster character like Puck. Give them a name, one special power, and one habit that gets them into trouble.',
-                        modelAnswer: 'Example: Name — Pip. Special power — can swap people’s voices with animal sounds. Bad habit — always forgets to reverse the spell before morning!'
-                    }
-                ]
+                "type": "short",
+                "label": "Try it yourself",
+                "prompt": "Write a three-sentence plan for a funny story that uses the pattern: strict rule → magical mix-up → happy ending.",
+                "modelAnswer": "A school bans pets on photo day. A wizard accidentally turns the principal’s coffee mug into a talking parrot. The parrot gives the best assembly speech ever, and the principal declares an annual Pet Day."
             }
-        ];
-
-        let currentExtId = EXTENSION_TABS[0].id;
-        const extAnswers = {};
-        const extTabsEl = document.getElementById('extension-tabs');
-        const extContentEl = document.getElementById('extension-content');
-
-        function renderExtension() {
-            // Render tabs
-            extTabsEl.innerHTML = '';
-            EXTENSION_TABS.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentExtId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentExtId = tab.id;
-                    renderExtension();
-                });
-                extTabsEl.appendChild(btn);
-            });
-
-            // Render active category questions
-            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
-            extContentEl.innerHTML = '';
-
-            const intro = document.createElement('p');
-            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
-            intro.textContent = activeTab.intro;
-            extContentEl.appendChild(intro);
-
-            activeTab.questions.forEach((q, qIndex) => {
-                const key = `${activeTab.id}-${qIndex}`;
-                const card = document.createElement('div');
-                card.className = 'space-y-3 pt-2';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                card.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const list = document.createElement('div');
-                    list.className = 'space-y-1.5 pt-1';
-                    const chosen = extAnswers[key];
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (chosen !== undefined && oIndex === chosen && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (chosen !== undefined && oIndex === q.correctIndex) {
-                            classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `
-                            <span class="font-semibold shrink-0 opacity-70">${letter}.</span>
-                            <span>${optText}</span>
-                        `;
-
-                        btn.addEventListener('click', () => {
-                            extAnswers[key] = oIndex;
-                            renderExtension();
-                        });
-                        list.appendChild(btn);
-                    });
-
-                    card.appendChild(list);
-
-                    if (chosen !== undefined && q.explanation) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        card.appendChild(note);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your own idea here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    card.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Sample Idea';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
-                    });
-
-                    card.appendChild(toggleBtn);
-                    card.appendChild(modelBox);
-                }
-
-                extContentEl.appendChild(card);
-            });
-        }
-
-        // Initial Render
-        renderAll();
-        renderExtension();
+        ]
+    },
+    {
+        "id": "vocab",
+        "label": "Richer vocabulary",
+        "intro": "Upgrade everyday words using expressive, playful vocabulary from the five acts.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word choice",
+                "prompt": "Which word from the play best describes Puck’s love of playing tricks on humans?",
+                "options": [
+                    "profound",
+                    "mischievous",
+                    "decree",
+                    "epilogue"
+                ],
+                "correctIndex": 1,
+                "explanation": "Mischievous means playfully causing trouble or enjoying pranks. Puck is described as a “mischievous hobgoblin who delighted in pranks and laughter.”"
+            },
+            {
+                "type": "mc",
+                "label": "Tone and mood",
+                "prompt": "In Act III, Oberon’s plan collapses into “chaos.” What does this word help the reader picture?",
+                "options": [
+                    "A quiet, well-organised garden party.",
+                    "Complete disorder and confusion, with everyone shouting and running.",
+                    "A slow, sad funeral march.",
+                    "A secret library meeting."
+                ],
+                "correctIndex": 1,
+                "explanation": "Chaos means complete disorder. It helps the reader picture the noisy, tangled mess created by Puck’s mistake with the love potion, as the lovers argue and chase each other."
+            }
+        ]
+    },
+    {
+        "id": "dialogue",
+        "label": "Memorable dialogue",
+        "intro": "Short, witty lines help the audience laugh and see the world through a character’s eyes.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Comic observation",
+                "prompt": "Why is Puck’s famous line “Lord, what fools these mortals be!” so effective?",
+                "options": [
+                    "It gives the audience a clever, outside view of how silly the arguing lovers look.",
+                    "It explains how to mix the love potion.",
+                    "It proves that Puck is afraid of Hermia.",
+                    "It reveals the ending of Act V."
+                ],
+                "correctIndex": 0,
+                "explanation": "Puck is a magical outsider watching human confusion. His line invites the audience to laugh with him at how foolish the lovers look, even though Puck helped to cause their trouble."
+            },
+            {
+                "type": "short",
+                "label": "Write a line",
+                "prompt": "Write one funny, overconfident line of dialogue that a character like Nick Bottom might say before a school talent show.",
+                "modelAnswer": "“Step aside, everyone—I can play the piano, juggle the chairs and sing the solo all at once, so the audience gets their money’s worth!”"
+            }
+        ]
+    },
+    {
+        "id": "character",
+        "label": "Character design",
+        "intro": "Comedy shines when very different kinds of characters are placed in the same scene.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Contrast",
+                "prompt": "Why does Shakespeare place the “Rude Mechanicals” (tradesmen) in the same forest as the graceful Fairy Queen?",
+                "options": [
+                    "To create hilarious contrast between ordinary, clumsy humans and magical nobility.",
+                    "Because the fairies need someone to build a palace wall.",
+                    "So the lovers can learn how to weave cloth.",
+                    "To make the play as tragic as possible."
+                ],
+                "correctIndex": 0,
+                "explanation": "The sharp contrast between Titania’s elegance and Bottom’s clumsy confidence makes Act III funny. The magic makes two completely unsuitable characters fall in love, which is comic rather than tragic."
+            },
+            {
+                "type": "short",
+                "label": "Design a trickster",
+                "prompt": "Invent a magical trickster character like Puck. Give them a name, one special power and one habit that gets them into trouble.",
+                "modelAnswer": "Name: Pip. Special power: can swap people’s voices with animal sounds. Bad habit: always forgets to reverse the spell before morning!"
+            }
+        ]
+    }
+];
     </script>
+    <script src="assets/play.js"></script>
 </body>
 </html>

@@ -1,914 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Taming of the Shrew: The Five Acts — Reading Comprehension</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#1E3A5F'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Clean, borderless editorial base */
-        body {
-            background-color: #FFFFFF;
-            color: #1F2937;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Subtle underline for interactive vocabulary words */
-        .vocab-word {
-            border-bottom: 1.5px dotted #1E3A5F;
-            color: #1E3A5F;
-            cursor: help;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            border-radius: 2px;
-            padding: 0 2px;
-        }
-        .vocab-word:hover,
-        .vocab-word:focus {
-            background-color: #F0F4F8;
-            outline: none;
-        }
-
-        /* Minimalist floating tooltip */
-        #vocab-tooltip {
-            position: fixed;
-            z-index: 50;
-            max-width: 280px;
-            background-color: #111827;
-            color: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        #vocab-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Flat multiple-choice options without nested borders */
-        .mc-option {
-            background-color: #F9FAFB;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .mc-option:hover:not(.disabled) {
-            background-color: #F3F4F6;
-        }
-        .mc-option.selected {
-            background-color: #EBF1F6;
-            color: #1E3A5F;
-            font-weight: 500;
-        }
-        .mc-option.correct {
-            background-color: #ECFDF5;
-            color: #065F46;
-            font-weight: 500;
-        }
-        .mc-option.incorrect {
-            background-color: #FEF2F2;
-            color: #991B1B;
-        }
-    </style>
+    <meta name="description" content="Follow Padua’s courtship bargains, disguises and play-within-a-play. Reading comprehension and literary analysis for Key Stage 3 English.">
+    <title>The Taming of the Shrew: The Five Acts — KS3 Reading Comprehension</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/play.css">
 </head>
-<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
-
-    <!-- Main Container -->
-    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-
-        <!-- Header -->
-        <header class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                English Literature · In-Depth Reading Comprehension
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
-                The Taming of the Shrew: The Five Acts
-            </h1>
-            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                Follow Padua’s courtship bargains, disguises, and a play-within-a-play. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
-            </p>
+<body>
+    <main class="page">
+        <header class="site-header">
+            <a class="back-link" href="index.html">← All plays</a>
+            <p class="eyebrow">Key Stage 3 English · Reading comprehension and literary analysis</p>
+            <h1>The Taming of the Shrew: The Five Acts</h1>
+            <p class="intro">Follow Padua’s courtship bargains, disguises and play-within-a-play. Hover or tap any <span class="inline-key">underlined word</span> for its meaning.</p>
         </header>
 
-        <!-- Minimal Tab Navigation -->
-        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of The Taming of the Shrew">
-            <!-- Tabs rendered by JavaScript -->
-        </nav>
+        <nav id="act-tabs" class="tabs" aria-label="Acts of The Taming of the Shrew"></nav>
 
-        <!-- Passage Section -->
-        <article id="passage-section" class="mb-12">
-            <div class="mb-6">
-                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
-                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+        <article id="passage-section" class="passage-section">
+            <div class="passage-heading">
+                <h2 id="act-title"></h2>
+                <p id="act-meta" class="meta"></p>
             </div>
-            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
-                <!-- Paragraphs rendered by JavaScript -->
-            </div>
+            <div id="act-body" class="act-body"></div>
         </article>
 
-        <!-- Divider -->
-        <hr id="questions-divider" class="border-gray-100 my-10">
+        <hr id="questions-divider" class="divider">
 
-        <!-- Comprehension Questions Section -->
         <section id="questions-section" aria-labelledby="questions-heading">
-            <div class="flex items-center justify-between mb-8">
-                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
-                    Comprehension Check
-                </h3>
-                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            <div class="section-head">
+                <h3 id="questions-heading">Comprehension check</h3>
+                <span class="helper">Read the act, then choose your answers</span>
             </div>
 
-            <!-- Score Banner -->
-            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
-                <p id="score-text" class="text-sm font-medium text-ink"></p>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            <div id="score-banner" class="score-banner" hidden>
+                <p id="score-text"></p>
+                <span id="score-badge" class="score-badge"></span>
             </div>
 
-            <!-- Questions Container -->
-            <div id="questions-container" class="space-y-9">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <div id="questions-container" class="questions"></div>
 
-            <!-- Action Buttons -->
-            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="check-btn" type="button" class="px-5 py-2.5 rounded-md bg-ink text-white text-sm font-medium hover:bg-[#162C47] transition-colors cursor-pointer">
-                    Check Answers
-                </button>
-                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
-                    Reset
-                </button>
+            <div class="actions">
+                <button id="reset-btn" type="button" class="btn btn-secondary">Reset this act</button>
             </div>
         </section>
 
-        <!-- Extension Section: Learning from Shakespeare's Craft -->
-        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                    Extension Practice · Writer’s Craft
-                </p>
-                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
-                    Learning from Shakespeare’s Craft
-                </h3>
-                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                    Study how <em>The Taming of the Shrew</em> uses framing devices, farce, role-reversal, and contested endings.
-                </p>
+        <section id="extension-section" class="extension-section" aria-labelledby="extension-heading" hidden>
+            <div class="extension-head">
+                <p class="eyebrow">Extension practice · Writer’s craft</p>
+                <h3 id="extension-heading">Learning from Shakespeare’s craft</h3>
+                <p class="ext-intro">Double plots and a frame story let a comedy test two versions of marriage at once.</p>
             </div>
 
-            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
-                <!-- Tabs rendered by JavaScript -->
-            </nav>
-
-            <div id="extension-content" class="space-y-6 pt-2">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <nav id="extension-tabs" class="tabs" aria-label="Writer’s craft categories"></nav>
+            <div id="extension-content" class="extension-content"></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
-            Adapted from William Shakespeare’s <em>The Taming of the Shrew</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        <footer class="site-footer">
+            A plain-English Key Stage 3 retelling of William Shakespeare’s <em>The Taming of the Shrew</em>, with comprehension and writer’s craft activities.
         </footer>
     </main>
 
-    <!-- Floating Vocabulary Tooltip -->
     <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
-        <div class="flex items-baseline gap-2 mb-1">
-            <span id="tt-word" class="font-semibold text-sm text-white"></span>
-            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        <div class="tt-head">
+            <span id="tt-word" class="tt-word"></span>
+            <span id="tt-pos" class="tt-pos"></span>
         </div>
-        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
-        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+        <p id="tt-definition" class="tt-definition"></p>
     </div>
 
     <script>
         const ACTS = [
+    {
+        "id": "act1",
+        "tabLabel": "Act I",
+        "title": "A Dowry in Padua",
+        "meta": "Induction and Act I · Rival Suitors and Disguises",
+        "paragraphs": [
+            "The play opens with a trick on Christopher Sly, a poor drunken <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A travelling mender of pots and pans.\">tinker</span>. A wealthy lord finds Sly asleep and orders his servants to carry him to a grand bedroom. When Sly wakes, they pretend that he is a nobleman who has been ill for years. A boy dresses as his wife, and a group of actors performs a play for him. The main story is therefore presented as a play within a play.",
+            "The play-within-the-play is set in Padua. Baptista Minola has two daughters. Katherina, the elder, is sharp-tongued and quick to anger; Bianca, the younger, is gentle and quiet. Many men want to marry Bianca, but Baptista refuses to let anyone court her until Katherina has a husband. Meanwhile, a young student named Lucentio arrives from Pisa and falls in love with Bianca at first sight. To get close to her, he and his clever servant Tranio swap identities: Lucentio will pretend to be a tutor, while Tranio pretends to be his master. At the same time, Petruchio, a bold gentleman from Verona, arrives in Padua looking for a rich wife."
+        ],
+        "questions": [
             {
-                id: 'act1',
-                tabLabel: 'Act I',
-                title: 'A Dowry in Padua',
-                meta: 'Induction & Act I · Rival Suitors & Disguises',
-                paragraphs: [
-                    `After a nobleman’s prank convinces the drunken tinker Christopher Sly that he is a lord watching a play, the comedy opens in Padua. Baptista Minola refuses to let suitors court his gentle younger daughter, Bianca, until her sharp-tongued elder sister, Katherina, is wed first.`,
-                    `Into the scramble steps Petruchio, a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="大膽魯莽、唔怕死嘅" data-en="Bold, adventurous, and willing to take risks.">venturesome</span> gentleman from Verona hunting a rich dowry—while Lucentio and Tranio swap identities to sneak into Bianca’s household as tutors.`
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What condition did Baptista set for Bianca’s suitors?",
+                "options": [
+                    "They must pay off Padua’s guild tax.",
+                    "Katherina must be married off first.",
+                    "They must win a fencing tournament.",
+                    "They must leave Venice for a year."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What condition did Baptista set for Bianca’s suitors?',
-                        options: [
-                            'Pay off Padua’s guild tax.',
-                            'Marry Katherina off first.',
-                            'Win a fencing tournament.',
-                            'Leave Venice for a year.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Baptista insisted Katherina be wed before Bianca could accept suitors.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Framing Device',
-                        prompt: 'What role does the Christopher Sly Induction play?',
-                        options: [
-                            'It resolves Bianca’s debt.',
-                            'It frames the play as artifice.',
-                            'It crowns Baptista duke.',
-                            'It banishes Petruchio.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The Induction reminds viewers that performance and illusion shape what follows.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'How does treating marriage as a dowry transaction shape the opening act?',
-                        modelAnswer: 'It turns courtship into negotiation, making Katherina’s anger look partly like resistance to being traded.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Many men want to marry Bianca, but Baptista refuses to let anyone court her until Katherina has a husband."
+                ],
+                "explanation": "Baptista will not allow anyone to court Bianca until his elder daughter, Katherina, has a husband. This rule sets the plot in motion because the suitors need someone to marry Kate."
             },
             {
-                id: 'act2',
-                tabLabel: 'Act II',
-                title: 'Sharp Wit Meets Sharp Will',
-                meta: 'Act II · The First Clash & Betrothal',
-                paragraphs: [
-                    `Petruchio arrives at Baptista’s gate with bold confidence, offering Katherina as a bride-to-be before she has even spoken to him. Their first duel trades insults at breakneck speed, each refusing to blink.`,
-                    `Yet Petruchio claims—whether by bluff or <span class="vocab-word" tabindex="0" data-pos="n." data-zh="機智、急才" data-en="Cleverness and quickness of mind.">adroitness</span>—that Katherina was gentle in private, persuading Baptista to set the wedding for Sunday.`
+                "type": "mc",
+                "label": "Structure: the Induction",
+                "prompt": "Why does the play begin with the trick on Christopher Sly?",
+                "options": [
+                    "It shows that the main story is a play performed for Sly, so the audience is watching a play within a play.",
+                    "It explains why Bianca is not allowed to marry.",
+                    "It proves that Petruchio is really a lord.",
+                    "It resolves the argument about Katherina’s dowry."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What story did Petruchio tell Baptista after meeting Katherina?',
-                        options: [
-                            'She demanded a castle.',
-                            'She was mild and willing.',
-                            'She fled to Florence.',
-                            'She chose Gremio.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Petruchio spun their fiery exchange as a secret agreement to marry.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Character Dynamics',
-                        prompt: 'Why is the Act II dialogue scene a turning point?',
-                        options: [
-                            'Lucentio reveals his father.',
-                            'Kate matches Petruchio’s pace.',
-                            'Gremio wins the dowry.',
-                            'Tranio leaves Padua.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Unlike Bianca’s flatterers, Katherina spars directly with Petruchio’s rhetoric.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'In Act II, is Petruchio bullying Katherina, or calling her bluff?',
-                        modelAnswer: 'He starts with aggressive presumption, though he also refuses to be intimidated by her public persona.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "A boy dresses as his wife, and a group of actors performs a play for him. The main story is therefore presented as a play within a play."
+                ],
+                "explanation": "The scenes with Sly are called the Induction. They frame the main action: the actors perform a play about Padua for Sly, so the audience is watching a play within a play."
             },
             {
-                id: 'act3',
-                tabLabel: 'Act III',
-                title: 'A Scandal at the Altar',
-                meta: 'Act III · Rag-Tag Wedding & Abrupt Exit',
-                paragraphs: [
-                    `Guests gather expecting a grand ceremony, only for Petruchio to arrive late in tattered clothes and a rusty sword, swearing at the priest and slapping the wine. After the vows, he drags Katherina away from the feast before she can even dine.`,
-                    `Behind him, Lucentio’s secret romance with Bianca gathers speed through <span class="vocab-word" tabindex="0" data-pos="n." data-zh="計謀、花招" data-en="Clever tricks or deceptive plans.">stratagems</span> that outwit older rivals.`
-                ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Petruchio shock the wedding guests?',
-                        options: [
-                            'He cancelled the vows.',
-                            'He dressed in rags and left.',
-                            'He sold the bride’s rings.',
-                            'He challenged Baptista.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'He arrived in disgraceful attire and whisked Katherina away immediately after marriage.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Plot & Motivation',
-                        prompt: 'Why did Petruchio refuse to stay for the banquet?',
-                        options: [
-                            'The cooks went on strike.',
-                            'He wanted total control.',
-                            'A storm flooded the hall.',
-                            'Gremio paid him to leave.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Abruptly removing her isolates Katherina from her family’s backing.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'What does Katherina’s humiliation at the altar show about social reputation in Padua?',
-                        modelAnswer: 'A bride’s standing was heavily tied to public spectacle, so ruining the ceremony damages her leverage.'
-                    }
-                ]
-            },
-            {
-                id: 'act4',
-                tabLabel: 'Act IV',
-                title: 'Hunger, Sleep & Naming the Sun',
-                meta: 'Act IV · Country House Training & Mistaken Fathers',
-                paragraphs: [
-                    `At his country estate, Petruchio denies Katherina food, sleep, and promised gowns—always blaming the servants’ care and claiming he acts out of devotion. Exhausted, she learns to echo his reversals, agreeing that the moon is the sun when pressed.`,
-                    `Back in Padua, a <span class="vocab-word" tabindex="0" data-pos="n." data-zh="冒充、假扮" data-en="Pretending to be someone else to deceive.">personation</span> scheme recruits a merchant to play Lucentio’s father, setting up a collision when the real Vincentio arrives.`
-                ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What basic needs did Petruchio withhold from Katherina?',
-                        options: [
-                            'Books and ink.',
-                            'Food and sleep.',
-                            'Letters and horses.',
-                            'Music and candles.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Petruchio uses deprivation—starvation, sleeplessness, and rejection of clothes—to break her resistance.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Subplot Comedy',
-                        prompt: 'What caused the confusion outside Lucentio’s lodging?',
-                        options: [
-                            'A forged royal pardon.',
-                            'A stand-in father met Vincentio.',
-                            'Bianca eloped with Gremio.',
-                            'The Pedant stole the dowry.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Tranio’s hired “father” clashed with the real Vincentio, creating classic farce.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'How do modern readers distinguish between theatrical farce and psychological coercion in Act IV?',
-                        modelAnswer: 'Even inside a comedy, sleep and food deprivation read as coercion—which is why staging choices matter so much.'
-                    }
-                ]
-            },
-            {
-                id: 'act5',
-                tabLabel: 'Act V',
-                title: 'The Wager on Obedience',
-                meta: 'Act V · Banquet Bet & Final Speech',
-                paragraphs: [
-                    `Once the mistaken identities are untangled, the newlyweds feast in Padua. Petruchio bets his companions that his wife will answer his summons fastest—and wins easily while Bianca and the Widow ignore their husbands.`,
-                    `Katherina delivers a famous speech urging wives to yield to their husbands’ authority, leaving audiences divided over whether it is sincere conviction, sharp irony, or a survival bargain.`
-                ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What did the husbands wager on at the final banquet?',
-                        options: [
-                            'Whose dowry was largest.',
-                            'Which wife would come first.',
-                            'Who wrote the best sonnet.',
-                            'Whose horse was faster.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'They bet on which newlywed wife would obey her husband’s summons.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Interpretation',
-                        prompt: 'Why is Katherina’s final speech debated today?',
-                        options: [
-                            'It names Christopher Sly.',
-                            'Tone can read as ironic.',
-                            'It cancels the marriage.',
-                            'It fines Baptista.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Depending on delivery, the speech can sound submissive, sarcastic, or shrewdly pragmatic.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Compare Bianca’s reputation at the start of the play with her behaviour at the banquet.',
-                        modelAnswer: 'Bianca’s demureness was partly a mask; once married, she resists control just as firmly as Kate once did.'
-                    }
-                ]
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "How does treating marriage as a money deal shape the opening act?",
+                "modelAnswer": "Courtship becomes a bargain. Petruchio arrives looking for a rich wife, and Baptista treats his daughters’ marriages as arrangements that need to be settled. Katherina’s anger can be read as resistance to being traded, while Bianca’s suitors compete for her. The opening act makes the audience think about whether marriage is about love, money or power."
             }
-        ];
+        ]
+    },
+    {
+        "id": "act2",
+        "tabLabel": "Act II",
+        "title": "Sharp Wit Meets Sharp Will",
+        "meta": "Act II · The First Clash and Betrothal",
+        "paragraphs": [
+            "Petruchio has heard about Katherina’s fortune and her temper, and he is eager to meet her. He tells her father that he wants to marry her. Baptista warns him that she is stubborn and bad-tempered, but Petruchio is confident. When Katherina enters, the two clash in a rapid battle of insults and word-play. Petruchio calls her “Kate” and twists each of her insults into a compliment. She gives as good as she gets, matching his wit and refusing to be intimidated.",
+            "After the argument, Petruchio tells Baptista that Katherina was gentle and loving in private and has agreed to marry him. This is not true: their conversation was a fight, not a romance. Baptista, relieved that his elder daughter will be married, agrees to the match and sets the wedding for Sunday. Meanwhile, Bianca’s other suitors continue to scheme. Gremio and Tranio, who is pretending to be Lucentio, both claim that they can support Bianca and her <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Money or property that a bride brings to her husband when they marry.\">dowry</span>. Baptista promises to decide later."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What story did Petruchio tell Baptista after meeting Katherina?",
+                "options": [
+                    "That she had demanded a castle before agreeing to marry him.",
+                    "That she had been gentle and loving in private and had agreed to marry him.",
+                    "That she had fled to Florence to escape him.",
+                    "That she had chosen Gremio instead."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "After the argument, Petruchio tells Baptista that Katherina was gentle and loving in private and has agreed to marry him. This is not true: their conversation was a fight, not a romance."
+                ],
+                "explanation": "Petruchio tells Baptista the opposite of what happened. He claims that Kate was gentle and has agreed to marry him, even though their meeting was a battle of insults. Baptista believes him and agrees to the wedding."
+            },
+            {
+                "type": "mc",
+                "label": "Character and conflict",
+                "prompt": "Why is the first meeting between Katherina and Petruchio a turning point?",
+                "options": [
+                    "Lucentio reveals his true identity to Baptista.",
+                    "Katherina shows that she can match Petruchio’s wit and is not easily intimidated.",
+                    "Gremio wins Bianca’s dowry.",
+                    "Tranio decides to leave Padua for good."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "She gives as good as she gets, matching his wit and refusing to be intimidated."
+                ],
+                "explanation": "Unlike Bianca’s flattering suitors, Katherina fights back. She matches Petruchio’s word-play and refuses to be silenced. Their clash shows that they are evenly matched, which makes their relationship more complicated than a simple battle between a bully and a victim."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "In Act II, is Petruchio bullying Katherina, or simply refusing to be beaten by her temper? Explain your view.",
+                "modelAnswer": "Answers will vary. Petruchio is aggressive and presumptuous: he decides to marry Kate before he has even spoken to her, mocks her and tells her father a lie about her agreement. Yet he also refuses to be frightened by her sharp tongue and seems to enjoy her wit. A strong answer weighs his controlling behaviour against his playful refusal to back down."
+            }
+        ]
+    },
+    {
+        "id": "act3",
+        "tabLabel": "Act III",
+        "title": "A Scandal at the Altar",
+        "meta": "Act III · Rag-Tag Wedding and Abrupt Exit",
+        "paragraphs": [
+            "Sunday arrives, but the guests wait and wait for the groom. Petruchio is late. When he finally appears, he is dressed in ragged, dirty clothes, riding a sickly horse and accompanied by a shabby servant. He has deliberately <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"v.\" data-definition=\"Made someone feel ashamed or foolish in front of others.\">humiliated</span> himself and his bride in front of the whole town. At the church, he behaves wildly, shouting and acting as if the wedding is a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A comic scene full of ridiculous or unlikely behaviour.\">farce</span>. After the vows are spoken, he refuses to stay for the wedding feast. He pulls Katherina away and insists on leaving for his house at once, ignoring her protests.",
+            "Katherina is furious and ashamed. Her wedding day, which should have brought her respect, has become a public joke. Petruchio insists that he must leave and that Kate belongs to him now, but his real aim is to take control. By rushing her away, he separates her from her father and the rest of her family. Meanwhile, back in Padua, Lucentio, still disguised as the tutor Cambio, wins Bianca’s attention, and his secret romance begins to grow."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Petruchio shock the wedding guests?",
+                "options": [
+                    "He cancelled the vows at the last moment.",
+                    "He arrived late in ragged clothes and left with Katherina immediately after the vows.",
+                    "He sold the bride’s rings to pay for the feast.",
+                    "He challenged Baptista to a duel."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "When he finally appears, he is dressed in ragged, dirty clothes, riding a sickly horse and accompanied by a shabby servant.",
+                    "After the vows are spoken, he refuses to stay for the wedding feast. He pulls Katherina away and insists on leaving for his house at once, ignoring her protests."
+                ],
+                "explanation": "Petruchio arrives late and dressed in rags, making the wedding a public spectacle. After the vows, he refuses the feast and takes Kate away at once, ignoring her protests."
+            },
+            {
+                "type": "mc",
+                "label": "Plot and motivation",
+                "prompt": "Why does Petruchio refuse to stay for the wedding banquet?",
+                "options": [
+                    "The cooks have gone on strike.",
+                    "He wants to separate Katherina from her family and take control of her.",
+                    "A storm has flooded the church hall.",
+                    "Gremio has paid him to leave."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "By rushing her away, he separates her from her father and the rest of her family."
+                ],
+                "explanation": "Petruchio’s sudden departure is part of his plan to control Kate. By taking her away from her family and the wedding feast, he isolates her and makes her depend on him."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "What does Katherina’s humiliation at the altar show about the importance of reputation in Padua?",
+                "modelAnswer": "In Padua, a wedding is a public event, and Kate’s status depends on how other people see her. Petruchio’s ragged clothes and wild behaviour make her look foolish in front of the whole town. Because he takes her away from her family, she has no one nearby to defend her reputation or help her."
+            }
+        ]
+    },
+    {
+        "id": "act4",
+        "tabLabel": "Act IV",
+        "title": "Hunger, Sleep and Naming the Sun",
+        "meta": "Act IV · Control at the Country House and a Case of Mistaken Identity",
+        "paragraphs": [
+            "Petruchio takes Katherina to his country house, where he begins a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Planned carefully to achieve a particular result.\">calculated</span> campaign to break her spirit. He refuses to let her eat, claiming that the food is burnt or not good enough for her. He refuses to let her sleep, complaining that the bed is too soft or too hard. He also rejects the beautiful clothes that have been made for her. All the while, he pretends that he is doing these things for her own good. His treatment is a form of <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Forcing someone to behave in a particular way through pressure, threats or unfair control.\">coercion</span>: he uses hunger and tiredness to force her to obey. Eventually, the exhausted Katherina starts to agree with Petruchio simply to avoid another argument. When he says that the moon is shining, she agrees that it is the moon—even though it is really the sun.",
+            "On the road back to Padua, they meet an old gentleman named Vincentio. Petruchio tells Kate to greet him as a young woman. Kate plays along, and Petruchio is delighted. Meanwhile, in Padua, a complicated trick is taking place. Tranio, still pretending to be Lucentio, has hired a travelling merchant to pretend to be Lucentio’s father, Vincentio. When the real Vincentio arrives, he finds a stranger using his name. The two old men argue furiously, and the real Vincentio is nearly arrested. At last, Lucentio and Bianca reveal that they have secretly married, and the truth begins to come out."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What basic needs did Petruchio withhold from Katherina at his house?",
+                "options": [
+                    "Books and ink.",
+                    "Food, sleep and the beautiful clothes made for her.",
+                    "Letters and horses.",
+                    "Music and candles."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "He refuses to let her eat, claiming that the food is burnt or not good enough for her. He refuses to let her sleep, complaining that the bed is too soft or too hard. He also rejects the beautiful clothes that have been made for her."
+                ],
+                "explanation": "Petruchio uses deprivation to weaken Kate. He stops her from eating and sleeping and rejects her new clothes, all while pretending that he is acting for her own good."
+            },
+            {
+                "type": "mc",
+                "label": "Subplot comedy",
+                "prompt": "What caused the confusion when Vincentio arrived in Padua?",
+                "options": [
+                    "A forged royal pardon was discovered.",
+                    "A fake father was pretending to be Vincentio when the real Vincentio arrived.",
+                    "Bianca eloped with Gremio.",
+                    "The Pedant stole Bianca’s dowry."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Tranio, still pretending to be Lucentio, has hired a travelling merchant to pretend to be Lucentio’s father, Vincentio. When the real Vincentio arrives, he finds a stranger using his name."
+                ],
+                "explanation": "Tranio has hired a merchant to play Vincentio. When the real Vincentio arrives, he finds another man using his name. The argument that follows is classic comic confusion."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why might some audiences find Act IV more uncomfortable than funny?",
+                "modelAnswer": "Petruchio’s tricks are meant to be comic, but they involve starving Kate, keeping her awake and refusing her clothes. These are real forms of control and cruelty. The passage calls it a “calculated campaign to break her spirit” and describes his treatment as “coercion.” The audience may laugh at the slapstick while also feeling sorry for Kate and uneasy about Petruchio’s behaviour."
+            }
+        ]
+    },
+    {
+        "id": "act5",
+        "tabLabel": "Act V",
+        "title": "The Wager on Obedience",
+        "meta": "Act V · The Final Bet and Katherina’s Speech",
+        "paragraphs": [
+            "After the weddings and the tangled family arguments are sorted out, three newly married couples celebrate together: Lucentio and Bianca, Petruchio and Katherina, and Hortensio and a wealthy widow. Lucentio’s father Vincentio is now welcomed by Baptista. The cheerful feast soon turns into a competition. Petruchio bets that his wife will come when he sends for her sooner than Bianca or the widow will. Lucentio and Hortensio accept the wager, certain that their wives are more obedient.",
+            "Bianca is sent for first. She refuses to come. The widow refuses too. Then Petruchio sends for Katherina, and she arrives at once. To everyone’s surprise, she also gives a long speech telling the other wives that they should obey their husbands. Petruchio wins the bet. Yet modern audiences often find the scene difficult to interpret. Does Katherina mean every word? Is she teasing Petruchio or giving in to him? Or has she learned how to survive in a world controlled by men? The play leaves her tone open to interpretation, so different performances can make the ending feel either sincere or <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Saying or showing the opposite of what is really meant, often to make a point.\">ironic</span>."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What did the husbands wager at the final banquet?",
+                "options": [
+                    "Whose dowry was the largest.",
+                    "Which wife would come when her husband sent for her.",
+                    "Who had written the best sonnet.",
+                    "Whose horse was the fastest."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Petruchio bets that his wife will come when he sends for her sooner than Bianca or the widow will."
+                ],
+                "explanation": "The men bet on whose wife would obey her husband’s summons first. Bianca and the widow both refuse, but Katherina comes at once, so Petruchio wins."
+            },
+            {
+                "type": "mc",
+                "label": "Interpretation",
+                "prompt": "Why is Katherina’s final speech still debated today?",
+                "options": [
+                    "It names Christopher Sly as the winner.",
+                    "Her words can sound sincere, teasing or ironic depending on how they are performed.",
+                    "It cancels her marriage to Petruchio.",
+                    "It orders Baptista to pay a fine."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "The play leaves her tone open to interpretation, so different performances can make the ending feel either sincere or ironic."
+                ],
+                "explanation": "The words on the page do not settle the question. An actor can deliver Kate’s speech as a heartfelt lesson, a playful performance for Petruchio or a sharp joke at his expense."
+            },
+            {
+                "type": "short",
+                "label": "Comparison",
+                "prompt": "Compare Bianca’s reputation at the start of the play with her behaviour at the banquet.",
+                "modelAnswer": "At the start, Bianca is presented as gentle, quiet and obedient, while Kate is the difficult one. At the banquet, however, Bianca refuses to obey her husband’s summons. Her behaviour suggests that her sweet reputation did not show the whole truth and that both sisters can resist male control."
+            }
+        ]
+    }
+];
 
         const EXTENSION_TABS = [
+    {
+        "id": "structure",
+        "label": "Story structure",
+        "intro": "Double plots and a frame story let a comedy test two versions of marriage at once.",
+        "questions": [
             {
-                id: 'structure',
-                label: 'Story Structure',
-                intro: 'Double plots and frame stories let a comedy test two versions of marriage at once.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Plot Contrast',
-                        prompt: 'How does the Bianca-Lucentio subplot sharpen the main plot?',
-                        options: [
-                            'It replaces the wedding.',
-                            'It undercuts ideal romance.',
-                            'It ends in tragedy.',
-                            'It removes the dowry.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The “sweet” sister’s secret elopement and disobedience complicate the opening stereotypes.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Try It Yourself',
-                        prompt: 'Outline a frame story where a group of friends argue over a play’s ending before it starts.',
-                        modelAnswer: 'A rehearsal room debates a courtroom verdict, coloring every joke the actors tell on stage.'
-                    }
-                ]
+                "type": "mc",
+                "label": "Plot contrast",
+                "prompt": "What does Bianca’s refusal at the banquet suggest about her character?",
+                "options": [
+                    "Her sweet, obedient reputation did not show the whole truth: she can refuse her husband too.",
+                    "She has become the most obedient wife in Padua.",
+                    "She has secretly married Gremio.",
+                    "She has decided to become a nun."
+                ],
+                "correctIndex": 0,
+                "explanation": "Bianca is presented at the start as the gentle, obedient sister. At the banquet she refuses to come when called, which shows that her reputation was only part of who she is. Her behaviour complicates the simple contrast between “sweet” Bianca and “shrewish” Kate."
             },
             {
-                id: 'vocab',
-                label: 'Richer Vocabulary',
-                intro: 'Farce depends on words that capture daring, cleverness, and staged deception.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Word Choice',
-                        prompt: 'Which word best describes quick, skilful manoeuvring?',
-                        options: [
-                            'adroitness',
-                            'personation',
-                            'venturesome',
-                            'stratagem'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Adroitness means dexterity or quick mental agility.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Nuance',
-                        prompt: '“Stratagems” most closely means:',
-                        options: [
-                            'legal contracts',
-                            'deceptive schemes',
-                            'wedding vows',
-                            'public apologies'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Stratagems are plans or tricks designed to outwit rivals.'
-                    }
-                ]
+                "type": "short",
+                "label": "Try it yourself",
+                "prompt": "Outline a frame story where a group of friends argue over a play’s ending before it starts.",
+                "modelAnswer": "A school drama club argues at rehearsal about whether a courtroom play should end with mercy or punishment. As they act the play, their own friendships are tested by the same question."
+            }
+        ]
+    },
+    {
+        "id": "vocab",
+        "label": "Richer vocabulary",
+        "intro": "Key words help you describe the play’s tricks and power struggles.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word choice",
+                "prompt": "Which word from Act I means the money or property that a bride brings to her husband when they marry?",
+                "options": [
+                    "dowry",
+                    "coercion",
+                    "farce",
+                    "wager"
+                ],
+                "correctIndex": 0,
+                "explanation": "A dowry is the money or property brought into a marriage. The opening acts present courtship as a negotiation over dowries and fortunes."
             },
             {
-                id: 'dialogue',
-                label: 'Memorable Dialogue',
-                intro: 'Stichomythia—rapid back-and-forth banter—reveals who can match another’s tempo.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Banter Mechanics',
-                        prompt: 'Why is the Act II exchange between Kate and Petruchio memorable?',
-                        options: [
-                            'It uses legal Latin.',
-                            'Both parry every pun.',
-                            'Baptista narrates it.',
-                            'It ends in silence.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Rapid wordplay shows intelligence on both sides even amid hostility.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Write a Line',
-                        prompt: 'Write a two-line comeback where one speaker flips a compliment into a warning.',
-                        modelAnswer: '“How generous of you to lend me your trust—I’ll return it as soon as I’ve checked the lock.”'
-                    }
-                ]
+                "type": "mc",
+                "label": "Precision",
+                "prompt": "Which word from Act IV means forcing someone to behave in a particular way through pressure or unfair control?",
+                "options": [
+                    "dowry",
+                    "coercion",
+                    "subtext",
+                    "wager"
+                ],
+                "correctIndex": 1,
+                "explanation": "Coercion is forcing someone to act by pressure, threats or unfair control. Petruchio uses hunger and tiredness to coerce Kate into agreeing with him."
+            }
+        ]
+    },
+    {
+        "id": "dialogue",
+        "label": "Memorable dialogue",
+        "intro": "Rapid back-and-forth word-play can reveal who can match another character’s wit.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word-play",
+                "prompt": "What makes the word-play between Kate and Petruchio in Act II entertaining?",
+                "options": [
+                    "It uses legal Latin from the Paduan courts.",
+                    "They are evenly matched and twist each other’s words.",
+                    "Baptista explains every joke to the audience.",
+                    "It ends with both characters in silence."
+                ],
+                "correctIndex": 1,
+                "explanation": "Kate and Petruchio are both quick-witted. Each turns the other’s words into a joke or an insult, and neither easily gives way. The speed and skill of their argument make it entertaining."
             },
             {
-                id: 'character',
-                label: 'Character Design',
-                intro: 'Directors often reshape ambiguous finales through subtext rather than rewriting the text.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Subtext',
-                        prompt: 'What gives a director the most room to shift Act V’s meaning?',
-                        options: [
-                            'Changing Padua’s map.',
-                            'Staging Katherina’s gaze.',
-                            'Cutting the banquet.',
-                            'Adding a prologue.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Eye contact, pacing, and reaction shots decide whether obedience reads as earnest or ironic.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Design a Shift',
-                        prompt: 'Describe one stage direction that would make Katherina’s final speech sound subversive.',
-                        modelAnswer: 'She speaks softly while catching Petruchio’s eye and holding the wagered money just a beat too long.'
-                    }
-                ]
+                "type": "short",
+                "label": "Write a comeback",
+                "prompt": "Write a two-line comeback where one speaker flips a compliment into a warning.",
+                "modelAnswer": "“How generous of you to lend me your trust—I’ll return it as soon as I’ve checked the lock.”"
             }
-        ];
-
-        // App State
-        let currentActId = ACTS[0].id;
-        const userAnswers = {};
-        const shortAnswers = {};
-        const checkedState = {};
-
-        // DOM Elements
-        const tabsContainer = document.getElementById('act-tabs');
-        const actTitle = document.getElementById('act-title');
-        const actMeta = document.getElementById('act-meta');
-        const actBody = document.getElementById('act-body');
-        const questionsContainer = document.getElementById('questions-container');
-        const scoreBanner = document.getElementById('score-banner');
-        const scoreText = document.getElementById('score-text');
-        const scoreBadge = document.getElementById('score-badge');
-        const checkBtn = document.getElementById('check-btn');
-        const resetBtn = document.getElementById('reset-btn');
-        const passageSection = document.getElementById('passage-section');
-        const questionsDivider = document.getElementById('questions-divider');
-        const questionsSection = document.getElementById('questions-section');
-        const extensionSection = document.getElementById('extension-section');
-
-        // Tooltip Elements
-        const tooltip = document.getElementById('vocab-tooltip');
-        const ttWord = document.getElementById('tt-word');
-        const ttPos = document.getElementById('tt-pos');
-        const ttZh = document.getElementById('tt-zh');
-        const ttEn = document.getElementById('tt-en');
-
-        function renderTabs() {
-            tabsContainer.innerHTML = '';
-            const allTabs = [
-                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
-                { id: 'extension', label: 'Extension' }
-            ];
-            allTabs.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentActId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentActId = tab.id;
-                    hideTooltip();
-                    renderAll();
-                });
-                tabsContainer.appendChild(btn);
-            });
-        }
-
-        function getCurrentAct() {
-            return ACTS.find(a => a.id === currentActId) || ACTS[0];
-        }
-
-        function renderPassage() {
-            const act = getCurrentAct();
-            actTitle.textContent = act.title;
-            actMeta.textContent = act.meta;
-            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
-
-            actBody.querySelectorAll('.vocab-word').forEach(node => {
-                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
-                node.addEventListener('mouseleave', hideTooltip);
-                node.addEventListener('focus', e => showTooltip(e.currentTarget));
-                node.addEventListener('blur', hideTooltip);
-                node.addEventListener('click', e => {
-                    e.stopPropagation();
-                    showTooltip(e.currentTarget);
-                });
-            });
-        }
-
-        function showTooltip(el) {
-            ttWord.textContent = el.textContent.trim();
-            ttPos.textContent = el.getAttribute('data-pos') || '';
-            ttZh.textContent = el.getAttribute('data-zh') || '';
-            ttEn.textContent = el.getAttribute('data-en') || '';
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const rect = el.getBoundingClientRect();
-            const ttRect = tooltip.getBoundingClientRect();
-
-            let top = rect.top - ttRect.height - 10;
-            if (top < 12) top = rect.bottom + 10;
-
-            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
-            const padding = 12;
-            if (left < padding) left = padding;
-            if (left + ttRect.width > window.innerWidth - padding) {
-                left = window.innerWidth - ttRect.width - padding;
+        ]
+    },
+    {
+        "id": "character",
+        "label": "Character design",
+        "intro": "Directors can change how an ending feels through tone, gesture and subtext—the meaning suggested beneath the words—rather than rewriting the text.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Subtext",
+                "prompt": "How might a director make Katherina’s final speech seem ironic rather than sincere?",
+                "options": [
+                    "By changing the map of Padua.",
+                    "By having her say it with a tone or look that suggests she does not mean it.",
+                    "By cutting the banquet scene completely.",
+                    "By adding a new prologue."
+                ],
+                "correctIndex": 1,
+                "explanation": "Meaning in performance comes from more than words. Tone of voice, pauses and eye contact can suggest that Kate is teasing Petruchio or performing obedience rather than truly believing every word."
+            },
+            {
+                "type": "short",
+                "label": "Direct a scene",
+                "prompt": "Describe one stage direction—a tone of voice, gesture or look—that would make Katherina’s final speech seem ironic.",
+                "modelAnswer": "Katherina speaks softly and sweetly, but as she says the word “obey” she catches Petruchio’s eye and raises one eyebrow. She then holds out her hand for the wagered money before he has even asked for it."
             }
-
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        }
-
-        function hideTooltip() {
-            tooltip.classList.remove('visible');
-            tooltip.setAttribute('aria-hidden', 'true');
-        }
-
-        function renderQuestions() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            const notes = shortAnswers[act.id] || {};
-            const isChecked = !!checkedState[act.id];
-
-            questionsContainer.innerHTML = '';
-
-            act.questions.forEach((q, qIndex) => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'space-y-3';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                wrapper.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const optionsList = document.createElement('div');
-                    optionsList.className = 'space-y-1.5 pt-1';
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        const isSelected = answers[qIndex] === oIndex;
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (isChecked) {
-                            classes += ' disabled cursor-default';
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (isSelected) classes += ' incorrect';
-                        } else if (isSelected) {
-                            classes += ' selected';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        if (!isChecked) {
-                            btn.addEventListener('click', () => {
-                                if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                                userAnswers[act.id][qIndex] = oIndex;
-                                renderQuestions();
-                            });
-                        }
-
-                        optionsList.appendChild(btn);
-                    });
-
-                    wrapper.appendChild(optionsList);
-
-                    if (isChecked && q.explanation) {
-                        const exp = document.createElement('p');
-                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        wrapper.appendChild(exp);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.value = notes[qIndex] || '';
-                    textarea.placeholder = 'Write your thoughts here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    textarea.addEventListener('input', e => {
-                        if (!shortAnswers[act.id]) shortAnswers[act.id] = {};
-                        shortAnswers[act.id][qIndex] = e.target.value;
-                    });
-                    wrapper.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Model Answer';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
-                    });
-
-                    wrapper.appendChild(toggleBtn);
-                    wrapper.appendChild(modelBox);
-                }
-
-                questionsContainer.appendChild(wrapper);
-            });
-
-            updateScoreBanner();
-        }
-
-        function updateScoreBanner() {
-            const act = getCurrentAct();
-            if (!checkedState[act.id]) {
-                scoreBanner.classList.add('hidden');
-                return;
-            }
-
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
-            let correctCount = 0;
-
-            act.questions.forEach((q, idx) => {
-                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
-            });
-
-            scoreText.textContent = `You answered ${correctCount} out of ${mcQuestions.length} multiple-choice questions correctly.`;
-            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
-            scoreBanner.classList.remove('hidden');
-        }
-
-        function renderAll() {
-            renderTabs();
-            if (currentActId === 'extension') {
-                passageSection.classList.add('hidden');
-                questionsDivider.classList.add('hidden');
-                questionsSection.classList.add('hidden');
-                extensionSection.classList.remove('hidden');
-                renderExtension();
-            } else {
-                passageSection.classList.remove('hidden');
-                questionsDivider.classList.remove('hidden');
-                questionsSection.classList.remove('hidden');
-                extensionSection.classList.add('hidden');
-                renderPassage();
-                renderQuestions();
-            }
-        }
-
-        checkBtn.addEventListener('click', () => {
-            checkedState[currentActId] = true;
-            renderQuestions();
-            scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-
-        resetBtn.addEventListener('click', () => {
-            delete userAnswers[currentActId];
-            delete shortAnswers[currentActId];
-            delete checkedState[currentActId];
-            renderQuestions();
-        });
-
-        document.addEventListener('click', hideTooltip);
-        window.addEventListener('scroll', hideTooltip, { passive: true });
-        window.addEventListener('resize', hideTooltip);
-
-        let currentExtId = EXTENSION_TABS[0].id;
-        const extAnswers = {};
-        const extNotes = {};
-        const extTabsEl = document.getElementById('extension-tabs');
-        const extContentEl = document.getElementById('extension-content');
-
-        function renderExtension() {
-            extTabsEl.innerHTML = '';
-            EXTENSION_TABS.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentExtId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentExtId = tab.id;
-                    renderExtension();
-                });
-                extTabsEl.appendChild(btn);
-            });
-
-            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
-            extContentEl.innerHTML = '';
-
-            const intro = document.createElement('p');
-            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
-            intro.textContent = activeTab.intro;
-            extContentEl.appendChild(intro);
-
-            activeTab.questions.forEach((q, qIndex) => {
-                const key = `${activeTab.id}-${qIndex}`;
-                const card = document.createElement('div');
-                card.className = 'space-y-3 pt-2';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                card.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const list = document.createElement('div');
-                    list.className = 'space-y-1.5 pt-1';
-                    const chosen = extAnswers[key];
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (chosen !== undefined) {
-                            classes += ' disabled cursor-default';
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                            else if (oIndex === chosen) classes += ' incorrect';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        if (chosen === undefined) {
-                            btn.addEventListener('click', () => {
-                                extAnswers[key] = oIndex;
-                                renderExtension();
-                            });
-                        }
-                        list.appendChild(btn);
-                    });
-
-                    card.appendChild(list);
-
-                    if (chosen !== undefined && q.explanation) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        card.appendChild(note);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.value = extNotes[key] || '';
-                    textarea.placeholder = 'Write your own idea here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    textarea.addEventListener('input', e => {
-                        extNotes[key] = e.target.value;
-                    });
-                    card.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Sample Idea';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
-                    });
-
-                    card.appendChild(toggleBtn);
-                    card.appendChild(modelBox);
-                }
-
-                extContentEl.appendChild(card);
-            });
-        }
-
-        renderAll();
-        renderExtension();
+        ]
+    }
+];
     </script>
+    <script src="assets/play.js"></script>
 </body>
 </html>

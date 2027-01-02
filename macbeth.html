@@ -1,907 +1,447 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Macbeth: The Five Acts — Reading Comprehension</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#1E3A5F'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Clean, borderless editorial base */
-        body {
-            background-color: #FFFFFF;
-            color: #1F2937;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Subtle underline for interactive vocabulary words */
-        .vocab-word {
-            border-bottom: 1.5px dotted #1E3A5F;
-            color: #1E3A5F;
-            cursor: help;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            border-radius: 2px;
-            padding: 0 2px;
-        }
-        .vocab-word:hover,
-        .vocab-word:focus {
-            background-color: #F0F4F8;
-            outline: none;
-        }
-
-        /* Minimalist floating tooltip */
-        #vocab-tooltip {
-            position: fixed;
-            z-index: 50;
-            max-width: 280px;
-            background-color: #111827;
-            color: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        #vocab-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Flat multiple-choice options without nested borders */
-        .mc-option {
-            background-color: #F9FAFB;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .mc-option:hover:not(.disabled):not(.correct):not(.incorrect) {
-            background-color: #F3F4F6;
-        }
-        .mc-option.selected {
-            background-color: #EBF1F6;
-            color: #1E3A5F;
-            font-weight: 500;
-        }
-        .mc-option.correct {
-            background-color: #ECFDF5;
-            color: #065F46;
-            font-weight: 500;
-        }
-        .mc-option.incorrect {
-            background-color: #FEF2F2;
-            color: #991B1B;
-        }
-    </style>
+    <meta name="description" content="Follow Macbeth’s rise and tragic fall across all five acts. Reading comprehension and literary analysis for Key Stage 3 English.">
+    <title>Macbeth: The Five Acts — KS3 Reading Comprehension</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/play.css">
 </head>
-<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
-
-    <!-- Main Container -->
-    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-
-        <!-- Header -->
-        <header class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                English Literature · In-Depth Reading Comprehension
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
-                Macbeth: The Five Acts
-            </h1>
-            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                Follow Macbeth’s rise and tragic fall across all five acts. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
-            </p>
+<body>
+    <main class="page">
+        <header class="site-header">
+            <a class="back-link" href="index.html">← All plays</a>
+            <p class="eyebrow">Key Stage 3 English · Reading comprehension and literary analysis</p>
+            <h1>Macbeth: The Five Acts</h1>
+            <p class="intro">Follow Macbeth’s rise and tragic fall across all five acts. Hover or tap any <span class="inline-key">underlined word</span> for its meaning.</p>
         </header>
 
-        <!-- Minimal Tab Navigation (No nested borders, bottom indicator only) -->
-        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of Macbeth">
-            <!-- Tabs rendered by JavaScript -->
-        </nav>
+        <nav id="act-tabs" class="tabs" aria-label="Acts of Macbeth"></nav>
 
-        <!-- Passage Section -->
-        <article id="passage-section" class="mb-12">
-            <div class="mb-6">
-                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
-                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+        <article id="passage-section" class="passage-section">
+            <div class="passage-heading">
+                <h2 id="act-title"></h2>
+                <p id="act-meta" class="meta"></p>
             </div>
-            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
-                <!-- Paragraphs rendered by JavaScript -->
-            </div>
+            <div id="act-body" class="act-body"></div>
         </article>
 
-        <!-- Divider -->
-        <hr id="questions-divider" class="border-gray-100 my-10">
+        <hr id="questions-divider" class="divider">
 
-        <!-- Comprehension Questions Section -->
         <section id="questions-section" aria-labelledby="questions-heading">
-            <div class="flex items-center justify-between mb-8">
-                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
-                    Comprehension Check
-                </h3>
-                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            <div class="section-head">
+                <h3 id="questions-heading">Comprehension check</h3>
+                <span class="helper">Read the act, then choose your answers</span>
             </div>
 
-            <!-- Score Banner (Shown after the first answer) -->
-            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
-                <p id="score-text" class="text-sm font-medium text-ink"></p>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            <div id="score-banner" class="score-banner" hidden>
+                <p id="score-text"></p>
+                <span id="score-badge" class="score-badge"></span>
             </div>
 
-            <!-- Questions Container -->
-            <div id="questions-container" class="space-y-9">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <div id="questions-container" class="questions"></div>
 
-            <!-- Actions -->
-            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
-                    Reset
-                </button>
+            <div class="actions">
+                <button id="reset-btn" type="button" class="btn btn-secondary">Reset this act</button>
             </div>
         </section>
 
-        <!-- Extension Section: Learning from Shakespeare's Craft -->
-        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                    Extension Practice · Writer’s Craft
-                </p>
-                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
-                    Learning from Shakespeare’s Craft
-                </h3>
-                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                    Use <em>Macbeth</em> to sharpen your own storytelling across structure, vocabulary, dialogue, and character design.
-                </p>
+        <section id="extension-section" class="extension-section" aria-labelledby="extension-heading" hidden>
+            <div class="extension-head">
+                <p class="eyebrow">Extension practice · Writer’s craft</p>
+                <h3 id="extension-heading">Learning from Shakespeare’s craft</h3>
+                <p class="ext-intro">Use Macbeth to sharpen your own storytelling through structure, vocabulary, dialogue and character design.</p>
             </div>
 
-            <!-- Minimal Extension Tabs -->
-            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
-                <!-- Tabs rendered by JavaScript -->
-            </nav>
-
-            <!-- Active Extension Content -->
-            <div id="extension-content" class="space-y-6 pt-2">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <nav id="extension-tabs" class="tabs" aria-label="Writer’s craft categories"></nav>
+            <div id="extension-content" class="extension-content"></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
-            Adapted from William Shakespeare’s <em>Macbeth</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        <footer class="site-footer">
+            A plain-English Key Stage 3 retelling of William Shakespeare’s <em>Macbeth</em>, with comprehension and writer’s craft activities.
         </footer>
     </main>
 
-    <!-- Floating Vocabulary Tooltip -->
     <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
-        <div class="flex items-baseline gap-2 mb-1">
-            <span id="tt-word" class="font-semibold text-sm text-white"></span>
-            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        <div class="tt-head">
+            <span id="tt-word" class="tt-word"></span>
+            <span id="tt-pos" class="tt-pos"></span>
         </div>
-        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
-        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+        <p id="tt-definition" class="tt-definition"></p>
     </div>
 
     <script>
-        // Complete 5-Act Macbeth Passage & Question Data
         const ACTS = [
+    {
+        "id": "act1",
+        "tabLabel": "Act I",
+        "title": "Fair Is Foul, and Foul Is Fair",
+        "meta": "Act I · The Prophecy and the Seed of Ambition",
+        "paragraphs": [
+            "Across a rain-lashed Scottish heath, lightning split the sky as Macbeth and Banquo rode home from a fierce battle. They had just defeated rebels and invaders for King Duncan, earning glory on the field. Suddenly, three hunched figures barred their path, their voices like dry leaves rattling in a storm. They hailed Macbeth as Thane of Glamis, Thane of Cawdor and—to his breathless shock—King hereafter. To Banquo, they whispered a quieter riddle: though he would never wear the crown, his sons would be kings. Before the generals could ask more, the witches vanished into the fog.",
+            "When royal messengers arrived moments later naming Macbeth the new Thane of Cawdor, the first dark <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A prediction about what will happen in the future.\">prophecy</span> had come true. Macbeth wrote eagerly to his wife. At Inverness Castle, Lady Macbeth read the letter with a fierce, glittering eye. She feared her husband was too full of “the milk of human kindness” to seize the crown by force. When King Duncan announced he would spend the night beneath their roof, a cold <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A strong wish for power, success or importance.\">ambition</span> hardened into a deadly plan. While Macbeth hesitated, torn between loyalty and greed, Lady Macbeth mocked his courage until he agreed to hide a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Leading to disaster, ruin or death.\">fatal</span> purpose beneath a warm smile of welcome."
+        ],
+        "questions": [
             {
-                id: 'act1',
-                tabLabel: 'Act I',
-                title: 'Fair is Foul, and Foul is Fair',
-                meta: 'Act I · The Prophecy & the Seed of Ambition',
-                paragraphs: [
-                    `Across a rain-lashed Scottish heath, lightning split the sky as Macbeth and Banquo rode home from a fierce battle. They had just defeated rebels and invaders for King Duncan, earning glory on the field. Suddenly, three hunched figures barred their path, their voices like dry leaves rattling in a storm. They hailed Macbeth as Thane of Glamis, Thane of Cawdor, and—to his breathless shock—King hereafter. To Banquo, they whispered a quieter riddle: though he would never wear the crown, his sons would be kings. Before the generals could press them further, the witches melted into the fog.`,
-                    `When royal messengers arrived moments later naming Macbeth the new Thane of Cawdor, the first dark <span class="vocab-word" tabindex="0" data-pos="n." data-zh="預言（預測未來會發生嘅事）" data-en="A prediction or foretelling of what is to happen in the future.">prophecy</span> had come true. Macbeth wrote eagerly to his wife. At Inverness Castle, Lady Macbeth read the letter with a fierce, glittering eye. She feared her husband was too full of “the milk of human kindness” to seize the crown by force. When King Duncan announced he would spend the night beneath their roof, a cold <span class="vocab-word" tabindex="0" data-pos="n." data-zh="野心、抱負（強烈想得到權力嘅慾望）" data-en="A strong desire to achieve power, fame, or success.">ambition</span> hardened into a deadly plan. While Macbeth hesitated, torn between loyalty and greed, Lady Macbeth mocked his courage until he agreed to wear a false face of welcome and hide a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="致命嘅、帶嚟災難嘅" data-en="Causing disaster, ruin, or death.">fatal</span> purpose beneath his smile.`
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What did the three witches promise Banquo on the heath?",
+                "options": [
+                    "That he would become the next Thane of Cawdor.",
+                    "That he would never be king himself, but his sons would be kings.",
+                    "That he would defeat Macbeth in a duel.",
+                    "That he would inherit Inverness Castle."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What did the three witches promise Banquo on the heath?',
-                        options: [
-                            'That he would become the next Thane of Cawdor.',
-                            'That he would never be king himself, but his sons would be kings.',
-                            'That he would defeat Macbeth in a duel.',
-                            'That he would inherit Inverness Castle.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The witches told Banquo that "though he would never wear the crown, his sons would be kings."'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Character',
-                        prompt: 'Why did Lady Macbeth worry about her husband’s nature after reading his letter?',
-                        options: [
-                            'She feared he was too loyal and kind-hearted to do something ruthless to win the throne.',
-                            'She thought he was too tired from the battle to travel home.',
-                            'She worried King Duncan would punish him for talking to witches.',
-                            'She believed Banquo was a stronger soldier than Macbeth.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'She feared Macbeth was "too full of the milk of human kindness" to seize the crown by force.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'In Act I, Macbeth is advised to wear a "false face of welcome." What does this reveal about the theme of appearance versus reality?',
-                        modelAnswer: 'It shows that Macbeth and Lady Macbeth must act warm and loyal on the outside while hiding their deadly plan to murder King Duncan on the inside—echoing the witches’ phrase, "Fair is foul, and foul is fair."'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "To Banquo, they whispered a quieter riddle: though he would never wear the crown, his sons would be kings."
+                ],
+                "explanation": "The witches say that Banquo will not wear the crown himself, but that his descendants will be kings. The Thane of Cawdor is Macbeth, not Banquo."
             },
             {
-                id: 'act2',
-                tabLabel: 'Act II',
-                title: 'A Dagger of the Mind',
-                meta: 'Act II · The Murder of King Duncan',
-                paragraphs: [
-                    `Night hung heavy over Inverness, black as pitch, without a single star to soften the stone corridors. Alone in the courtyard, Macbeth stared at the empty air—and saw a glittering dagger hovering before him, its handle turned toward his hand. He reached out, only to grasp cold emptiness. Was it a warning from heaven, or merely a fevered trick of his own trembling nerves? At that moment, a bell tolled through the darkness—Lady Macbeth’s signal that the king’s guards were drugged with wine and deep in sleep.`,
-                    `Macbeth crept into Duncan’s chamber and committed the terrible <span class="vocab-word" tabindex="0" data-pos="n." data-zh="叛逆、背叛（尤其指謀害君主或出賣國家）" data-en="The crime of betraying one’s king or country.">treason</span>. When he stumbled back to his wife, his hands were red and shaking, and he clutched the bloody daggers he had forgotten to leave behind. “Methought I heard a voice cry, ‘Sleep no more! Macbeth does murder sleep,’” he whispered in horror. Furious at his panic, Lady Macbeth snatched the blades and smeared the sleeping guards with blood to frame them. By dawn, Duncan’s body was discovered, and his sons fled in fear for their lives. Macbeth was crowned King of Scotland—yet his mind was already haunted by <span class="vocab-word" tabindex="0" data-pos="n." data-zh="悔恨、內疚感（做錯事後好心痛嘅感覺）" data-en="Deep regret and guilt for a wrong committed.">remorse</span> and a quiet, creeping <span class="vocab-word" tabindex="0" data-pos="n." data-zh="妄想、過度猜疑" data-en="Intense, irrational fear or suspicion of others.">paranoia</span>.`
+                "type": "mc",
+                "label": "Inference and character",
+                "prompt": "Why did Lady Macbeth worry about her husband’s nature after reading his letter?",
+                "options": [
+                    "She feared he was too kind and loyal to do something ruthless to win the throne.",
+                    "She thought he was too tired from the battle to travel home.",
+                    "She worried King Duncan would punish him for talking to witches.",
+                    "She believed Banquo was a stronger soldier than Macbeth."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Lady Macbeth cover up the murder after Macbeth returned in panic?',
-                        options: [
-                            'She woke King Duncan’s sons and blamed them.',
-                            'She hid the daggers in the castle moat.',
-                            'She took the daggers back to the chamber and smeared the sleeping guards with blood.',
-                            'She burned Macbeth’s cloak in the courtyard fire.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'She snatched the bloody blades and smeared the sleeping guards with blood to frame them for the crime.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Symbolism',
-                        prompt: 'What does the imagined voice crying “Macbeth does murder sleep” symbolize?',
-                        options: [
-                            'That Macbeth will become a king who rules only at night.',
-                            'That by killing Duncan while he slept, Macbeth has destroyed his own peace of mind forever.',
-                            'That the guards were too sleepy to hear the bell.',
-                            'That Lady Macbeth regrets ringing the signal bell.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Sleep symbolizes innocence and peace of mind. Murdering Duncan destroys Macbeth’s ability to ever rest peacefully again.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Compare how Macbeth and Lady Macbeth react immediately after the murder. Who seems stronger in Act II, and why?',
-                        modelAnswer: 'Macbeth is overwhelmed by fear, guilt, and hallucinations, unable even to return the daggers. Lady Macbeth appears colder, calmer, and more practical in the moment, taking control to frame the guards—though she does not yet realize how guilt will later break her.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "She feared her husband was too full of “the milk of human kindness” to seize the crown by force."
+                ],
+                "explanation": "Lady Macbeth thinks her husband is too compassionate to murder for power. She sees his kindness as a weakness that could stop him from taking the crown."
             },
             {
-                id: 'act3',
-                tabLabel: 'Act III',
-                title: 'Blood Will Have Blood',
-                meta: 'Act III · Banquo’s Murder & the Banquet Ghost',
-                paragraphs: [
-                    `The golden crown sat heavily on Macbeth’s brow. Though he possessed the throne, he felt no joy—only a cold fear that Banquo remembered the witches’ words. “To be thus is nothing, but to be safely thus,” Macbeth muttered darkly. If the witches spoke truly, then Banquo’s sons—not Macbeth’s—would inherit Scotland. Determined to cheat fate, Macbeth hired two desperate <span class="vocab-word" tabindex="0" data-pos="n." data-zh="刺客、兇手（收錢殺人嘅人）" data-en="A person hired to murder someone.">assassins</span> to ambush Banquo and his young son Fleance on the road at dusk. Banquo fell beneath their blades, but Fleance slipped into the shadows and escaped.`,
-                    `That very evening, Macbeth hosted a grand <span class="vocab-word" tabindex="0" data-pos="n." data-zh="盛宴、大餐（隆重嘅宴會）" data-en="A large, formal, and lavish feast.">banquet</span> for the Scottish lords. Yet as he moved to take his seat, his blood froze: Banquo’s <span class="vocab-word" tabindex="0" data-pos="n." data-zh="幽靈、鬼魂" data-en="A ghost or ghostly figure.">apparition</span> sat squarely in the king’s chair, pale and smeared with gore, shaking its gory locks at him. No one else at the table could see the ghost, and Macbeth’s wild shouting horrified his guests. Lady Macbeth tried desperately to excuse his madness, calling it a harmless fit from his youth, and quickly sent the lords home. Alone in the candlelit hall, Macbeth knew he had waded so far into blood that turning back was as hard as going forward.`
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Macbeth agrees to hide a “fatal purpose beneath a warm smile of welcome.” What does this reveal about the theme of appearance versus reality?",
+                "modelAnswer": "It shows that Macbeth will pretend to be a loyal, welcoming host while secretly planning to murder Duncan. His warm smile will be a mask for his deadly purpose. This fits the play’s warning in the title that “fair is foul, and foul is fair”: something that looks good on the outside can be evil in reality."
+            }
+        ]
+    },
+    {
+        "id": "act2",
+        "tabLabel": "Act II",
+        "title": "A Dagger of the Mind",
+        "meta": "Act II · The Murder of King Duncan",
+        "paragraphs": [
+            "Night hung heavy over Inverness, black as pitch, without a single star to soften the stone corridors. Alone in the courtyard, Macbeth stared at the empty air—and saw a glittering dagger hovering before him, its handle turned towards his hand. He reached out, only to grasp cold emptiness. Was it a warning from heaven, or a trick of his own fevered mind? At that moment, a bell tolled through the darkness—Lady Macbeth’s signal that the king’s guards were drugged with wine and deep in sleep.",
+            "Macbeth crept into Duncan’s chamber and committed the terrible <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The crime of betraying one’s king or country.\">treason</span> of stabbing the sleeping king to death. When he stumbled back to his wife, his hands were red and shaking, and he clutched the bloody daggers he had forgotten to leave behind. “Methought I heard a voice cry, ‘Sleep no more! Macbeth does murder sleep,’” he whispered in horror. The voice seemed to warn him that, by killing a sleeping man, he had destroyed his own peace of mind for ever. Furious at his panic, Lady Macbeth snatched the blades and smeared the sleeping guards with blood to frame them. By dawn, Duncan’s body was discovered, and his sons fled in fear for their lives. In time Macbeth was crowned King of Scotland—yet his mind was already haunted by <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Deep regret and guilt for something wrong you have done.\">remorse</span> and a quiet, creeping <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"An unreasonable fear that others are plotting against you.\">paranoia</span>."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Lady Macbeth cover up the murder after Macbeth returned in panic?",
+                "options": [
+                    "She woke King Duncan’s sons and blamed them.",
+                    "She hid the daggers in the castle moat.",
+                    "She took the daggers back to Duncan’s room and smeared the sleeping guards with blood.",
+                    "She burned Macbeth’s cloak in the courtyard fire."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What went wrong with Macbeth’s ambush against Banquo and Fleance?',
-                        options: [
-                            'Both Banquo and Fleance escaped unharmed.',
-                            'Banquo was killed, but his son Fleance escaped into the shadows.',
-                            'The assassins refused to attack Banquo.',
-                            'Banquo warned King Duncan’s sons before the attack.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The text states: "Banquo fell beneath their blades, but Fleance slipped into the shadows and escaped."'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Tone',
-                        prompt: 'Why is the banquet scene a major turning point in the play?',
-                        options: [
-                            'It is the moment Macbeth decides to surrender his crown to Banquo’s son.',
-                            'Macbeth’s public breakdown in front of the lords exposes his instability and fuels their suspicion.',
-                            'Lady Macbeth reveals the truth about Duncan’s murder to the guests.',
-                            'The witches appear in the middle of the dinner table.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Macbeth’s wild shouting at an empty chair shocks the Scottish lords and makes his guilt and instability visible to others.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why do you think Macbeth says he has "waded so far into blood that turning back was as hard as going forward"?',
-                        modelAnswer: 'He feels trapped by his own crimes. Having already committed two murders to keep the throne, he believes stopping or repenting is impossible, so he convinces himself to continue using violence to stay in power.'
-                    }
-                ]
+                "correctIndex": 2,
+                "evidence": [
+                    "Furious at his panic, Lady Macbeth snatched the blades and smeared the sleeping guards with blood to frame them."
+                ],
+                "explanation": "Lady Macbeth takes control of the bloody daggers and makes the guards look guilty. The text does not say that she wakes Duncan’s sons or hides the weapons in the moat."
             },
             {
-                id: 'act4',
-                tabLabel: 'Act IV',
-                title: 'Something Wicked This Way Comes',
-                meta: 'Act IV · Dark Visions & Macduff’s Grief',
-                paragraphs: [
-                    `Desperate to know his future, Macbeth sought the three witches once more in a gloomy cavern where a cauldron bubbled with hideous charms. To calm his fears, the sisters summoned three ghostly visions. The first, an armed head, warned him to “beware Macduff.” The second, a bloody child, declared that “none of woman born shall harm Macbeth.” The third, a crowned child holding a tree, promised he would never be defeated until Great Birnam Wood marched to Dunsinane Hill. Laughing with arrogant relief, Macbeth believed himself <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="無敵嘅、唔可以被打敗嘅" data-en="Too powerful to be defeated or overcome.">invincible</span>—for how could a forest ever uproot itself and walk?`,
-                    `Yet when Macbeth learned that the noble lord Macduff had fled to England to join Prince Malcolm, his fury knew no bounds. Unable to reach Macduff himself, the tyrant ordered his soldiers to storm Macduff’s castle and slaughter his innocent wife and children. Far away in England, Macduff received the shattering news. Stricken with unbearable <span class="vocab-word" tabindex="0" data-pos="n." data-zh="悲痛、深切嘅哀傷" data-en="Deep sorrow, especially caused by someone’s death.">grief</span>, he vowed not to hide in despair, but to turn his sorrow into sharp <span class="vocab-word" tabindex="0" data-pos="n." data-zh="報復、復仇" data-en="Harm or punishment inflicted in return for a wrong.">vengeance</span>. Side by side with Malcolm’s army, he prepared to march back to Scotland and free his homeland.`
+                "type": "mc",
+                "label": "Symbolism",
+                "prompt": "What does the imagined voice crying “Macbeth does murder sleep” suggest?",
+                "options": [
+                    "That Macbeth will become a king who rules only at night.",
+                    "That by killing Duncan while he slept, Macbeth has destroyed his own peace of mind for ever.",
+                    "That the guards were too sleepy to hear the bell.",
+                    "That Lady Macbeth regrets ringing the signal bell."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'Which of the following was NOT one of the warnings or promises given by the witches’ visions in Act IV?',
-                        options: [
-                            'Beware Macduff.',
-                            'None of woman born shall harm Macbeth.',
-                            'Macbeth will never be defeated until Birnam Wood marches to Dunsinane Hill.',
-                            'Banquo will return from the dead to rule Scotland.'
-                        ],
-                        correctIndex: 3,
-                        explanation: 'The three visions warned him to beware Macduff, promised none of woman born would harm him, and said he was safe until Birnam Wood came to Dunsinane.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Character Development',
-                        prompt: 'How does ordering the murder of Macduff’s family show a change in Macbeth?',
-                        options: [
-                            'Earlier he hesitated to kill King Duncan, but now he acts with cruel, reckless tyranny against innocent people.',
-                            'He has become more forgiving toward his enemies.',
-                            'He is trying to follow King Duncan’s old laws.',
-                            'He wants to make peace with Prince Malcolm.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Unlike Act I where Macbeth struggled with his conscience, by Act IV he slaughters Macduff’s innocent wife and children out of pure spite and fear.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why did the witches’ prophecies give Macbeth a false sense of security?',
-                        modelAnswer: 'He took their riddles literally. Because he thought it was impossible for a forest to move or for a man not to be born of a woman, he grew overconfident and stopped being cautious—failing to see how the words could still come true.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "The voice seemed to warn him that, by killing a sleeping man, he had destroyed his own peace of mind for ever."
+                ],
+                "explanation": "In the play, sleep is linked with innocence and rest. Macbeth has murdered a sleeping king, so he feels that he has also murdered his own ability to rest peacefully. The voice is a sign of his guilt, not a literal rule about ruling at night."
             },
             {
-                id: 'act5',
-                tabLabel: 'Act V',
-                title: 'Tomorrow, and Tomorrow, and Tomorrow',
-                meta: 'Act V · The Fall of Dunsinane',
-                paragraphs: [
-                    `Within the cold walls of Dunsinane Castle, Lady Macbeth’s iron nerve had finally shattered. Each night she walked in her sleep, holding a solitary candle and scrubbing her pale hands as though trying to wash away an invisible stain. “Out, damned spot!” she wept into the empty hall. Her guilt had become a <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="無情嘅、唔肯放過嘅" data-en="Unceasingly intense, harsh, or persistent.">relentless</span> torment, and before the battle could even begin, the queen took her own life. Hearing the news, Macbeth felt no tears left inside him. Life, he murmured bitterly, had become “a tale told by an idiot, full of sound and fury, signifying nothing.”`,
-                    `Soon, Malcolm’s army approached, cutting leafy boughs from Birnam Wood to disguise their numbers as they advanced. To Macbeth’s horrified lookout, it seemed the very forest was marching up the hill. In his final clash upon the battlements, Macbeth faced Macduff—and boasted that he bore a charmed life. But Macduff drew his sword and revealed the grim truth: he had been “from his mother’s womb untimely ripp’d” by surgical birth. The witches’ riddles snapped shut like a trap. Refusing to surrender, Macbeth fought to the death, and Macduff slew the tyrant. Peace returned to Scotland as Malcolm was hailed king—a stark <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="悲劇嘅、令人哀傷嘅" data-en="Causing or characterized by extreme distress, sorrow, or downfall.">tragic</span> ending to a life ruled by <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="失控嘅、唔受約束嘅" data-en="Uncontrolled or unrestrained.">unbridled</span> ambition.`
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Compare how Macbeth and Lady Macbeth react immediately after the murder. Who seems stronger in this act, and why?",
+                "modelAnswer": "Macbeth is overwhelmed by fear and guilt. His hands shake, he imagines a dagger and a voice, and he cannot even return the daggers to the chamber. Lady Macbeth seems stronger in this scene because she stays calm enough to take the bloody blades and smear the guards. However, her calm may be a mask rather than proof that she feels no guilt."
+            }
+        ]
+    },
+    {
+        "id": "act3",
+        "tabLabel": "Act III",
+        "title": "Blood Will Have Blood",
+        "meta": "Act III · Banquo’s Murder and the Banquet Ghost",
+        "paragraphs": [
+            "The golden crown sat heavily on Macbeth’s brow. Though he possessed the throne, he felt no joy—only a cold fear that Banquo remembered the witches’ words. “To be thus is nothing, but to be safely thus,” Macbeth muttered darkly. If the witches spoke truly, then Banquo’s sons—not Macbeth’s—would inherit Scotland. Determined to cheat fate, Macbeth hired desperate <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"People hired to murder someone, usually for money or power.\">assassins</span> to ambush Banquo and his young son Fleance on the road at dusk. Banquo fell beneath their blades, but Fleance slipped into the shadows and escaped.",
+            "That very evening, Macbeth hosted a grand <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A large, formal meal for many guests.\">banquet</span> for the Scottish lords. Yet as he moved to take his seat, his blood froze: Banquo’s <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A ghost or ghostly figure.\">apparition</span> sat in the king’s chair, pale and smeared with blood, shaking its gory locks at him. No one else at the table could see the ghost, and Macbeth’s wild shouting horrified his guests. Lady Macbeth tried desperately to excuse his behaviour, calling it a harmless fit from his youth, and quickly sent the lords home. They left convinced that something was deeply wrong. Alone in the candlelit hall, Macbeth knew he had waded so far into blood that turning back was now as hard as going forward."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What went wrong with Macbeth’s ambush of Banquo and Fleance?",
+                "options": [
+                    "Both Banquo and Fleance escaped unharmed.",
+                    "Banquo was killed, but his son Fleance escaped into the shadows.",
+                    "The assassins refused to attack Banquo.",
+                    "Banquo warned King Duncan’s sons before the attack."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did the prophecy about Birnam Wood marching to Dunsinane Hill come true?',
-                        options: [
-                            'A great storm blew the trees up the mountain.',
-                            'Malcolm’s soldiers cut branches from the trees to camouflage themselves as they marched.',
-                            'Macbeth ordered his guards to plant a new forest around the castle.',
-                            'The witches used magic to move the hills.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Malcolm’s army cut leafy boughs from Birnam Wood to disguise their numbers, making it appear as if the forest were moving.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Theme',
-                        prompt: 'What does Lady Macbeth’s sleepwalking and “Out, damned spot!” speech reveal?',
-                        options: [
-                            'She is angry that the servants did not clean the castle floor.',
-                            'She finally feels the crushing weight of guilt that she had earlier tried to ignore.',
-                            'She plans to murder Macbeth next.',
-                            'She believes King Duncan is still alive.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The imaginary bloodstain represents her inescapable guilt over Duncan’s murder, which eventually destroys her mind.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'At the end of Act V, who do you think is most responsible for Macbeth’s downfall—the witches, Lady Macbeth, or Macbeth himself? Explain your view.',
-                        modelAnswer: 'Answers will vary. Students may argue that Macbeth is ultimately responsible because he chose to act on his ambition, even though the witches sparked the idea and Lady Macbeth pushed him to commit the first murder.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Banquo fell beneath their blades, but Fleance slipped into the shadows and escaped."
+                ],
+                "explanation": "The ambush is only half successful. Banquo is murdered, but Fleance escapes. That matters because the witches said Banquo’s sons would be kings."
+            },
+            {
+                "type": "mc",
+                "label": "Inference and structure",
+                "prompt": "Why is the banquet scene a turning point in the play?",
+                "options": [
+                    "It is the moment Macbeth decides to surrender his crown to Banquo’s son.",
+                    "Macbeth’s public breakdown in front of the lords exposes his instability and makes them suspicious.",
+                    "Lady Macbeth reveals the truth about Duncan’s murder to the guests.",
+                    "The witches appear in the middle of the dinner table."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "No one else at the table could see the ghost, and Macbeth’s wild shouting horrified his guests.",
+                    "They left convinced that something was deeply wrong."
+                ],
+                "explanation": "Earlier, Macbeth hid his guilt in private. At the banquet, he loses control in front of important lords. His terrifying behaviour makes them suspect that something is wrong, so his secret guilt starts to damage his public rule."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why do you think Macbeth says he has “waded so far into blood that turning back is now as hard as going forward”?",
+                "modelAnswer": "He feels trapped by the crimes he has already committed. He has killed Duncan and ordered Banquo’s murder, so he believes that stopping or repenting now would be just as difficult as continuing to use violence. The image of wading through blood suggests that he is moving deeper into evil with every step, yet he convinces himself that he cannot turn back."
             }
-        ];
-
-        // App State
-        let currentActId = ACTS[0].id;
-        const userAnswers = {};
-
-        // DOM Elements
-        const tabsContainer = document.getElementById('act-tabs');
-        const actTitle = document.getElementById('act-title');
-        const actMeta = document.getElementById('act-meta');
-        const actBody = document.getElementById('act-body');
-        const questionsContainer = document.getElementById('questions-container');
-        const scoreBanner = document.getElementById('score-banner');
-        const scoreText = document.getElementById('score-text');
-        const scoreBadge = document.getElementById('score-badge');
-        const resetBtn = document.getElementById('reset-btn');
-
-        // Tooltip Elements
-        const tooltip = document.getElementById('vocab-tooltip');
-        const ttWord = document.getElementById('tt-word');
-        const ttPos = document.getElementById('tt-pos');
-        const ttZh = document.getElementById('tt-zh');
-        const ttEn = document.getElementById('tt-en');
-
-        // Render Act Tabs (including Extension tab after Act V)
-        function renderTabs() {
-            tabsContainer.innerHTML = '';
-            const allTabs = [
-                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
-                { id: 'extension', label: 'Extension' }
-            ];
-            allTabs.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentActId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentActId = tab.id;
-                    hideTooltip();
-                    renderAll();
-                });
-                tabsContainer.appendChild(btn);
-            });
-        }
-        // Toggle Between Act View and Extension Tab View
-        const passageSection = document.getElementById('passage-section');
-        const questionsDivider = document.getElementById('questions-divider');
-        const questionsSection = document.getElementById('questions-section');
-        const extensionSection = document.getElementById('extension-section');
-
-        function getCurrentAct() {
-            return ACTS.find(a => a.id === currentActId) || ACTS[0];
-        }
-
-        // Render Passage & Bind Vocabulary Tooltips
-        function renderPassage() {
-            const act = getCurrentAct();
-            actTitle.textContent = act.title;
-            actMeta.textContent = act.meta;
-            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
-
-            const vocabNodes = actBody.querySelectorAll('.vocab-word');
-            vocabNodes.forEach(node => {
-                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
-                node.addEventListener('mouseleave', hideTooltip);
-                node.addEventListener('focus', e => showTooltip(e.currentTarget));
-                node.addEventListener('blur', hideTooltip);
-                node.addEventListener('click', e => {
-                    e.stopPropagation();
-                    showTooltip(e.currentTarget);
-                });
-            });
-        }
-
-        // Tooltip Positioning & Content
-        function showTooltip(el) {
-            ttWord.textContent = el.textContent.trim();
-            ttPos.textContent = el.getAttribute('data-pos') || '';
-            ttZh.textContent = el.getAttribute('data-zh') || '';
-            ttEn.textContent = el.getAttribute('data-en') || '';
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const rect = el.getBoundingClientRect();
-            const ttRect = tooltip.getBoundingClientRect();
-
-            let top = rect.top - ttRect.height - 10;
-            if (top < 12) {
-                top = rect.bottom + 10;
+        ]
+    },
+    {
+        "id": "act4",
+        "tabLabel": "Act IV",
+        "title": "Something Wicked This Way Comes",
+        "meta": "Act IV · Dark Visions and Macduff’s Grief",
+        "paragraphs": [
+            "Desperate to know his future, Macbeth sought the three witches once more in a gloomy cavern where a cauldron bubbled with hideous charms. To calm his fears, the sisters summoned three ghostly visions. The first, an armed head, warned him to “beware Macduff.” The second, a bloody child, declared that “none of woman born shall harm Macbeth.” The third, a crowned child holding a tree, promised he would never be defeated until Great Birnam Wood marched to Dunsinane Hill. Laughing with arrogant relief, Macbeth believed himself <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Too powerful to be defeated.\">invincible</span>—for how could a forest ever uproot itself and walk?",
+            "Yet when Macbeth learned that the noble lord Macduff had fled to England to join Prince Malcolm, his fury knew no bounds. The man who had once hesitated over killing Duncan now gave a ruthless order. Unable to reach Macduff himself, the tyrant commanded his soldiers to storm Macduff’s castle and slaughter his innocent wife and children. Far away in England, Macduff received the shattering news. Stricken with unbearable <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Deep sorrow, especially after a loss or death.\">grief</span>, he vowed not to hide in despair, but to turn his sorrow into sharp <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Harm or punishment done to someone in return for a wrong.\">vengeance</span>. Side by side with Malcolm’s army, he prepared to march back to Scotland and free his homeland."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "Which of the following was NOT one of the warnings or promises given by the witches’ visions in Act IV?",
+                "options": [
+                    "Beware Macduff.",
+                    "None of woman born shall harm Macbeth.",
+                    "Macbeth will never be defeated until Birnam Wood marches to Dunsinane Hill.",
+                    "Banquo will return from the dead to rule Scotland."
+                ],
+                "correctIndex": 3,
+                "evidence": [
+                    "The first, an armed head, warned him to “beware Macduff.” The second, a bloody child, declared that “none of woman born shall harm Macbeth.” The third, a crowned child holding a tree, promised he would never be defeated until Great Birnam Wood marched to Dunsinane Hill."
+                ],
+                "explanation": "The three visions give the three warnings listed in options A, B and C. Banquo’s return is not one of these three visions, so D is the odd one out."
+            },
+            {
+                "type": "mc",
+                "label": "Character development",
+                "prompt": "How does ordering the murder of Macduff’s family show a change in Macbeth?",
+                "options": [
+                    "Earlier he hesitated to kill King Duncan, but now he acts with cruel, reckless tyranny against innocent people.",
+                    "He has become more forgiving towards his enemies.",
+                    "He is trying to follow King Duncan’s old laws.",
+                    "He wants to make peace with Prince Malcolm."
+                ],
+                "correctIndex": 0,
+                "evidence": [
+                    "The man who had once hesitated over killing Duncan now gave a ruthless order.",
+                    "Unable to reach Macduff himself, the tyrant commanded his soldiers to storm Macduff’s castle and slaughter his innocent wife and children."
+                ],
+                "explanation": "In Act I, Macbeth was torn between loyalty and ambition. By Act IV, he orders the murder of innocent people simply because he cannot reach Macduff himself. This shows how far he has fallen into ruthless tyranny."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why did the witches’ prophecies give Macbeth a false sense of security?",
+                "modelAnswer": "Macbeth took the prophecies literally. He assumed that no man could be “not born of a woman” and that a forest could never uproot itself and walk to Dunsinane Hill. Because both seemed impossible, he felt safe and stopped being cautious. He failed to see that the words could still come true in unexpected ways."
             }
-
-            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
-            const padding = 12;
-            if (left < padding) left = padding;
-            if (left + ttRect.width > window.innerWidth - padding) {
-                left = window.innerWidth - ttRect.width - padding;
+        ]
+    },
+    {
+        "id": "act5",
+        "tabLabel": "Act V",
+        "title": "Tomorrow, and Tomorrow, and Tomorrow",
+        "meta": "Act V · The Fall of Dunsinane",
+        "paragraphs": [
+            "Within the cold walls of Dunsinane Castle, Lady Macbeth’s iron nerve had finally shattered. Each night she walked in her sleep, holding a solitary candle and scrubbing her pale hands as though trying to wash away an invisible stain. “Out, damned spot!” she wept into the empty hall. Her guilt had become a <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Never stopping or becoming less severe.\">relentless</span> torment, and before the battle could even begin, the queen took her own life. Hearing the news, Macbeth felt no tears left inside him. Life, he murmured bitterly, had become “a tale told by an idiot, full of sound and fury, signifying nothing.”",
+            "Soon Malcolm’s army approached, cutting leafy boughs from Birnam Wood to disguise their numbers as they advanced. To Macbeth’s horrified lookout, it seemed the very forest was marching up the hill. In his final clash upon the battlements, Macbeth faced Macduff—and boasted that he bore a charmed life. But Macduff drew his sword and revealed the grim truth: he had been “from his mother’s womb untimely ripp’d” by surgical birth. The witches’ riddles snapped shut like a trap. Refusing to surrender, Macbeth fought to the death, and Macduff slew the tyrant. Peace returned to Scotland as Malcolm was hailed king—a stark <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Causing great sadness or suffering; relating to a downfall.\">tragic</span> ending to a life ruled by <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Not controlled or restrained.\">unbridled</span> ambition."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did the prophecy about Birnam Wood marching to Dunsinane Hill come true?",
+                "options": [
+                    "A great storm blew the trees up the mountain.",
+                    "Malcolm’s soldiers cut branches from the trees to camouflage themselves as they marched.",
+                    "Macbeth ordered his guards to plant a new forest around the castle.",
+                    "The witches used magic to move the hills."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Soon Malcolm’s army approached, cutting leafy boughs from Birnam Wood to disguise their numbers as they advanced."
+                ],
+                "explanation": "The forest does not move by magic. Malcolm’s soldiers carry branches from Birnam Wood as camouflage, so Macbeth’s lookout sees what appears to be a moving forest."
+            },
+            {
+                "type": "mc",
+                "label": "Inference and theme",
+                "prompt": "What does Lady Macbeth’s sleepwalking and “Out, damned spot!” speech reveal?",
+                "options": [
+                    "She is angry that the servants did not clean the castle floor.",
+                    "She finally feels the crushing weight of guilt that she had earlier tried to ignore.",
+                    "She plans to murder Macbeth next.",
+                    "She believes King Duncan is still alive."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Each night she walked in her sleep, holding a solitary candle and scrubbing her pale hands as though trying to wash away an invisible stain.",
+                    "Her guilt had become a relentless torment, and before the battle could even begin, the queen took her own life."
+                ],
+                "explanation": "The imagined bloodstain cannot be washed away because it stands for her guilt over Duncan’s murder. Lady Macbeth, who once seemed stronger than her husband, is now destroyed by remorse."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "At the end of Act V, who do you think is most responsible for Macbeth’s downfall—the witches, Lady Macbeth or Macbeth himself? Explain your view.",
+                "modelAnswer": "Answers will vary, but a strong answer supports one view with evidence. For example, Macbeth is most responsible because he chose to act on his ambition: the witches planted the idea and Lady Macbeth pushed him, but neither forced him to murder Duncan. Another reader might argue that the witches’ misleading prophecies gave him false confidence, or that Lady Macbeth’s pressure played a larger part. The strongest answers consider more than one cause and explain why their chosen cause matters most."
             }
+        ]
+    }
+];
 
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        }
-
-        function hideTooltip() {
-            tooltip.classList.remove('visible');
-            tooltip.setAttribute('aria-hidden', 'true');
-        }
-
-        // Render Comprehension Questions
-        function renderQuestions() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            questionsContainer.innerHTML = '';
-
-            act.questions.forEach((q, qIndex) => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'space-y-3';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                wrapper.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const optionsList = document.createElement('div');
-                    optionsList.className = 'space-y-1.5 pt-1';
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        const isSelected = answers[qIndex] === oIndex;
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (isSelected && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (isSelected || answers[qIndex] !== undefined) {
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `
-                            <span class="font-semibold shrink-0 opacity-70">${letter}.</span>
-                            <span>${optText}</span>
-                        `;
-
-                        btn.addEventListener('click', () => {
-                            if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                            userAnswers[act.id][qIndex] = oIndex;
-                            renderQuestions();
-                        });
-
-                        optionsList.appendChild(btn);
-                    });
-
-                    wrapper.appendChild(optionsList);
-
-                    if (answers[qIndex] !== undefined && q.explanation) {
-                        const exp = document.createElement('p');
-                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        wrapper.appendChild(exp);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your thoughts here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    wrapper.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Model Answer';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
-                    });
-
-                    wrapper.appendChild(toggleBtn);
-                    wrapper.appendChild(modelBox);
-                }
-
-                questionsContainer.appendChild(wrapper);
-            });
-
-            updateScoreBanner();
-        }
-
-        // Update Score Banner
-        function updateScoreBanner() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
-            const answeredCount = act.questions.filter((q, idx) => q.type === 'mc' && answers[idx] !== undefined).length;
-            if (answeredCount === 0) {
-                scoreBanner.classList.add('hidden');
-                return;
-            }
-
-            let correctCount = 0;
-
-            act.questions.forEach((q, idx) => {
-                if (q.type === 'mc' && answers[idx] === q.correctIndex) {
-                    correctCount++;
-                }
-            });
-
-            scoreText.textContent = `You answered ${correctCount} of ${answeredCount} answered multiple-choice questions correctly.`;
-            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
-            scoreBanner.classList.remove('hidden');
-        }
-
-        function renderAll() {
-            renderTabs();
-            if (currentActId === 'extension') {
-                passageSection.classList.add('hidden');
-                questionsDivider.classList.add('hidden');
-                questionsSection.classList.add('hidden');
-                extensionSection.classList.remove('hidden');
-                renderExtension();
-            } else {
-                passageSection.classList.remove('hidden');
-                questionsDivider.classList.remove('hidden');
-                questionsSection.classList.remove('hidden');
-                extensionSection.classList.add('hidden');
-                renderPassage();
-                renderQuestions();
-            }
-        }
-
-        // Event Listeners
-        resetBtn.addEventListener('click', () => {
-            delete userAnswers[currentActId];
-            renderQuestions();
-        });
-
-        document.addEventListener('click', hideTooltip);
-        window.addEventListener('scroll', hideTooltip, { passive: true });
-        window.addEventListener('resize', hideTooltip);
-
-        // Extension Practice Data (Story Structure, Vocabulary, Dialogue, Character Design)
         const EXTENSION_TABS = [
+    {
+        "id": "structure",
+        "label": "Story structure",
+        "intro": "Look at how Shakespeare organises Macbeth across the five acts to build tension and show the cost of ambition.",
+        "questions": [
             {
-                id: 'structure',
-                label: 'Story Structure',
-                intro: 'Look at how Shakespeare organizes Macbeth across the five acts to build tension.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Five-Act Arc',
-                        prompt: 'Which act acts as the main turning point where Macbeth’s guilt begins to show publicly at the banquet?',
-                        options: [
-                            'Act I — The witches give the prophecy.',
-                            'Act II — Duncan is murdered.',
-                            'Act III — Banquo’s ghost appears at the banquet.',
-                            'Act V — Birnam Wood moves to Dunsinane.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'Act III is the turning point: Macbeth has the crown, but his public panic in front of the lords marks the start of his downfall.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Try It Yourself',
-                        prompt: 'If you wrote a 3-sentence story about someone getting greedy for a prize, how could you copy Macbeth’s structure (temptation → bad choice → consequence)?',
-                        modelAnswer: 'Example: (1) Maya hears she is the top candidate for class captain, but her friend is slightly ahead. (2) She secretly hides her friend’s speech notes before the vote. (3) She wins the badge, but everyone discovers the truth and refuses to trust her.'
-                    }
-                ]
+                "type": "mc",
+                "label": "Five-act arc",
+                "prompt": "Which act is the turning point when Macbeth’s guilt becomes public at a banquet?",
+                "options": [
+                    "Act I — the witches give the prophecy.",
+                    "Act II — Duncan is murdered.",
+                    "Act III — Banquo’s ghost appears at the banquet.",
+                    "Act V — Birnam Wood seems to move to Dunsinane."
+                ],
+                "correctIndex": 2,
+                "explanation": "Act III is the turning point. Macbeth has the crown, but his public panic in front of the lords exposes his guilt and marks the beginning of his downfall."
             },
             {
-                id: 'vocab',
-                label: 'Richer Vocabulary',
-                intro: 'Upgrade simple words using strong, moody vocabulary from the five acts.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Word Choice',
-                        prompt: 'Which word from Macbeth best replaces “a strong, dark wish to get power” in a story?',
-                        options: [
-                            'banquet',
-                            'ambition',
-                            'grief',
-                            'prophecy'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Ambition means a strong desire for power, fame, or success.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Atmosphere',
-                        prompt: 'In Act V, Lady Macbeth’s guilt is described as a “relentless torment.” What does “relentless” help the reader feel?',
-                        options: [
-                            'That her guilt is mild and disappears quickly.',
-                            'That her guilt is harsh and refuses to stop.',
-                            'That she is proud of her actions.',
-                            'That she is only dreaming for one night.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Relentless means unceasingly intense or harsh—showing her guilt never leaves her.'
-                    }
-                ]
-            },
-            {
-                id: 'dialogue',
-                label: 'Memorable Dialogue',
-                intro: 'Notice how short, vivid lines reveal a character’s secret feelings without long explanations.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Show, Don’t Tell',
-                        prompt: 'When Lady Macbeth cries, “Out, damned spot!” during her sleepwalking, what is Shakespeare really showing?',
-                        options: [
-                            'She is annoyed about a spilled drink.',
-                            'She feels trapped by guilt she cannot wash away.',
-                            'She wants to redecorate the castle.',
-                            'She is angry at the guards for sleeping.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'The imaginary bloodstain is a visual way to show her crushing guilt.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Write a Line',
-                        prompt: 'Instead of writing “He felt very scared,” write one short line of dialogue a nervous character might say when entering a dark room.',
-                        modelAnswer: 'Example: “Did that door just shut by itself… or is someone standing behind me?”'
-                    }
-                ]
-            },
-            {
-                id: 'character',
-                label: 'Character Design',
-                intro: 'Great stories use flawed characters who change over time.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Character Shift',
-                        prompt: 'How does the relationship between Macbeth and Lady Macbeth shift from Act I to Act V?',
-                        options: [
-                            'They stay equally confident from start to finish.',
-                            'Lady Macbeth starts stronger and pushes him, but later breaks from guilt while Macbeth hardens into a ruthless tyrant.',
-                            'Macbeth stays gentle and kind while Lady Macbeth leads the army.',
-                            'They never speak to each other after Act II.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Their roles reverse: she pushes him early on, then collapses in Act V, while he becomes numb and ruthless.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Design a Character',
-                        prompt: 'Give a hero in your own story one strength and one “fatal flaw” (like Macbeth’s ambition).',
-                        modelAnswer: 'Example: Strength — very brave and loyal to friends. Fatal flaw — too stubborn to ever admit when he is wrong, which gets his team into danger.'
-                    }
-                ]
+                "type": "short",
+                "label": "Try it yourself",
+                "prompt": "Write a three-sentence story plan about someone who becomes greedy for a prize. Follow Macbeth’s pattern: temptation → bad choice → consequence.",
+                "modelAnswer": "Maya learns that she is one step away from winning the class captain election, while her friend is slightly ahead. She secretly hides her friend’s speech notes before the vote. She wins the badge, but everyone discovers the truth and stops trusting her."
             }
-        ];
-
-        let currentExtId = EXTENSION_TABS[0].id;
-        const extAnswers = {};
-        const extTabsEl = document.getElementById('extension-tabs');
-        const extContentEl = document.getElementById('extension-content');
-
-        function renderExtension() {
-            // Render tabs
-            extTabsEl.innerHTML = '';
-            EXTENSION_TABS.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentExtId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentExtId = tab.id;
-                    renderExtension();
-                });
-                extTabsEl.appendChild(btn);
-            });
-
-            // Render active category questions
-            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
-            extContentEl.innerHTML = '';
-
-            const intro = document.createElement('p');
-            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
-            intro.textContent = activeTab.intro;
-            extContentEl.appendChild(intro);
-
-            activeTab.questions.forEach((q, qIndex) => {
-                const key = `${activeTab.id}-${qIndex}`;
-                const card = document.createElement('div');
-                card.className = 'space-y-3 pt-2';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                card.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const list = document.createElement('div');
-                    list.className = 'space-y-1.5 pt-1';
-                    const chosen = extAnswers[key];
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (chosen !== undefined && oIndex === chosen && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (chosen !== undefined && oIndex === q.correctIndex) {
-                            classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `
-                            <span class="font-semibold shrink-0 opacity-70">${letter}.</span>
-                            <span>${optText}</span>
-                        `;
-
-                        btn.addEventListener('click', () => {
-                            extAnswers[key] = oIndex;
-                            renderExtension();
-                        });
-                        list.appendChild(btn);
-                    });
-
-                    card.appendChild(list);
-
-                    if (chosen !== undefined && q.explanation) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        card.appendChild(note);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your own idea here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    card.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Sample Idea';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
-                    });
-
-                    card.appendChild(toggleBtn);
-                    card.appendChild(modelBox);
-                }
-
-                extContentEl.appendChild(card);
-            });
-        }
-
-        // Initial Render
-        renderAll();
-        renderExtension();
+        ]
+    },
+    {
+        "id": "vocab",
+        "label": "Richer vocabulary",
+        "intro": "Upgrade simple words using precise, moody vocabulary from the five acts.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word choice",
+                "prompt": "Which word from Macbeth best replaces “a strong, dark wish to get power” in a story?",
+                "options": [
+                    "banquet",
+                    "ambition",
+                    "grief",
+                    "prophecy"
+                ],
+                "correctIndex": 1,
+                "explanation": "Ambition is a strong desire for power, success or importance. In Macbeth, ambition is the force that drives him towards murder."
+            },
+            {
+                "type": "mc",
+                "label": "Atmosphere",
+                "prompt": "In Act V, Lady Macbeth’s guilt is described as a “relentless torment.” What does “relentless” help the reader feel?",
+                "options": [
+                    "That her guilt is mild and disappears quickly.",
+                    "That her guilt is harsh and refuses to stop.",
+                    "That she is proud of her actions.",
+                    "That she is only dreaming for one night."
+                ],
+                "correctIndex": 1,
+                "explanation": "Relentless means never stopping or becoming less severe. It shows that Lady Macbeth’s guilt keeps attacking her and gives her no rest."
+            }
+        ]
+    },
+    {
+        "id": "dialogue",
+        "label": "Memorable dialogue",
+        "intro": "Notice how short, vivid lines can reveal a character’s secret feelings without a long explanation.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Show, don’t tell",
+                "prompt": "When Lady Macbeth cries “Out, damned spot!” during her sleepwalking, what is Shakespeare really showing?",
+                "options": [
+                    "She is annoyed about a spilled drink.",
+                    "She feels trapped by guilt she cannot wash away.",
+                    "She wants to redecorate the castle.",
+                    "She is angry with the guards for sleeping."
+                ],
+                "correctIndex": 1,
+                "explanation": "The imaginary bloodstain is a visual way of showing her guilt. She scrubs her hands because she cannot scrub away the memory of Duncan’s murder."
+            },
+            {
+                "type": "short",
+                "label": "Write a line",
+                "prompt": "Instead of writing “He felt very scared,” write one short line of dialogue a nervous character might say when entering a dark room.",
+                "modelAnswer": "“Did that door just shut by itself… or is someone standing behind me?”"
+            }
+        ]
+    },
+    {
+        "id": "character",
+        "label": "Character design",
+        "intro": "Great stories use flawed characters who change over time and reveal their true nature under pressure.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Character shift",
+                "prompt": "How does the relationship between Macbeth and Lady Macbeth shift from Act I to Act V?",
+                "options": [
+                    "They stay equally confident from start to finish.",
+                    "Lady Macbeth starts stronger and pushes him, but later breaks from guilt while Macbeth hardens into a ruthless tyrant.",
+                    "Macbeth stays gentle and kind while Lady Macbeth leads the army.",
+                    "They never speak to each other after Act II."
+                ],
+                "correctIndex": 1,
+                "explanation": "Their roles reverse. Lady Macbeth pushes Macbeth towards murder early on, but she collapses under guilt in Act V. Macbeth becomes numb and ruthless as he clings to power."
+            },
+            {
+                "type": "short",
+                "label": "Design a character",
+                "prompt": "Give a hero in your own story one strength and one “fatal flaw” (like Macbeth’s ambition).",
+                "modelAnswer": "Strength: very brave and loyal to friends. Fatal flaw: too stubborn to admit when he is wrong, which gets his team into danger."
+            }
+        ]
+    }
+];
     </script>
+    <script src="assets/play.js"></script>
 </body>
 </html>

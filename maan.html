@@ -1,876 +1,446 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Much Ado About Nothing: The Five Acts — Reading Comprehension</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Lora -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                        zh: ['"PingFang HK"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#1E3A5F'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Clean, borderless editorial base */
-        body {
-            background-color: #FFFFFF;
-            color: #1F2937;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Subtle underline for interactive vocabulary words */
-        .vocab-word {
-            border-bottom: 1.5px dotted #1E3A5F;
-            color: #1E3A5F;
-            cursor: help;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            border-radius: 2px;
-            padding: 0 2px;
-        }
-        .vocab-word:hover,
-        .vocab-word:focus {
-            background-color: #F0F4F8;
-            outline: none;
-        }
-
-        /* Minimalist floating tooltip */
-        #vocab-tooltip {
-            position: fixed;
-            z-index: 50;
-            max-width: 280px;
-            background-color: #111827;
-            color: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        #vocab-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Flat multiple-choice options without nested borders */
-        .mc-option {
-            background-color: #F9FAFB;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .mc-option:hover:not(.disabled):not(.correct):not(.incorrect) {
-            background-color: #F3F4F6;
-        }
-        .mc-option.selected {
-            background-color: #EBF1F6;
-            color: #1E3A5F;
-            font-weight: 500;
-        }
-        .mc-option.correct {
-            background-color: #ECFDF5;
-            color: #065F46;
-            font-weight: 500;
-        }
-        .mc-option.incorrect {
-            background-color: #FEF2F2;
-            color: #991B1B;
-        }
-    </style>
+    <meta name="description" content="Follow the witty banter, tangled schemes and joyful resolution in Messina across all five acts. Reading comprehension and literary analysis for Key Stage 3 English.">
+    <title>Much Ado About Nothing: The Five Acts — KS3 Reading Comprehension</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/play.css">
 </head>
-<body class="min-h-screen bg-white text-[#1F2937] selection:bg-[#EBF1F6] selection:text-[#1E3A5F]">
-
-    <!-- Main Container -->
-    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-
-        <!-- Header -->
-        <header class="mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                English Literature · In-Depth Reading Comprehension
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
-                Much Ado About Nothing: The Five Acts
-            </h1>
-            <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                Follow the witty banter, tangled schemes, and joyful resolution in Messina across all five acts. Hover or tap any <span class="text-ink border-b border-dotted border-ink">underlined word</span> for a quick Hong Kong Traditional Chinese explanation.
-            </p>
+<body>
+    <main class="page">
+        <header class="site-header">
+            <a class="back-link" href="index.html">← All plays</a>
+            <p class="eyebrow">Key Stage 3 English · Reading comprehension and literary analysis</p>
+            <h1>Much Ado About Nothing: The Five Acts</h1>
+            <p class="intro">Follow the witty banter, tangled schemes and joyful resolution in Messina across all five acts. Hover or tap any <span class="inline-key">underlined word</span> for its meaning.</p>
         </header>
 
-        <!-- Minimal Tab Navigation (No nested borders, bottom indicator only) -->
-        <nav id="act-tabs" class="flex flex-wrap gap-6 border-b border-gray-100 mb-10" aria-label="Acts of Much Ado About Nothing">
-            <!-- Tabs rendered by JavaScript -->
-        </nav>
+        <nav id="act-tabs" class="tabs" aria-label="Acts of Much Ado About Nothing"></nav>
 
-        <!-- Passage Section -->
-        <article id="passage-section" class="mb-12">
-            <div class="mb-6">
-                <h2 id="act-title" class="font-serif text-2xl font-semibold text-[#111827]"></h2>
-                <p id="act-meta" class="text-xs text-[#6B7280] mt-1 uppercase tracking-wider"></p>
+        <article id="passage-section" class="passage-section">
+            <div class="passage-heading">
+                <h2 id="act-title"></h2>
+                <p id="act-meta" class="meta"></p>
             </div>
-            <div id="act-body" class="font-serif text-[17px] leading-[1.9] text-[#374151] space-y-5">
-                <!-- Paragraphs rendered by JavaScript -->
-            </div>
+            <div id="act-body" class="act-body"></div>
         </article>
 
-        <!-- Divider -->
-        <hr id="questions-divider" class="border-gray-100 my-10">
+        <hr id="questions-divider" class="divider">
 
-        <!-- Comprehension Questions Section -->
         <section id="questions-section" aria-labelledby="questions-heading">
-            <div class="flex items-center justify-between mb-8">
-                <h3 id="questions-heading" class="text-lg font-semibold text-[#111827]">
-                    Comprehension Check
-                </h3>
-                <span class="text-xs text-[#6B7280]">Read carefully before answering</span>
+            <div class="section-head">
+                <h3 id="questions-heading">Comprehension check</h3>
+                <span class="helper">Read the act, then choose your answers</span>
             </div>
 
-            <!-- Score Banner (Shown after the first answer) -->
-            <div id="score-banner" class="hidden mb-8 p-4 rounded-lg bg-[#F0F4F8] flex items-center justify-between gap-4">
-                <p id="score-text" class="text-sm font-medium text-ink"></p>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-white text-ink text-xs font-semibold shrink-0"></span>
+            <div id="score-banner" class="score-banner" hidden>
+                <p id="score-text"></p>
+                <span id="score-badge" class="score-badge"></span>
             </div>
 
-            <!-- Questions Container -->
-            <div id="questions-container" class="space-y-9">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <div id="questions-container" class="questions"></div>
 
-            <!-- Actions -->
-            <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                <button id="reset-btn" type="button" class="px-5 py-2.5 rounded-md bg-[#F9FAFB] text-[#374151] text-sm font-medium hover:bg-[#F3F4F6] transition-colors cursor-pointer">
-                    Reset
-                </button>
+            <div class="actions">
+                <button id="reset-btn" type="button" class="btn btn-secondary">Reset this act</button>
             </div>
         </section>
 
-        <!-- Extension Section: Learning from Shakespeare's Craft -->
-        <section id="extension-section" aria-labelledby="extension-heading" class="space-y-6 hidden">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">
-                    Extension Practice · Writer’s Craft
-                </p>
-                <h3 id="extension-heading" class="font-serif text-2xl font-semibold text-[#111827]">
-                    Learning from Shakespeare’s Craft
-                </h3>
-                <p class="mt-2 text-sm text-[#6B7280] leading-relaxed">
-                    Use <em>Much Ado About Nothing</em> to sharpen your own storytelling across comedy structure, vocabulary, witty dialogue, and character contrast.
-                </p>
+        <section id="extension-section" class="extension-section" aria-labelledby="extension-heading" hidden>
+            <div class="extension-head">
+                <p class="eyebrow">Extension practice · Writer’s craft</p>
+                <h3 id="extension-heading">Learning from Shakespeare’s craft</h3>
+                <p class="ext-intro">Look at how Shakespeare balances comedy and near-tragedy across the five acts.</p>
             </div>
 
-            <!-- Minimal Extension Tabs -->
-            <nav id="extension-tabs" class="flex flex-wrap gap-6 border-b border-gray-100" aria-label="Writer's Craft Categories">
-                <!-- Tabs rendered by JavaScript -->
-            </nav>
-
-            <!-- Active Extension Content -->
-            <div id="extension-content" class="space-y-6 pt-2">
-                <!-- Questions rendered by JavaScript -->
-            </div>
+            <nav id="extension-tabs" class="tabs" aria-label="Writer’s craft categories"></nav>
+            <div id="extension-content" class="extension-content"></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="mt-16 pt-6 border-t border-gray-100 text-xs text-[#9CA3AF]">
-            Adapted from William Shakespeare’s <em>Much Ado About Nothing</em> in the narrative spirit of Leon Garfield’s <em>Shakespeare Stories</em>.
+        <footer class="site-footer">
+            A plain-English Key Stage 3 retelling of William Shakespeare’s <em>Much Ado About Nothing</em>, with comprehension and writer’s craft activities.
         </footer>
     </main>
 
-    <!-- Floating Vocabulary Tooltip -->
     <div id="vocab-tooltip" role="tooltip" aria-hidden="true">
-        <div class="flex items-baseline gap-2 mb-1">
-            <span id="tt-word" class="font-semibold text-sm text-white"></span>
-            <span id="tt-pos" class="text-[11px] italic text-gray-300"></span>
+        <div class="tt-head">
+            <span id="tt-word" class="tt-word"></span>
+            <span id="tt-pos" class="tt-pos"></span>
         </div>
-        <p id="tt-zh" class="font-zh text-sm text-[#FDE68A] leading-snug mb-1"></p>
-        <p id="tt-en" class="text-[11px] text-gray-300 leading-snug"></p>
+        <p id="tt-definition" class="tt-definition"></p>
     </div>
 
     <script>
         const ACTS = [
+    {
+        "id": "act1",
+        "tabLabel": "Act I",
+        "title": "A Merry War of Wit",
+        "meta": "Act I · Soldiers Arrive in Messina",
+        "paragraphs": [
+            "Sunlight spilled across the whitewashed courtyard of Leonato’s estate in Messina as news arrived that Prince Don Pedro and his victorious soldiers were returning from war. Almost at once, two very different storms began to gather. Young Claudio, a brave officer, laid eyes on Leonato’s gentle daughter, Hero, and tumbled helplessly in love. Meanwhile, Claudio’s friend Benedick—a proud bachelor who swore that he would never marry—resumed his “merry war” with Beatrice, Hero’s sharp-tongued niece. Both loudly mocked love and marriage. Every time they met, their quick <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Clever, playful remarks exchanged between people.\">banter</span> cracked like summer sparks, each trying to outdo the other with witty insults.",
+            "Yet beneath the laughter of the welcome feast, a darker shadow lingered. Don Pedro’s bitter half-brother, Don John, hated the prince and despised the happiness of others. Refusing to hide his <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The wish to harm someone or make them unhappy.\">malice</span>, Don John vowed to be “a plain-dealing villain.” When he learned that Don Pedro planned to woo Hero on Claudio’s behalf at a masked ball that very night, Don John scented an easy chance to sow <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Trouble, disagreement or conflict between people.\">discord</span>."
+        ],
+        "questions": [
             {
-                id: 'act1',
-                tabLabel: 'Act I',
-                title: 'A Merry War of Wit',
-                meta: 'Act I · Soldiers Arrive in Messina',
-                paragraphs: [
-                    'Sunlight spilled across the whitewashed courtyard of Leonato’s estate in Messina as news arrived that Prince Don Pedro and his victorious soldiers were returning from war. Almost at once, two very different storms began to gather. Young Claudio, a brave officer, laid eyes on Leonato’s gentle daughter, Hero, and tumbled helplessly in love. Meanwhile, Claudio’s friend Benedick—a proud bachelor who swore he would never marry—resumed his “merry war” with Beatrice, Hero’s sharp-tongued niece. Every time they met, their quick <span class="vocab-word" tabindex="0" data-pos="n." data-zh="妙語連珠、機智嘅鬥嘴" data-en="Quick, clever, and playful remarks exchanged between people.">banter</span> cracked like summer sparks, each trying to outdo the other with clever insults.',
-                    'Yet beneath the laughter of the welcome feast, a darker shadow lingered. Don Pedro’s bitter half-brother, Don John, hated the prince and despised the happiness of others. Refusing to hide his <span class="vocab-word" tabindex="0" data-pos="n." data-zh="惡意、怨恨（想傷害人嘅心意）" data-en="The desire to cause harm or suffering to others.">malice</span>, Don John vowed to be “a plain-dealing villain.” When he learned that Don Pedro planned to woo Hero on Claudio’s behalf at a masked ball that very night, Don John scented an easy chance to sow <span class="vocab-word" tabindex="0" data-pos="n." data-zh="不和、紛爭" data-en="Disagreement, tension, or conflict between people.">discord</span>.'
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How are Claudio and Benedick’s attitudes towards love different in Act I?",
+                "options": [
+                    "Claudio falls for Hero immediately, while Benedick vows lifelong bachelorhood.",
+                    "Claudio wants to pursue Beatrice in secret, while Benedick hopes to marry Hero.",
+                    "Both officers dismiss romance as a distraction from their military campaign.",
+                    "Claudio swears off marriage after seeing Hero, while Benedick proposes at once."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How are Claudio and Benedick’s attitudes toward love different in Act I?',
-                        options: [
-                            'Claudio falls for Hero immediately, while Benedick vows lifelong bachelorhood.',
-                            'Claudio wants to pursue Beatrice in secret, while Benedick hopes to marry Hero.',
-                            'Both officers dismiss romance as a distraction from their military campaign.',
-                            'Claudio swears off marriage after seeing Hero, while Benedick proposes at once.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Claudio "tumbled helplessly in love" with Hero, whereas Benedick swore he would never marry.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Inference & Character',
-                        prompt: 'What does Don John’s decision to call himself “a plain-dealing villain” tell us about him?',
-                        options: [
-                            'He is trying to win Don Pedro’s trust by mocking his own reputation.',
-                            'He makes no secret of his bitterness and openly embraces his wish to harm others.',
-                            'He enjoys trading sharp, harmless insults with Beatrice and Benedick.',
-                            'He wants to prove his loyalty by arranging Claudio’s marriage to Hero.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Don John hates the prince and openly embraces his malice and desire to ruin others’ happiness.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Beatrice and Benedick constantly trade sharp insults in Act I. Do you think they truly dislike each other, or is something else going on?',
-                        modelAnswer: 'They seem to enjoy each other’s company far too much to truly hate one another. Their "merry war" shows they are equally clever and secretly obsessed with getting each other’s attention.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "Young Claudio, a brave officer, laid eyes on Leonato’s gentle daughter, Hero, and tumbled helplessly in love.",
+                    "Meanwhile, Claudio’s friend Benedick—a proud bachelor who swore that he would never marry—resumed his “merry war” with Beatrice, Hero’s sharp-tongued niece."
+                ],
+                "explanation": "Claudio falls in love with Hero at once. Benedick, by contrast, has proudly promised never to marry and seems to enjoy arguing with Beatrice instead."
             },
             {
-                id: 'act2',
-                tabLabel: 'Act II',
-                title: 'Masks, Whispers, and Gulling',
-                meta: 'Act II · The Masked Ball & the Matchmaking Trap',
-                paragraphs: [
-                    'Lanterns glowed at the masked ball, where disguises let people speak freely—and tricked them easily. Don John wasted no time, whispering to Claudio that Don Pedro was secretly courting Hero for himself. Hurt and quick to believe the worst, Claudio sulked until Don Pedro cheerfully handed Hero’s promised hand to him. The first little <span class="vocab-word" tabindex="0" data-pos="n." data-zh="欺騙、詭計（呃人嘅行為）" data-en="The act of tricking someone or hiding the truth.">deception</span> had failed—yet Don Pedro was already hatching a much merrier plot.',
-                    'With a week to wait before Claudio and Hero’s wedding, Don Pedro, Leonato, and Claudio decided to play matchmaker between the two fiercest rivals in Messina: Benedick and Beatrice. First, in the orchard, they made sure Benedick was hiding nearby while they loudly claimed that Beatrice was secretly dying of love for him. Stunned and suddenly flattered, Benedick resolved to be “horribly in love with her.” Next, Hero and her gentlewoman Ursula performed the exact same trick for Beatrice, praising Benedick while scolding her for being too proud. Caught in the sweet <span class="vocab-word" tabindex="0" data-pos="n." data-zh="陰謀、計謀" data-en="A secret plan to achieve a goal, whether playful or harmful.">conspiracy</span>, both confirmed bachelors melted into <span class="vocab-word" tabindex="0" data-pos="adj." data-zh="易受騙嘅、容易輕信人嘅" data-en="Easily persuaded to believe something, even without proof.">gullible</span> lovers.'
+                "type": "mc",
+                "label": "Inference and character",
+                "prompt": "What does Don John’s decision to call himself “a plain-dealing villain” tell us about him?",
+                "options": [
+                    "He is trying to win Don Pedro’s trust by mocking his own reputation.",
+                    "He makes no secret of his bitterness and openly accepts his wish to harm others.",
+                    "He enjoys trading sharp, harmless insults with Beatrice and Benedick.",
+                    "He wants to prove his loyalty by arranging Claudio’s marriage to Hero."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Don Pedro and his friends trick Benedick into falling in love with Beatrice?',
-                        options: [
-                            'They slipped a forged love letter under his orchard door with Beatrice’s seal.',
-                            'They staged a loud orchard talk about Beatrice’s devotion while he hid nearby.',
-                            'They locked the two rivals in the garden until they agreed to a truce.',
-                            'They hired Don John to pretend he was courting Beatrice on Benedick’s behalf.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'They made sure Benedick was hiding within earshot in the orchard and loudly claimed Beatrice was dying of love for him.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Irony & Humour',
-                        prompt: 'Why is it funny that both Benedick and Beatrice change their minds so quickly?',
-                        options: [
-                            'They had just spent Act I proudly mocking romance and swearing off marriage.',
-                            'Neither of them had spoken a single word to the other before the orchard scene.',
-                            'Both had already secretly pledged themselves to other partners in Messina.',
-                            'They had vowed to boycott Claudio’s wedding unless Leonato apologized.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Their pride and anti-marriage speeches make it comical how swiftly they melt as soon as they think the other admires them.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Notice the word “noting” in Elizabethan English sounded like “nothing” and meant observing or eavesdropping. How does eavesdropping drive Act II?',
-                        modelAnswer: 'Characters constantly overhear conversations—both accidental and staged. Benedick and Beatrice only fall in love because they "note" (eavesdrop on) staged talks in the orchard.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "Don Pedro’s bitter half-brother, Don John, hated the prince and despised the happiness of others.",
+                    "Refusing to hide his malice, Don John vowed to be “a plain-dealing villain.”"
+                ],
+                "explanation": "Don John does not pretend to be good. He admits that he is bitter and malicious, and he is already looking for a way to spoil Claudio’s happiness."
             },
             {
-                id: 'act3',
-                tabLabel: 'Act III',
-                title: 'A Foul Plot and a Foolish Watch',
-                meta: 'Act III · Don John’s Trap & Dogberry’s Patrol',
-                paragraphs: [
-                    'Envious that his first lie had failed, Don John turned to a crueler trick. His henchman Borachio promised to stage a nighttime scene beneath Hero’s bedroom window, calling his lover Margaret by Hero’s name while the prince and Claudio watched from the shadows. Don John carried the <span class="vocab-word" tabindex="0" data-pos="n." data-zh="誹謗、惡意中傷（講大話毀人名譽）" data-en="A false spoken statement intended to damage someone’s reputation.">slander</span> straight to Claudio, who fell into the trap at once—swearing he would shame Hero publicly at the wedding altar if she proved untrue.',
-                    'Yet comedy wandered right alongside tragedy in Messina’s moonlit streets. That same night, the bumbling constable Dogberry and his sleepy night-watchmen stumbled upon Borachio boasting about the thousand ducats Don John had paid him for the hoax. Using delightfully muddled words—mixing up “senseless” for “sensible” and “suspect” for “respect”—Dogberry arrested the villains. Tragically, when he rushed to Leonato’s house the next morning to deliver the <span class="vocab-word" tabindex="0" data-pos="n." data-zh="告發、指控" data-en="A formal claim or charge that someone has done something wrong.">accusation</span>, Leonato was too hurried preparing for the wedding to listen, brushing off the constable’s clumsy <span class="vocab-word" tabindex="0" data-pos="n." data-zh="證供、證詞" data-en="A formal statement or evidence given about what happened.">testimony</span>.'
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Beatrice and Benedick constantly trade sharp insults in Act I. Do you think they truly dislike each other, or is something else going on?",
+                "modelAnswer": "Answers will vary, but the text calls their arguments a “merry war” and shows each trying to outdo the other with clever insults. This sounds more like a game than real hatred. Their insults may be a way of enjoying each other’s attention, which makes their later romance more believable."
+            }
+        ]
+    },
+    {
+        "id": "act2",
+        "tabLabel": "Act II",
+        "title": "Masks, Whispers and Gulling",
+        "meta": "Act II · The Masked Ball and the Matchmaking Trap",
+        "paragraphs": [
+            "Lanterns glowed at the masked ball, where disguises let people speak freely—and tricked them easily. Don John wasted no time, whispering to Claudio that Don Pedro was secretly courting Hero for himself. Hurt and quick to believe the worst, Claudio sulked until Don Pedro cheerfully handed Hero’s promised hand to him. The first little <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The act of tricking someone or hiding the truth from them.\">deception</span> had failed—yet Don Pedro was already hatching a much merrier plot.",
+            "With a week to wait before Claudio and Hero’s wedding, Don Pedro, Leonato and Claudio decided to play matchmaker between the two fiercest rivals in Messina: Benedick and Beatrice. First, in the orchard, they made sure that Benedick was hiding nearby while they loudly claimed that Beatrice was secretly dying of love for him. Stunned and suddenly flattered, Benedick resolved to be “horribly in love with her.” Next, Hero and her gentlewoman Ursula performed the same trick for Beatrice, praising Benedick while scolding her for being too proud. Caught in the sweet <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A secret plan, often to do something harmful or, in this case, playful.\">conspiracy</span>, both confirmed bachelors melted into <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"adj.\" data-definition=\"Easily tricked into believing something.\">gullible</span> lovers. These were the same two people who had loudly mocked love and marriage only days before. The play’s title also puns on “noting,” which meant watching or overhearing: much of the plot comes from people seeing and hearing things that are not as they seem."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Don Pedro and his friends trick Benedick into falling in love with Beatrice?",
+                "options": [
+                    "They slipped a forged love letter under his orchard door with Beatrice’s seal.",
+                    "They staged a loud orchard talk about Beatrice’s devotion while he hid nearby.",
+                    "They locked the two rivals in the garden until they agreed to a truce.",
+                    "They hired Don John to pretend that he was courting Beatrice on Benedick’s behalf."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'How did Don John and Borachio plan to make Claudio believe Hero was unfaithful?',
-                        options: [
-                            'By stealing Hero’s betrothal ring and planting it inside Benedick’s quarters.',
-                            'By staging a window scene with Margaret called Hero while Claudio watched.',
-                            'By presenting a forged letter from Leonato admitting the wedding was a ruse.',
-                            'By paying the friar to refuse the ceremony at the last minute.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Borachio staged a scene beneath Hero’s window, calling Margaret by Hero’s name so Claudio and Don Pedro would be fooled.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Plot & Suspense',
-                        prompt: 'Why wasn’t the wedding disaster prevented even after Dogberry arrested Borachio?',
-                        options: [
-                            'Dogberry misremembered the prison’s location and left the men unguarded.',
-                            'Borachio bribed the night-watch and slipped away before dawn.',
-                            'Leonato was too rushed for the wedding to hear Dogberry out.',
-                            'Don Pedro intervened at daybreak and ordered the prisoners freed.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'Leonato was too hurried on the morning of the wedding and brushed off Dogberry’s clumsy, slow explanation.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why does Shakespeare include a foolish, comic character like Dogberry right in the middle of a serious villainous plot?',
-                        modelAnswer: 'Dogberry provides comic relief and irony: the clever noblemen are completely fooled by Don John, yet a bumbling, dim-witted watchman accidentally uncovers the truth.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "First, in the orchard, they made sure that Benedick was hiding nearby while they loudly claimed that Beatrice was secretly dying of love for him."
+                ],
+                "explanation": "The trick depends on eavesdropping. Benedick believes he is hearing a private conversation, but the whole talk has been staged for him to overhear."
             },
             {
-                id: 'act4',
-                tabLabel: 'Act IV',
-                title: 'Kill Claudio!',
-                meta: 'Act IV · The Ruined Wedding & Friar Francis’s Plan',
-                paragraphs: [
-                    'The wedding morning opened with flowers and music, only to shatter in seconds. Before the altar, Claudio loudly rejected Hero, calling her a rotten orange and storming out with Don Pedro and Don John. Heartbroken and bewildered, Hero collapsed in a dead faint. Yet wise Friar Francis refused to believe the girl was guilty. Noticing her innocent blush and steady grief, he proposed a bold scheme: let the family pretend Hero had died of shame. Once Claudio felt the sting of <span class="vocab-word" tabindex="0" data-pos="n." data-zh="懊悔、內疚" data-en="Deep regret and guilt for a wrong committed.">remorse</span>, he would remember Hero kindly—giving them time to uncover the truth.',
-                    'Left alone in the quiet church, Benedick comforted a weeping Beatrice. Seeing her cousin’s good name destroyed, Beatrice’s playful wit turned razor-sharp with fury. When Benedick confessed he loved her, she tested him with a single, breathless command: “Kill Claudio!” Though torn between love and friendship, Benedick promised to challenge his old comrade to a duel to seek <span class="vocab-word" tabindex="0" data-pos="n." data-zh="公義、正義" data-en="Fairness and the moral righting of a wrong.">justice</span>. Meanwhile, in the prison, Dogberry finally got a clerk to write down Borachio’s full confession, preparing to clear Hero’s <span class="vocab-word" tabindex="0" data-pos="n." data-zh="名譽、聲譽" data-en="The beliefs or opinions generally held about someone’s character.">reputation</span>.'
+                "type": "mc",
+                "label": "Irony and humour",
+                "prompt": "Why is it funny that both Benedick and Beatrice change their minds so quickly?",
+                "options": [
+                    "They had just spent Act I proudly mocking romance and swearing off marriage.",
+                    "Neither of them had spoken a single word to the other before the orchard scene.",
+                    "Both had already secretly pledged themselves to other partners in Messina.",
+                    "They had vowed to boycott Claudio’s wedding unless Leonato apologised."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What plan did Friar Francis suggest after Hero fainted at the altar?',
-                        options: [
-                            'Escorting Hero out of Messina under a new name before nightfall.',
-                            'Faking Hero’s death to stir remorse while hunting for the truth.',
-                            'Demanding that Don Pedro arrest Claudio inside the church.',
-                            'Convincing Beatrice to take Hero’s place beside Claudio.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Friar Francis suggested pretending Hero had died of shame so Claudio would regret his cruelty and give them time to find the truth.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Character Development',
-                        prompt: 'What does Benedick’s promise to challenge Claudio show about how he has changed?',
-                        options: [
-                            'He has grown mercenary and hopes to claim Claudio’s estate.',
-                            'He now places love and justice above pride and old comradeship.',
-                            'He has lost interest in clearing Hero’s name in Messina.',
-                            'He intends to join Don John’s faction against the prince.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Previously Benedick laughed at love and stood by Claudio, but now he chooses justice and Beatrice even at the cost of his closest friendship.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Why is the church scene between Beatrice and Benedick the emotional climax of the play?',
-                        modelAnswer: 'It drops the playful joking for real vulnerability. They finally admit their love openly, and it becomes serious because they are united by defending the innocent Hero.'
-                    }
-                ]
+                "correctIndex": 0,
+                "evidence": [
+                    "These were the same two people who had loudly mocked love and marriage only days before."
+                ],
+                "explanation": "The humour comes from the gap between what Benedick and Beatrice say and what they do. They have loudly mocked love, yet each changes their mind as soon as they believe the other is in love with them."
             },
             {
-                id: 'act5',
-                tabLabel: 'Act V',
-                title: 'Much Ado Resolved',
-                meta: 'Act V · Truth Revealed & a Double Wedding',
-                paragraphs: [
-                    'Before any duel could spill blood, Dogberry marched Borachio straight to Don Pedro and Claudio, laying bare Don John’s cruel hoax. Hearing that Hero had been innocent all along—and believing she had died of a broken heart—Claudio was crushed by grief. To make amends, Leonato asked only one thing: Claudio must hang an epitaph on Hero’s tomb and marry her “niece,” a mysterious masked lady said to be Hero’s exact copy. Humbly accepting the <span class="vocab-word" tabindex="0" data-pos="n." data-zh="懺悔、補贖" data-en="Punishment or act of sorrow performed to show regret for a wrong.">penance</span>, Claudio kept his promise.',
-                    'When the masked bride lifted her veil at the altar, Claudio gasped in joyful disbelief: it was Hero herself, alive and smiling! With the truth restored and <span class="vocab-word" tabindex="0" data-pos="n." data-zh="和解、重修舊好" data-en="The restoration of friendly relations after a conflict.">reconciliation</span> complete, Benedick turned to Beatrice to ask if she truly loved him. Even now, they teased each other—until their friends pulled out secret love poems each had written to the other! Laughing at their own <span class="vocab-word" tabindex="0" data-pos="n." data-zh="虛偽、前後矛盾" data-en="Claiming to have beliefs or feelings that do not match one’s actions.">hypocrisy</span>, they sealed the truce with a kiss. Word soon arrived that the wicked Don John had been captured, and Messina erupted into music, dancing, and a joyful double wedding.'
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "The word “noting” in Shakespeare’s time sounded like “nothing” and meant watching or overhearing. How does eavesdropping drive Act II?",
+                "modelAnswer": "Eavesdropping creates both the comedy and the romance of Act II. Benedick hides in the orchard and overhears a staged conversation about Beatrice’s love for him. Beatrice is tricked in the same way. Because each believes that they are hearing a secret truth, they change their feelings. The play keeps playing on “noting”: what people see and hear—or think they see and hear—can be mistaken."
+            }
+        ]
+    },
+    {
+        "id": "act3",
+        "tabLabel": "Act III",
+        "title": "A Foul Plot and a Foolish Watch",
+        "meta": "Act III · Don John’s Trap and Dogberry’s Patrol",
+        "paragraphs": [
+            "Envious that his first lie had failed, Don John turned to a crueller trick. His henchman Borachio promised to stage a nighttime scene beneath Hero’s bedroom window, calling his lover Margaret by Hero’s name while the prince and Claudio watched from the shadows. Don John carried the <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A false spoken statement intended to damage someone’s reputation.\">slander</span> straight to Claudio and Don Pedro, who fell into the trap at once. Claudio swore that he would shame Hero publicly at the wedding altar if she proved untrue.",
+            "Yet comedy wandered right alongside tragedy in Messina’s moonlit streets. That same night, the bumbling constable Dogberry and his sleepy night-watchmen stumbled upon Borachio boasting about the thousand ducats Don John had paid him for the hoax. Using delightfully muddled words—mixing up “senseless” for “sensible” and “suspect” for “respect”—Dogberry arrested the villains. Tragically, when he rushed to Leonato’s house the next morning to deliver the <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A claim that someone has done something wrong.\">accusation</span>, Leonato was too hurried preparing for the wedding to listen, brushing off the constable’s clumsy <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"A formal statement or evidence given about what happened.\">testimony</span>."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "How did Don John and Borachio plan to make Claudio believe that Hero was unfaithful?",
+                "options": [
+                    "By stealing Hero’s betrothal ring and planting it inside Benedick’s quarters.",
+                    "By staging a window scene with Margaret called Hero while Claudio watched.",
+                    "By presenting a forged letter from Leonato admitting that the wedding was a ruse.",
+                    "By paying the friar to refuse the ceremony at the last minute."
                 ],
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Literal Meaning',
-                        prompt: 'What did Leonato ask Claudio to do to make up for shaming Hero?',
-                        options: [
-                            'Banish himself from Messina and forfeit his soldier’s rank.',
-                            'Meet Benedick in a public duel outside the city walls.',
-                            'Hang an epitaph on Hero’s tomb and wed her masked “niece.”',
-                            'Pay Dogberry a thousand ducats for the night-watch’s trouble.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'Leonato asked Claudio to honour Hero’s tomb and agree to marry her mysterious masked "niece," who turned out to be Hero alive.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Theme & Ending',
-                        prompt: 'How are Benedick and Beatrice finally caught admitting their true feelings at the end?',
-                        options: [
-                            'Their friends produce secret love poems each wrote for the other.',
-                            'Don John admits he overheard them confessing in the orchard.',
-                            'Hero refuses to marry Claudio unless the pair own up first.',
-                            'Dogberry detains them for disturbing the wedding music.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Their friends pulled out the secret love poems each had written to the other, proving they had truly fallen in love.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Personal Reflection',
-                        prompt: 'Do you think Claudio deserves to be forgiven so quickly in Act V? Explain your opinion.',
-                        modelAnswer: 'Answers will vary. Some may feel he deserves forgiveness because he was deliberately tricked and showed genuine remorse; others may feel he believed the slander too easily without asking Hero for her side of the story first.'
-                    }
-                ]
+                "correctIndex": 1,
+                "evidence": [
+                    "His henchman Borachio promised to stage a nighttime scene beneath Hero’s bedroom window, calling his lover Margaret by Hero’s name while the prince and Claudio watched from the shadows."
+                ],
+                "explanation": "The villains use a lookalike and a false name. Claudio sees Margaret at Hero’s window, hears her called Hero and assumes that his bride-to-be is being unfaithful."
+            },
+            {
+                "type": "mc",
+                "label": "Plot and suspense",
+                "prompt": "Why wasn’t the wedding disaster prevented even after Dogberry arrested Borachio?",
+                "options": [
+                    "Dogberry misremembered the prison’s location and left the men unguarded.",
+                    "Borachio bribed the night-watch and slipped away before dawn.",
+                    "Leonato was too rushed for the wedding to hear Dogberry out.",
+                    "Don Pedro intervened at daybreak and ordered the prisoners freed."
+                ],
+                "correctIndex": 2,
+                "evidence": [
+                    "Tragically, when he rushed to Leonato’s house the next morning to deliver the accusation, Leonato was too hurried preparing for the wedding to listen, brushing off the constable’s clumsy testimony."
+                ],
+                "explanation": "Dogberry has the right man in custody, but he cannot explain himself clearly or quickly enough. Leonato is busy with wedding preparations and dismisses him, so the wedding goes ahead and Hero is publicly shamed."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why does Shakespeare include a foolish, comic character like Dogberry right in the middle of a serious villainous plot?",
+                "modelAnswer": "Dogberry provides comic relief and irony. The clever noblemen are completely fooled by Don John, yet a bumbling, slow-speaking watchman accidentally uncovers the truth. His muddled words make the audience laugh, but they also increase tension: the audience knows that Hero could be saved if only someone would listen to him."
             }
-        ];
-
-        let currentActId = ACTS[0].id;
-        const userAnswers = {};
-
-        const tabsContainer = document.getElementById('act-tabs');
-        const actTitle = document.getElementById('act-title');
-        const actMeta = document.getElementById('act-meta');
-        const actBody = document.getElementById('act-body');
-        const questionsContainer = document.getElementById('questions-container');
-        const scoreBanner = document.getElementById('score-banner');
-        const scoreText = document.getElementById('score-text');
-        const scoreBadge = document.getElementById('score-badge');
-        const resetBtn = document.getElementById('reset-btn');
-
-        const tooltip = document.getElementById('vocab-tooltip');
-        const ttWord = document.getElementById('tt-word');
-        const ttPos = document.getElementById('tt-pos');
-        const ttZh = document.getElementById('tt-zh');
-        const ttEn = document.getElementById('tt-en');
-
-        const passageSection = document.getElementById('passage-section');
-        const questionsDivider = document.getElementById('questions-divider');
-        const questionsSection = document.getElementById('questions-section');
-        const extensionSection = document.getElementById('extension-section');
-
-        function renderTabs() {
-            tabsContainer.innerHTML = '';
-            const allTabs = [
-                ...ACTS.map(act => ({ id: act.id, label: act.tabLabel })),
-                { id: 'extension', label: 'Extension' }
-            ];
-            allTabs.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentActId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentActId = tab.id;
-                    hideTooltip();
-                    renderAll();
-                });
-                tabsContainer.appendChild(btn);
-            });
-        }
-
-        function getCurrentAct() {
-            return ACTS.find(a => a.id === currentActId) || ACTS[0];
-        }
-
-        function renderPassage() {
-            const act = getCurrentAct();
-            actTitle.textContent = act.title;
-            actMeta.textContent = act.meta;
-            actBody.innerHTML = act.paragraphs.map(text => `<p>${text}</p>`).join('');
-
-            actBody.querySelectorAll('.vocab-word').forEach(node => {
-                node.addEventListener('mouseenter', e => showTooltip(e.currentTarget));
-                node.addEventListener('mouseleave', hideTooltip);
-                node.addEventListener('focus', e => showTooltip(e.currentTarget));
-                node.addEventListener('blur', hideTooltip);
-                node.addEventListener('click', e => {
-                    e.stopPropagation();
-                    showTooltip(e.currentTarget);
-                });
-            });
-        }
-
-        function showTooltip(el) {
-            ttWord.textContent = el.textContent.trim();
-            ttPos.textContent = el.getAttribute('data-pos') || '';
-            ttZh.textContent = el.getAttribute('data-zh') || '';
-            ttEn.textContent = el.getAttribute('data-en') || '';
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const rect = el.getBoundingClientRect();
-            const ttRect = tooltip.getBoundingClientRect();
-
-            let top = rect.top - ttRect.height - 10;
-            if (top < 12) top = rect.bottom + 10;
-
-            let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
-            const padding = 12;
-            if (left < padding) left = padding;
-            if (left + ttRect.width > window.innerWidth - padding) {
-                left = window.innerWidth - ttRect.width - padding;
+        ]
+    },
+    {
+        "id": "act4",
+        "tabLabel": "Act IV",
+        "title": "Kill Claudio!",
+        "meta": "Act IV · The Ruined Wedding and Friar Francis’s Plan",
+        "paragraphs": [
+            "The wedding morning opened with flowers and music, only to shatter in seconds. Before the altar, Claudio loudly rejected Hero, calling her a rotten orange and storming out with Don Pedro and Don John. Heartbroken and bewildered, Hero collapsed in a dead faint. Yet wise Friar Francis refused to believe that the girl was guilty. Noticing her innocent blush and steady grief, he proposed a bold scheme: let the family pretend that Hero had died of shame. Once Claudio felt the sting of <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Deep regret and guilt for a wrong you have done.\">remorse</span>, he would remember Hero kindly—giving them time to uncover the truth.",
+            "Left alone in the quiet church, Benedick comforted a weeping Beatrice. Seeing her cousin’s good name destroyed, Beatrice’s playful wit turned razor-sharp with fury. When Benedick confessed that he loved her, she tested him with a single, breathless command: “Kill Claudio!” Though torn between love and friendship, Benedick promised to challenge his old comrade to a duel to seek <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Fairness and the moral righting of a wrong.\">justice</span>. Meanwhile, in the prison, Dogberry finally got a clerk to write down Borachio’s full confession, preparing to clear Hero’s <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The opinion that other people have of someone’s character.\">reputation</span>."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What plan did Friar Francis suggest after Hero fainted at the altar?",
+                "options": [
+                    "Escorting Hero out of Messina under a new name before nightfall.",
+                    "Faking Hero’s death to stir remorse while hunting for the truth.",
+                    "Demanding that Don Pedro arrest Claudio inside the church.",
+                    "Convincing Beatrice to take Hero’s place beside Claudio."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Noticing her innocent blush and steady grief, he proposed a bold scheme: let the family pretend that Hero had died of shame. Once Claudio felt the sting of remorse, he would remember Hero kindly—giving them time to uncover the truth."
+                ],
+                "explanation": "Friar Francis believes that Hero is innocent. He hopes that pretending she has died will make Claudio regret his cruelty and give the family time to find proof of the plot."
+            },
+            {
+                "type": "mc",
+                "label": "Character development",
+                "prompt": "What does Benedick’s promise to challenge Claudio show about how he has changed?",
+                "options": [
+                    "He has grown mercenary and hopes to claim Claudio’s estate.",
+                    "He now places love and justice above pride and old comradeship.",
+                    "He has lost interest in clearing Hero’s name in Messina.",
+                    "He intends to join Don John’s faction against the prince."
+                ],
+                "correctIndex": 1,
+                "evidence": [
+                    "Though torn between love and friendship, Benedick promised to challenge his old comrade to a duel to seek justice."
+                ],
+                "explanation": "Earlier, Benedick mocked love and stood by Claudio. Now he is willing to fight his closest friend because he believes that Claudio has cruelly wronged Hero. His loyalty to Beatrice and to justice has become stronger than his old comradeship."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Why is the church scene between Beatrice and Benedick the emotional climax of the play?",
+                "modelAnswer": "The scene is the emotional climax because the joking stops. Beatrice is furious and grief-stricken about Hero, and Benedick finally admits that he loves her. Their love becomes serious when Beatrice asks him to prove it by fighting Claudio. For the first time, the audience sees how deep their feelings are and how much is at stake for them."
             }
-
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        }
-
-        function hideTooltip() {
-            tooltip.classList.remove('visible');
-            tooltip.setAttribute('aria-hidden', 'true');
-        }
-
-        function renderQuestions() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            questionsContainer.innerHTML = '';
-
-            act.questions.forEach((q, qIndex) => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'space-y-3';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                wrapper.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const optionsList = document.createElement('div');
-                    optionsList.className = 'space-y-1.5 pt-1';
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        const isSelected = answers[qIndex] === oIndex;
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (isSelected && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (isSelected || answers[qIndex] !== undefined) {
-                            if (oIndex === q.correctIndex) classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        btn.addEventListener('click', () => {
-                            if (!userAnswers[act.id]) userAnswers[act.id] = {};
-                            userAnswers[act.id][qIndex] = oIndex;
-                            renderQuestions();
-                        });
-
-                        optionsList.appendChild(btn);
-                    });
-
-                    wrapper.appendChild(optionsList);
-
-                    if (answers[qIndex] !== undefined && q.explanation) {
-                        const exp = document.createElement('p');
-                        exp.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        exp.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        wrapper.appendChild(exp);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your thoughts here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    wrapper.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Model Answer';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Answer:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Model Answer' : 'Hide Model Answer';
-                    });
-
-                    wrapper.appendChild(toggleBtn);
-                    wrapper.appendChild(modelBox);
-                }
-
-                questionsContainer.appendChild(wrapper);
-            });
-
-            updateScoreBanner();
-        }
-
-        function updateScoreBanner() {
-            const act = getCurrentAct();
-            const answers = userAnswers[act.id] || {};
-            const mcQuestions = act.questions.filter(q => q.type === 'mc');
-            const answeredCount = act.questions.filter((q, idx) => q.type === 'mc' && answers[idx] !== undefined).length;
-            if (answeredCount === 0) {
-                scoreBanner.classList.add('hidden');
-                return;
+        ]
+    },
+    {
+        "id": "act5",
+        "tabLabel": "Act V",
+        "title": "Much Ado Resolved",
+        "meta": "Act V · Truth Revealed and a Double Wedding",
+        "paragraphs": [
+            "Before any duel could spill blood, Dogberry marched Borachio straight to Don Pedro and Claudio, laying bare Don John’s cruel hoax. Hearing that Hero had been innocent all along—and believing that she had died of a broken heart—Claudio was crushed by grief. To make amends, Leonato asked only one thing: Claudio must hang an epitaph on Hero’s tomb and marry her “niece,” a mysterious masked lady said to be Hero’s exact copy. Humbly accepting the <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"An act of sorrow or punishment meant to show regret for a wrong.\">penance</span>, Claudio kept his promise.",
+            "When the masked bride lifted her veil at the altar, Claudio gasped in joyful disbelief: it was Hero herself, alive and smiling! With the truth restored and <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"The repairing of a friendly relationship after a quarrel.\">reconciliation</span> complete, Benedick turned to Beatrice to ask if she truly loved him. Even now, they teased each other—until their friends pulled out secret love poems that each had written to the other! Laughing at their own <span class=\"vocab-word\" tabindex=\"0\" data-pos=\"n.\" data-definition=\"Pretending to have feelings or beliefs that do not match what you really do or say.\">hypocrisy</span>, they sealed the truce with a kiss. Word soon arrived that the wicked Don John had been captured, and Messina erupted into music, dancing and a joyful double wedding."
+        ],
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Retrieval",
+                "prompt": "What did Leonato ask Claudio to do to make up for shaming Hero?",
+                "options": [
+                    "Banish himself from Messina and forfeit his soldier’s rank.",
+                    "Meet Benedick in a public duel outside the city walls.",
+                    "Hang an epitaph on Hero’s tomb and wed her masked “niece.”",
+                    "Pay Dogberry a thousand ducats for the night-watch’s trouble."
+                ],
+                "correctIndex": 2,
+                "evidence": [
+                    "To make amends, Leonato asked only one thing: Claudio must hang an epitaph on Hero’s tomb and marry her “niece,” a mysterious masked lady said to be Hero’s exact copy."
+                ],
+                "explanation": "Leonato asks Claudio to mourn Hero publicly and then marry her supposed cousin. The masked “niece” turns out to be Hero herself, alive and ready to forgive him."
+            },
+            {
+                "type": "mc",
+                "label": "Theme and ending",
+                "prompt": "How are Benedick and Beatrice finally caught admitting their true feelings at the end?",
+                "options": [
+                    "Their friends produce secret love poems each wrote for the other.",
+                    "Don John admits that he overheard them confessing in the orchard.",
+                    "Hero refuses to marry Claudio unless the pair own up first.",
+                    "Dogberry detains them for disturbing the wedding music."
+                ],
+                "correctIndex": 0,
+                "evidence": [
+                    "Even now, they teased each other—until their friends pulled out secret love poems that each had written to the other!"
+                ],
+                "explanation": "Benedick and Beatrice keep pretending that they do not love each other. Their own love poems give them away and prove that the orchard trick worked on both of them."
+            },
+            {
+                "type": "short",
+                "label": "Personal response",
+                "prompt": "Do you think Claudio deserves to be forgiven so quickly in Act V? Explain your opinion.",
+                "modelAnswer": "Answers will vary. Some readers feel that Claudio deserves forgiveness because he was deliberately tricked by Don John and shows genuine remorse when he learns the truth. Others feel that he was too quick to believe the worst and shamed Hero in public without asking her side of the story. A strong answer supports its opinion with details from the text."
             }
-
-            let correctCount = 0;
-
-            act.questions.forEach((q, idx) => {
-                if (q.type === 'mc' && answers[idx] === q.correctIndex) correctCount++;
-            });
-
-            scoreText.textContent = `You answered ${correctCount} of ${answeredCount} answered multiple-choice questions correctly.`;
-            scoreBadge.textContent = `${correctCount} / ${mcQuestions.length}`;
-            scoreBanner.classList.remove('hidden');
-        }
-
-        function renderAll() {
-            renderTabs();
-            if (currentActId === 'extension') {
-                passageSection.classList.add('hidden');
-                questionsDivider.classList.add('hidden');
-                questionsSection.classList.add('hidden');
-                extensionSection.classList.remove('hidden');
-                renderExtension();
-            } else {
-                passageSection.classList.remove('hidden');
-                questionsDivider.classList.remove('hidden');
-                questionsSection.classList.remove('hidden');
-                extensionSection.classList.add('hidden');
-                renderPassage();
-                renderQuestions();
-            }
-        }
-
-        resetBtn.addEventListener('click', () => {
-            delete userAnswers[currentActId];
-            renderQuestions();
-        });
-
-        document.addEventListener('click', hideTooltip);
-        window.addEventListener('scroll', hideTooltip, { passive: true });
-        window.addEventListener('resize', hideTooltip);
+        ]
+    }
+];
 
         const EXTENSION_TABS = [
+    {
+        "id": "structure",
+        "label": "Story structure",
+        "intro": "Look at how Shakespeare balances comedy and near-tragedy across the five acts.",
+        "questions": [
             {
-                id: 'structure',
-                label: 'Story Structure',
-                intro: 'Look at how Shakespeare balances comedy and near-tragedy across the five acts.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Five-Act Arc',
-                        prompt: 'Which act contains the darkest crisis in the play before the truth begins to come out?',
-                        options: [
-                            'Act I — Soldiers return from war to Messina.',
-                            'Act II — Disguises spark orchard matchmaking.',
-                            'Act IV — Hero collapses at the ruined wedding.',
-                            'Act V — Masked vows end in a double feast.'
-                        ],
-                        correctIndex: 2,
-                        explanation: 'Act IV is the emotional crisis of the play: Hero’s reputation is ruined at the altar before Friar Francis and Dogberry help turn things toward a happy ending.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Try It Yourself',
-                        prompt: 'Outline a 3-sentence comedy of your own using Shakespeare’s pattern: misunderstanding → comic mix-up → joyful reveal.',
-                        modelAnswer: 'Example: (1) Two classmates overhear a rumour that the other is going to drop out of the school band. (2) Both secretly practice double parts and send awkward farewell gifts. (3) At the concert, they laugh when they realize the rumour was actually about someone’s cousin transferring schools.'
-                    }
-                ]
+                "type": "mc",
+                "label": "Five-act arc",
+                "prompt": "Which act contains the darkest crisis in the play before the truth begins to come out?",
+                "options": [
+                    "Act I — soldiers return from war to Messina.",
+                    "Act II — disguises spark orchard matchmaking.",
+                    "Act IV — Hero collapses at the ruined wedding.",
+                    "Act V — masked vows end in a double wedding."
+                ],
+                "correctIndex": 2,
+                "explanation": "Act IV is the emotional crisis of the play. Hero’s reputation is ruined at the altar before Friar Francis’s plan and Dogberry’s evidence help turn things towards a happy ending."
             },
             {
-                id: 'vocab',
-                label: 'Richer Vocabulary',
-                intro: 'Upgrade everyday words using lively, sharp vocabulary from the five acts.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Word Choice',
-                        prompt: 'Which word from the passage best replaces “a false rumour told to ruin someone’s good name”?',
-                        options: ['banter', 'slander', 'penance', 'reconciliation'],
-                        correctIndex: 1,
-                        explanation: 'Slander means a false spoken statement intended to damage someone’s reputation.'
-                    },
-                    {
-                        type: 'mc',
-                        label: 'Character Tone',
-                        prompt: 'In Act II, Benedick and Beatrice are called “gullible” lovers. What does “gullible” tell the reader?',
-                        options: [
-                            'They refuse to believe any rumour without written proof.',
-                            'They are easily taken in by claims they want to hear.',
-                            'They resent their friends for staging the garden talk.',
-                            'They show rare courage during the soldiers’ return.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'Gullible means easily persuaded to believe something—even a playful prank.'
-                    }
-                ]
-            },
-            {
-                id: 'dialogue',
-                label: 'Witty Dialogue',
-                intro: 'Notice how fast banter and sudden shifts in tone keep the reader hooked.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Tone Shift',
-                        prompt: 'Why is Beatrice’s sudden two-word line “Kill Claudio!” so powerful in Act IV?',
-                        options: [
-                            'It reads as an inside joke about the wedding banquet.',
-                            'It breaks her playful banter to show fierce loyalty.',
-                            'It hints that she regrets refusing Claudio earlier.',
-                            'It leaves Benedick unsure which officer she means.'
-                        ],
-                        correctIndex: 1,
-                        explanation: 'After acts of witty teasing, those two blunt words shock the audience and reveal real anger and love for her cousin.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Write a Line',
-                        prompt: 'Write one short, playful comeback between two friendly rivals who are teasing each other about losing a game.',
-                        modelAnswer: 'Example: “I didn’t lose—I just generously gave you a chance to see what winning feels like.”'
-                    }
-                ]
-            },
-            {
-                id: 'character',
-                label: 'Character Contrast',
-                intro: 'Shakespeare pairs opposite characters so each one shines brighter.',
-                questions: [
-                    {
-                        type: 'mc',
-                        label: 'Foils',
-                        prompt: 'How do Beatrice and Hero act as contrasting pairs (foils) in the play?',
-                        options: [
-                            'Hero stays quiet and mild; Beatrice is sharp and bold.',
-                            'Both women shrink from speaking in public gatherings.',
-                            'Beatrice plots the ruin while Hero investigates it.',
-                            'Hero leads the watch while Beatrice counsels the friar.'
-                        ],
-                        correctIndex: 0,
-                        explanation: 'Hero’s softness and Beatrice’s fiery independence highlight each other’s personalities.'
-                    },
-                    {
-                        type: 'short',
-                        label: 'Design a Pair',
-                        prompt: 'Create two best friends for a story who are complete opposites (like Hero and Beatrice, or Benedick and Claudio).',
-                        modelAnswer: 'Example: Sam is a careful planner who checks every rule twice, while Leo is an impulsive daydreamer who improvises his way out of trouble.'
-                    }
-                ]
+                "type": "short",
+                "label": "Try it yourself",
+                "prompt": "Outline a three-sentence comedy of your own using Shakespeare’s pattern: rumour or trick → comic confusion → joyful reveal.",
+                "modelAnswer": "Two classmates hear a rumour that the other is going to drop out of the school band. Both secretly practise double parts and send awkward farewell gifts. At the concert, they laugh when they realise the rumour was actually about someone’s cousin transferring schools."
             }
-        ];
-
-        let currentExtId = EXTENSION_TABS[0].id;
-        const extAnswers = {};
-        const extTabsEl = document.getElementById('extension-tabs');
-        const extContentEl = document.getElementById('extension-content');
-
-        function renderExtension() {
-            extTabsEl.innerHTML = '';
-            EXTENSION_TABS.forEach(tab => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = tab.id === currentExtId;
-                btn.textContent = tab.label;
-                btn.className = isActive
-                    ? 'pb-3 text-sm font-semibold text-ink border-b-2 border-ink -mb-[1px] cursor-pointer transition-colors'
-                    : 'pb-3 text-sm font-medium text-[#6B7280] hover:text-[#111827] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors';
-                btn.addEventListener('click', () => {
-                    currentExtId = tab.id;
-                    renderExtension();
-                });
-                extTabsEl.appendChild(btn);
-            });
-
-            const activeTab = EXTENSION_TABS.find(t => t.id === currentExtId) || EXTENSION_TABS[0];
-            extContentEl.innerHTML = '';
-
-            const intro = document.createElement('p');
-            intro.className = 'text-sm text-[#4B5563] leading-relaxed';
-            intro.textContent = activeTab.intro;
-            extContentEl.appendChild(intro);
-
-            activeTab.questions.forEach((q, qIndex) => {
-                const key = `${activeTab.id}-${qIndex}`;
-                const card = document.createElement('div');
-                card.className = 'space-y-3 pt-2';
-
-                const header = document.createElement('div');
-                header.innerHTML = `
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">${q.label}</span>
-                    <p class="mt-1 text-[15px] font-medium text-[#111827] leading-relaxed">${qIndex + 1}. ${q.prompt}</p>
-                `;
-                card.appendChild(header);
-
-                if (q.type === 'mc') {
-                    const list = document.createElement('div');
-                    list.className = 'space-y-1.5 pt-1';
-                    const chosen = extAnswers[key];
-
-                    q.options.forEach((optText, oIndex) => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        let classes = 'mc-option w-full text-left px-4 py-2.5 rounded-md text-sm text-[#374151] flex items-start gap-3 cursor-pointer';
-
-                        if (chosen !== undefined && oIndex === chosen && oIndex !== q.correctIndex) {
-                            classes += ' incorrect';
-                        } else if (chosen !== undefined && oIndex === q.correctIndex) {
-                            classes += ' correct';
-                        }
-
-                        btn.className = classes;
-                        const letter = String.fromCharCode(65 + oIndex);
-                        btn.innerHTML = `<span class="font-semibold shrink-0 opacity-70">${letter}.</span><span>${optText}</span>`;
-
-                        btn.addEventListener('click', () => {
-                            extAnswers[key] = oIndex;
-                            renderExtension();
-                        });
-                        list.appendChild(btn);
-                    });
-
-                    card.appendChild(list);
-
-                    if (chosen !== undefined && q.explanation) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-[#6B7280] leading-relaxed pl-4 pt-1';
-                        note.innerHTML = `<span class="font-medium text-[#374151]">Note:</span> ${q.explanation}`;
-                        card.appendChild(note);
-                    }
-                } else if (q.type === 'short') {
-                    const textarea = document.createElement('textarea');
-                    textarea.rows = 3;
-                    textarea.placeholder = 'Write your own idea here...';
-                    textarea.className = 'w-full px-4 py-3 text-sm text-[#111827] bg-[#F9FAFB] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 resize-y';
-                    card.appendChild(textarea);
-
-                    const toggleBtn = document.createElement('button');
-                    toggleBtn.type = 'button';
-                    toggleBtn.textContent = 'Show Sample Idea';
-                    toggleBtn.className = 'text-xs font-medium text-ink hover:underline cursor-pointer';
-
-                    const modelBox = document.createElement('div');
-                    modelBox.className = 'hidden text-xs text-[#374151] bg-[#F9FAFB] p-4 rounded-md leading-relaxed';
-                    modelBox.innerHTML = `<span class="font-semibold text-[#111827]">Sample Idea:</span> ${q.modelAnswer}`;
-
-                    toggleBtn.addEventListener('click', () => {
-                        const hidden = modelBox.classList.toggle('hidden');
-                        toggleBtn.textContent = hidden ? 'Show Sample Idea' : 'Hide Sample Idea';
-                    });
-
-                    card.appendChild(toggleBtn);
-                    card.appendChild(modelBox);
-                }
-
-                extContentEl.appendChild(card);
-            });
-        }
-
-        renderAll();
+        ]
+    },
+    {
+        "id": "vocab",
+        "label": "Richer vocabulary",
+        "intro": "Upgrade everyday words using lively, sharp vocabulary from the five acts.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Word choice",
+                "prompt": "Which word from the passage best replaces “a false rumour told to ruin someone’s good name”?",
+                "options": [
+                    "banter",
+                    "slander",
+                    "penance",
+                    "reconciliation"
+                ],
+                "correctIndex": 1,
+                "explanation": "Slander means a false spoken statement intended to damage someone’s reputation. Don John’s lie about Hero is slander."
+            },
+            {
+                "type": "mc",
+                "label": "Character tone",
+                "prompt": "In Act II, Benedick and Beatrice are called “gullible” lovers. What does “gullible” tell the reader?",
+                "options": [
+                    "They refuse to believe any rumour without written proof.",
+                    "They are easily taken in by claims they want to hear.",
+                    "They resent their friends for staging the orchard talk.",
+                    "They show rare courage during the soldiers’ return."
+                ],
+                "correctIndex": 1,
+                "explanation": "Gullible means easily tricked into believing something. Benedick and Beatrice believe the flattering stories about each other because they secretly want them to be true."
+            }
+        ]
+    },
+    {
+        "id": "dialogue",
+        "label": "Witty dialogue",
+        "intro": "Notice how fast banter and sudden shifts in tone keep the reader hooked.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Tone shift",
+                "prompt": "Why is Beatrice’s sudden two-word line “Kill Claudio!” so powerful in Act IV?",
+                "options": [
+                    "It reads as an inside joke about the wedding banquet.",
+                    "It breaks her playful banter to show fierce loyalty.",
+                    "It hints that she regrets refusing Claudio earlier.",
+                    "It leaves Benedick unsure which officer she means."
+                ],
+                "correctIndex": 1,
+                "explanation": "After acts of witty teasing, those two blunt words shock the audience. They show Beatrice’s real anger and her fierce loyalty to her wronged cousin."
+            },
+            {
+                "type": "short",
+                "label": "Write a line",
+                "prompt": "Write one short, playful comeback between two friendly rivals who are teasing each other about losing a game.",
+                "modelAnswer": "“I didn’t lose—I just generously gave you a chance to see what winning feels like.”"
+            }
+        ]
+    },
+    {
+        "id": "character",
+        "label": "Character contrast",
+        "intro": "Shakespeare pairs opposite characters so that each one’s personality stands out more clearly.",
+        "questions": [
+            {
+                "type": "mc",
+                "label": "Contrasting pairs",
+                "prompt": "How do Beatrice and Hero act as contrasting pairs in the play?",
+                "options": [
+                    "Hero stays quiet and mild, while Beatrice is sharp and bold.",
+                    "Both women shrink from speaking in public gatherings.",
+                    "Beatrice plots the ruin while Hero investigates it.",
+                    "Hero leads the watch while Beatrice counsels the friar."
+                ],
+                "correctIndex": 0,
+                "explanation": "Hero is presented as gentle and quiet, while Beatrice is sharp-tongued and quick to speak her mind. Their differences make each woman’s personality clearer."
+            },
+            {
+                "type": "short",
+                "label": "Design a pair",
+                "prompt": "Create two best friends for a story who are complete opposites, like Hero and Beatrice or Benedick and Claudio.",
+                "modelAnswer": "Sam is a careful planner who checks every rule twice, while Leo is an impulsive daydreamer who improvises his way out of trouble."
+            }
+        ]
+    }
+];
     </script>
+    <script src="assets/play.js"></script>
 </body>
 </html>

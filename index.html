@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse Shakespeare reading comprehension pages by play.">
-  <title>Shakespeare Reading Room</title>
+  <meta name="description" content="Browse Key Stage 3 Shakespeare reading guides by play, with plain-English retellings, comprehension questions and writer’s craft activities.">
+  <title>Shakespeare Reading Room — KS3 English</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root { color-scheme: light; --ink: #25231f; --muted: #706b62; --paper: #fbf8f1; --card: #fffdf8; --accent: #7c3529; --line: #e8e0d3; }
     * { box-sizing: border-box; }
@@ -35,13 +36,13 @@
 <body>
   <main>
     <header>
-      <p class="eyebrow">A small collection of reading guides</p>
+      <p class="eyebrow">Key Stage 3 English · Reading guides</p>
       <h1>Shakespeare<br>Reading Room</h1>
-      <p class="intro">Choose a play to explore its five acts and reading-comprehension activities.</p>
+      <p class="intro">Choose a play to explore its five acts through a clear retelling, comprehension questions and creative extension tasks. Written for Key Stage 3 readers.</p>
     </header>
     <section aria-label="Browse plays">
       <div class="tools">
-        <p class="count" id="count" aria-live="polite">6 plays</p>
+        <p class="count" id="count" aria-live="polite">8 plays</p>
         <div><label for="search">Search plays</label><input id="search" type="search" placeholder="Search by title…" autocomplete="off"></div>
       </div>
       <div class="grid" id="plays">
@@ -49,7 +50,7 @@
           <p class="genre">Comedy</p><h2><a href="amnd.html">A Midsummer Night’s Dream</a></h2><p>Love, mistaken identities, and a little magic.</p>
         </article>
         <article class="card" data-title="henry iv part 1 history">
-          <p class="genre">History</p><h2><a href="HenryIVPartI.html">Henry IV, Part 1</a></h2><p>Honor, rebellion, and Prince Hal’s coming of age.</p>
+          <p class="genre">History</p><h2><a href="HenryIVPartI.html">Henry IV, Part 1</a></h2><p>Honour, rebellion and Prince Hal’s coming of age.</p>
         </article>
         <article class="card" data-title="king richard ii richard history">
           <p class="genre">History</p><h2><a href="KingRichardII.html">King Richard II</a></h2><p>A king’s fall and the struggle for the crown.</p>
@@ -58,7 +59,13 @@
           <p class="genre">Tragedy</p><h2><a href="macbeth.html">Macbeth</a></h2><p>Ambition, prophecy, and a kingdom in turmoil.</p>
         </article>
         <article class="card" data-title="much ado about nothing comedy">
-          <p class="genre">Comedy</p><h2><a href="maan.html">Much Ado About Nothing</a></h2><p>Wit, rumor, and romance in Messina.</p>
+          <p class="genre">Comedy</p><h2><a href="maan.html">Much Ado About Nothing</a></h2><p>Wit, rumour and romance in Messina.</p>
+        </article>
+        <article class="card" data-title="the merchant of venice merchant comedy">
+          <p class="genre">Comedy</p><h2><a href="tmov.html">The Merchant of Venice</a></h2><p>A risky bond, three caskets, and a courtroom battle over law and mercy.</p>
+        </article>
+        <article class="card" data-title="the taming of the shrew taming shrew comedy">
+          <p class="genre">Comedy</p><h2><a href="ttots.html">The Taming of the Shrew</a></h2><p>Courtship bargains, disguises, and a play-within-a-play in Padua.</p>
         </article>
         <article class="card" data-title="the tempest romance">
           <p class="genre">Romance</p><h2><a href="tempest.html">The Tempest</a></h2><p>Shipwreck, enchantment, and the promise of forgiveness.</p>
@@ -66,7 +73,7 @@
       </div>
       <p id="empty" hidden>No plays match your search.</p>
     </section>
-    <footer>Reading guides for the plays of William Shakespeare.</footer>
+    <footer>Key Stage 3 English reading guides for the plays of William Shakespeare.</footer>
   </main>
   <script>
     const search = document.querySelector('#search');
